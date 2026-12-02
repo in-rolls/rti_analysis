@@ -91,7 +91,7 @@ testthat::test_that("hand corrections and adjudicated coding are applied", {
   testthat::expect_equal(applications$coded_response_date[applications$app_id == "KA-137"], as.Date("2026-10-13"))
   ## No dated letter, but still a reply with a date
   testthat::expect_equal(applications$coded_response_date[applications$app_id == "MH-022"], as.Date("2026-10-23"))
-  testthat::expect_equal(sum(applications$coded), 197L)
+  testthat::expect_equal(sum(applications$coded), 199L)
   ## Full requires the Section 25 return to be answered as well
   testthat::expect_equal(sum(applications$disposition == "full", na.rm = TRUE), 37L)
 })
@@ -109,9 +109,10 @@ testthat::test_that("every coded reply obeys the written coding rules", {
 })
 
 testthat::test_that("every coded reply has its document in the archive", {
-  ## Except the reply filed under the wrong id, which is counted under TG-150's name
+  ## Except the reply filed under the wrong id, which is counted under TG-150's name.
+  ## A portal reply may exist only as a saved status page (DL-024, DL-043).
   coded <- applications[applications$coded == 1L & applications$app_id != "TG-162", ]
-  testthat::expect_true(all(coded$n_reply_pdfs > 0))
+  testthat::expect_true(all(coded$n_reply_pdfs > 0 | coded$n_status_pages > 0))
 })
 
 testthat::test_that("every upstream file is pinned to a full commit and a checksum", {
@@ -140,4 +141,24 @@ testthat::test_that("derived data carries no personal columns", {
   for (f in files) {
     testthat::expect_length(dplyr::intersect(names(read.csv(f, nrows = 1)), personal), 0L)
   }
+})
+
+testthat::test_that("refusal reasons are complete and tied to the Act", {
+  reasons <- read.csv(file.path(root, "data", "hand", "refusal_reasons.csv"), colClasses = "character")
+  statute <- read.csv(file.path(root, "data", "reference", "rti_act_sections.csv"), colClasses = "character")
+  testthat::expect_false(any(duplicated(paste(reasons$app_id, reasons$ground_no))))
+  testthat::expect_true(all(reasons$kind %in% c("refusal", "clarification", "not_a_refusal")))
+  testthat::expect_true(all(reasons$app_id %in% applications$app_id[applications$coded == 1L]))
+  refusals <- reasons[reasons$kind == "refusal", ]
+  testthat::expect_true(all(nzchar(refusals$reason_codes)))
+  testthat::expect_true(all(refusals$appeal_particulars %in% c("yes", "partial", "no")))
+  ## Every section cited is in the reference table, at least at the level of its section
+  cited <- trimws(unlist(strsplit(refusals$sections_cited, ",")))
+  cited <- setdiff(cited, "none")
+  known <- vapply(cited, function(s) {
+    s %in% statute$section || any(startsWith(statute$section, paste0(s, "(")))
+  }, logical(1))
+  testthat::expect_true(all(known))
+  ## Every row of the Act has a source and a checksum
+  testthat::expect_true(all(nzchar(statute$source_url) & nzchar(statute$source_sha256)))
 })

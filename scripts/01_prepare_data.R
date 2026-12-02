@@ -92,7 +92,8 @@ applications <- status |>
     fee_amount_inr = as.numeric(fee_amount_inr),
     reg_cell,
     n_reply_pdfs = as.integer(n_reply_pdfs),
-    n_receipts = as.integer(n_receipts)
+    n_receipts = as.integer(n_receipts),
+    n_status_pages = as.integer(n_status_pages)
   )
 
 ## Portal reply recorded only in an RA note
@@ -232,7 +233,7 @@ stopifnot(
   all(rti$phone_filer[rti$phone_call == 1L] == 1L),
   all(rti$filed[rti$phone_call == 1L] == 1L),
   sum(rti$phone_call) == 10,
-  sum(rti$coded) == 197,
+  sum(rti$coded) == 199,
   is.na(rti$disposition[rti$app_id == "TG-150"]),
   rti$disposition[rti$app_id == "TG-162"] == "full",
   all(rti$legal[rti$tn] %in% c(0L, 1L))

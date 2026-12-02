@@ -107,6 +107,7 @@ status <- assignments |>
   dplyr::left_join(fee_amount, by = "app_id") |>
   dplyr::left_join(count_docs("rti responses", "n_reply_pdfs"), by = "app_id") |>
   dplyr::left_join(count_docs("Filed_RTI", "n_receipts"), by = "app_id") |>
+  dplyr::left_join(count_docs("RTI Status", "n_status_pages"), by = "app_id") |>
   dplyr::mutate(
     ## Filed means a real registration number on the sheet, a portal acknowledgment, or a portal
     ## decision on the application (a portal cannot dispose of, return or reject an application it
@@ -125,7 +126,8 @@ status <- assignments |>
     first_response = pmin(first_email_response, sheet_response_date, na.rm = TRUE),
     first_response_strict = pmin(first_email_response_strict, sheet_response_date, na.rm = TRUE),
     n_reply_pdfs = dplyr::coalesce(n_reply_pdfs, 0L),
-    n_receipts = dplyr::coalesce(n_receipts, 0L)
+    n_receipts = dplyr::coalesce(n_receipts, 0L),
+    n_status_pages = dplyr::coalesce(n_status_pages, 0L)
   ) |>
   dplyr::arrange(app_id)
 

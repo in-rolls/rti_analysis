@@ -44,6 +44,10 @@ All inputs now come from the consolidated fieldwork repository. Its `docs/source
 
 This keeps the chain connected from frame to sample to analysis. On 30 October 2026 the samplers in the three state repositories were rerun on fresh clones, and their frames and seeds regenerated every assignment list with no file changed. Tamil Nadu's sampler in `in-rolls/rti` was not rerun; its list is byte-identical to the copy used since the first cut.
 
+## Reference text
+
+`data/reference/rti_act_sections.csv` holds the text of each RTI Act section cited in a refusal, with the version in force, the date it took effect, a neutral gloss, and the source address, retrieval date and SHA-256 of the source PDF. India Code was unreachable on 2 December 2026, so the text comes from India Code's own PDFs as archived by the Internet Archive. It was cross-checked against India Code's 2024 edition and a copy of the 2005 Gazette text. Section 8(1)(j) appears twice: the original text, and the text as substituted by s.44(3) of the Digital Personal Data Protection Act 2023, in force from 13 November 2025 (G.S.R. 843(E)).
+
 ## Made by hand
 
 | File | What it is |
@@ -54,6 +58,7 @@ This keeps the chain connected from frame to sample to analysis. On 30 October 2
 | `data/hand/match_fixes.csv` | Messages matched by reading them during the audit |
 | `data/hand/manual_corrections.csv` | Corrections and flags, each with its source |
 | `data/hand/phone_calls.csv` | Office calls from RA notes |
+| `data/hand/refusal_reasons.csv` | One row per refusal ground: sections cited, reason codes, the office's words verbatim with a translation, file and page, appeal particulars. Extracted, then checked blind against the documents; not yet checked by a person. See `docs/coding.md` |
 | `raw_snapshots/2026-12-02/overrides.csv` (Drive) | 45 manual matches (25 at the 29 October freeze); its notes hold contact details, so it stays out of git |
 
 ## A one-off check against the email tracker

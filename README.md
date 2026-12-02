@@ -10,7 +10,7 @@ This is the analysis and paper repository. [in-rolls/rti](https://github.com/in-
 
 ## TL;DR
 
-**Does RTI work for a citizen who files online?** Not reliably, so far. As of 02 December 2026, 997 of 1,665 drawn applications are filed and 997 have passed the 30-day limit in s.7(1). Outside Telangana, 24.6% of those got any response in time and 12.1% got information.
+**Does RTI work for a citizen who files online?** Not reliably, so far. As of 02 December 2026, 997 of 1,665 drawn applications are filed and 997 have passed the 30-day limit in s.7(1). Outside Telangana, 24.8% of those got any response in time and 12.1% got information.
 
 | State | Past day 30 | Any response (%) | Reply (%) | Information supplied (%) |
 | --- | ---: | ---: | ---: | ---: |
@@ -18,17 +18,17 @@ This is the analysis and paper repository. [in-rolls/rti](https://github.com/in-
 | Tamil Nadu, adjusted for office level |  | 6.9 | 6.1 | 3.1 |
 | Telangana | 218 | 0.9 | 0.9 | 0.9 |
 | Karnataka | 149 | 51.7 | 49.7 | 24.8 |
-| Delhi | 44 | 61.4 | 59.1 | 34.1 |
+| Delhi | 44 | 63.6 | 61.4 | 34.1 |
 | Maharashtra | 61 | 47.5 | 39.3 | 23.0 |
-| All states | 997 | 19.5 | 17.9 | 9.6 |
-| All excl. Telangana | 779 | 24.6 | 22.6 | 12.1 |
+| All states | 997 | 19.6 | 18.0 | 9.6 |
+| All excl. Telangana | 779 | 24.8 | 22.7 | 12.1 |
 
 Any response is any office action, including a transfer or fee demand. Reply excludes transfers. Information supplied is a reply coded full or partial, a lower bound while some replies have not been downloaded.
 
-- **Response varies widely by state**, from 11.2% in Tamil Nadu (6.9% after weighting the results to match the proportions of headquarters and subordinate offices on the portal; this does not account for which departments were filed first) to 61.4% in Delhi and 51.7% in Karnataka. States differ in portals and in the kinds of offices sampled, so these gaps are not causal.
+- **Response varies widely by state**, from 11.2% in Tamil Nadu (6.9% after weighting the results to match the proportions of headquarters and subordinate offices on the portal; this does not account for which departments were filed first) to 63.6% in Delhi and 51.7% in Karnataka. States differ in portals and in the kinds of offices sampled, so these gaps are not causal.
 - **Telangana's 0.9% is a lower bound.** Its portal sends no status emails, and the portal status pages the assistants have saved since are pinned but not yet coded, so it cannot yet be read as silence.
-- **Few replies answer everything.** Of 197 coded replies, 112 supply some information and 37 answer both the register request and the Section 25 return. Two coders agree on whether information was supplied in 96% of replies, but only 85% on the full disposition.
-- **The legal letter shows no detectable effect yet.** The effect on any response by day 30 is -0.1 points (SE 2.6) in Tamil Nadu and 1.9 (SE 3.7) in other states, or 4.8 (SE 6.9) in Karnataka, Delhi and Maharashtra. The smallest effects we could detect are about 7.4, 10.4 and 19.2 points, so a null says little yet. This is an interim, unregistered look while filing continues.
+- **Few replies answer everything.** Of 199 coded replies, 112 supply some information and 37 answer both the register request and the Section 25 return. Two coders agree on whether information was supplied in 96% of replies, but only 85% on the full disposition.
+- **The legal letter shows no detectable effect yet.** The effect on any response by day 30 is -0.1 points (SE 2.6) in Tamil Nadu and 1.6 (SE 3.7) in other states, or 4.2 (SE 6.9) in Karnataka, Delhi and Maharashtra. The smallest effects we could detect are about 7.4, 10.3 and 19.2 points, so a null says little yet. This is an interim, unregistered look while filing continues.
 
 ## Reproduce
 

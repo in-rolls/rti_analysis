@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{fontspec,booktabs,threeparttable,graphicx,placeins,adjustbox}
+\usepackage{fontspec,booktabs,threeparttable,graphicx,placeins,adjustbox,longtable}
 \usepackage[font=small,labelfont=bf]{caption}
 \graphicspath{{../figs/}}
 \input{../tabs/macros.tex}
@@ -33,6 +33,10 @@
 \FloatBarrier
 \input{../tabs/tab_content}
 \FloatBarrier
+\input{../tabs/tab_refusal_reasons}
+\FloatBarrier
+\input{../tabs/tab_refusal_sections}
+\FloatBarrier
 \input{../tabs/tab_calls}
 \FloatBarrier
 \input{../tabs/tab_balance}
@@ -49,4 +53,7 @@
 \FloatBarrier
 \input{../tabs/tab_coding}
 \FloatBarrier
+\clearpage
+\appendix
+\input{../tabs/tab_refusal_list}
 \end{document}
