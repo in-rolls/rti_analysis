@@ -12,7 +12,7 @@ The exceptions are not modeled: 35 days through an Assistant PIO (s.5(2)), a fre
 
 | Outcome | Definition |
 | --- | --- |
-| Any response | Earliest of a portal notice (disposed, returned, rejected), office email, s.6(3) transfer, fee demand, a coded reply document, or a response date on the RA sheet. One portal reply seen only in an RA note (MH-002) is added by hand |
+| Any response | Earliest of a portal notice (disposed, returned, rejected), office email, s.6(3) transfer, fee demand, a coded reply document, or a response date on the RA sheet. MH-002's portal reply, once seen only in an RA note, was recovered from the team's WhatsApp group on 2 December 2026 and is now a coded reply |
 | Reply | The same, excluding transfers. A document coded as a transfer is not a reply |
 | Information supplied | A reply coded full or partial. A lower bound, because some disposed notices have no document downloaded yet |
 | Phone call | Reported separately and never counted as a response. Only RA2 and RA4 could receive calls |

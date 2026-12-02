@@ -6,7 +6,7 @@ testthat::test_that("the manifest pins every original, and matches them when the
   testthat::expect_false(any(duplicated(manifest$path_md5)))
   folders <- c("email_tracker/raw", "email_tracker/attachments", "rti responses", "Filed_RTI", "RTI Status")
   testthat::expect_true(all(folders %in% manifest$folder))
-  testthat::expect_equal(nrow(manifest), 2090L)
+  testthat::expect_equal(nrow(manifest), 2106L)
   raw_root <- path.expand(Sys.getenv("RTI_RAW"))
   testthat::skip_if(!nzchar(raw_root) || !dir.exists(raw_root), "originals are not on this machine")
   source(file.path(root, "R", "raw.R"), local = TRUE)
@@ -81,7 +81,8 @@ testthat::test_that("phone calls appear only where they could be received", {
 testthat::test_that("hand corrections and adjudicated coding are applied", {
   testthat::expect_true(is.na(applications$disposition[applications$app_id == "TG-150"]))
   testthat::expect_equal(applications$disposition[applications$app_id == "TG-162"], "full")
-  testthat::expect_equal(applications$date_notice[applications$app_id == "MH-002"], as.Date("2026-09-29"))
+  ## MH-002's portal reply, once known only from an RA note, was recovered from WhatsApp
+  testthat::expect_equal(applications$disposition[applications$app_id == "MH-002"], "returned")
   testthat::expect_equal(applications$treatment[applications$app_id == "TN-027"], "plain")
   ## A portal status page is not a reply
   testthat::expect_true(is.na(applications$disposition[applications$app_id == "TN-469"]))
@@ -91,9 +92,9 @@ testthat::test_that("hand corrections and adjudicated coding are applied", {
   testthat::expect_equal(applications$coded_response_date[applications$app_id == "KA-137"], as.Date("2026-10-13"))
   ## No dated letter, but still a reply with a date
   testthat::expect_equal(applications$coded_response_date[applications$app_id == "MH-022"], as.Date("2026-10-23"))
-  testthat::expect_equal(sum(applications$coded), 199L)
+  testthat::expect_equal(sum(applications$coded), 205L)
   ## Full requires the Section 25 return to be answered as well
-  testthat::expect_equal(sum(applications$disposition == "full", na.rm = TRUE), 37L)
+  testthat::expect_equal(sum(applications$disposition == "full", na.rm = TRUE), 38L)
 })
 
 testthat::test_that("every coded reply obeys the written coding rules", {

@@ -120,3 +120,13 @@ DL-022,clause_cited,none,Letter mentions s.7(9) only to say it is not a ground f
 KA-053,response_date,2026-10-31,Portal page in the same folder shows the request disposed on 31/10/2026,adjudicator_review
 MH-008,clause_cited,"8(1)(e), 8(1)(j)","Printed as 8(1)(nga/da) and 8(1)(nya/tra); read as e and j; lettering ambiguous, flagged for human check",adjudicator_review
 DL-041,response_date,2026-11-17,"Handwritten 17/10/26 falls before the 26 Oct filing and the 27 Oct receipt the letter cites; the RA file name dates it 18 Nov, so read as 17 Nov",adjudicator_review
+KA-084,disposition,returned,Portal returned the application with a remark that it is not for this corporation and pointing to a website; no refusal beyond that; coded returned as for KA-115 and KA-083,adjudicator_review
+KA-174,disposition,returned,Letter only asks the applicant to specify what is wanted; coded returned as for KA-097 and KA-152,adjudicator_review
+DL-042,granularity,narrative_only,The 16 Oct letter gives approximate totals in prose; the 14 Oct memo recovered from WhatsApp only returns the application to the RTI cell,whatsapp_docs
+MH-053,q3_sec25,supplied,Documents recovered from WhatsApp include the 2025 annual statement forms from the housing-scheme department,whatsapp_docs
+MH-053,fee_inr,6,"Two departments asked Rs 2 (1 page) and Rs 4 (2 pages), cash at the office",whatsapp_docs
+TN-276,response_date,2026-09-10,"Posted letter recovered from WhatsApp; printed day blank, signed 10/09/2026",whatsapp_docs
+TN-276,disposition,full,Posted letter gives period totals for Aug 2025 to Jul 2026 and encloses the 2025 annual report under s.25(2),whatsapp_docs
+TN-276,granularity,format_c,Period totals table,whatsapp_docs
+TN-276,q3_sec25,supplied,Annual report 2025 enclosed,whatsapp_docs
+TN-276,medium,post,The letter came by post; the portal page only said it had been posted,whatsapp_docs

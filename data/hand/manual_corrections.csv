@@ -1,7 +1,6 @@
 app_id,action,value,source,note
 TG-150,remove_coded_reply,,responses_coded notes + assignment list,Upload filed under TG-150 came from the Sub-Registrar Miryalaguda (Registration & Stamps) which is the office assigned to TG-162; TG-150 is the Panchayat Raj office
 TG-162,add_coded_reply_from,TG-150,responses_coded notes + assignment list,Same document; letter dated 2026-10-15; coded filing date 2026-09-20 equals TG-162's filing date
-MH-002,add_portal_reply,2026-09-29,RA sheet note (RA4),Portal reply asking which department the request concerns; not picked up by the email tracker; not yet coded
 TN-592,flag_only,,RA sheet,Number cell says failed attempt; not counted as filed
 TN-027,flag_only,,RA sheet note (RA2),Legal letter filed although assigned plain; analyzed as assigned (intent to treat)
 TN-082,flag_only,,RA sheet note (RA1),Filed in the same department as TN-075 by mistake; kept

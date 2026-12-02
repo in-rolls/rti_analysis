@@ -29,6 +29,6 @@ The state repositories will cease to be maintained once their material and histo
 
 ## Remaining evidence gap
 
-Private-source parsing and event matching remain in `rti_analysis` until they can be compared against the complete originals. The recovered emails, attachments, configuration, and frozen sheets reproduce the corresponding saved CSVs. On 2 December 2026 `make verify-raw` found all 1,473 files pinned for the 29 October freeze, with matching checksums, so the 131 receipt or response paths an earlier listing could not locate are present on the shared Drive. The 2 December freeze pins 2,090 files and rebuilds from them. See [the paper audit](paper_audit.md).
+Private-source parsing and event matching remain in `rti_analysis` until they can be compared against the complete originals. The recovered emails, attachments, configuration, and frozen sheets reproduce the corresponding saved CSVs. On 2 December 2026 `make verify-raw` found all 1,473 files pinned for the 29 October freeze, with matching checksums, so the 131 receipt or response paths an earlier listing could not locate are present on the shared Drive. The 2 December freeze pins 2,106 files and rebuilds from them. See [the paper audit](paper_audit.md).
 
 This gap predates repository consolidation. The checked-in derived-data analysis is reproducible, but a release must identify itself as an interim research snapshot and must not claim that all original documents have been reverified.

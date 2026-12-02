@@ -233,7 +233,7 @@ stopifnot(
   all(rti$phone_filer[rti$phone_call == 1L] == 1L),
   all(rti$filed[rti$phone_call == 1L] == 1L),
   sum(rti$phone_call) == 10,
-  sum(rti$coded) == 199,
+  sum(rti$coded) == 205,
   is.na(rti$disposition[rti$app_id == "TG-150"]),
   rti$disposition[rti$app_id == "TG-162"] == "full",
   all(rti$legal[rti$tn] %in% c(0L, 1L))
