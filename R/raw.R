@@ -1,6 +1,7 @@
+## RTI Status holds the RAs' portal status pages; pinned from the 2 December 2026 freeze on
 original_folders <- c(
   "email_tracker/raw", "email_tracker/attachments", "rti responses",
-  "Filed_RTI"
+  "Filed_RTI", "RTI Status"
 )
 
 ## Paths can hold inbox and filer names, so the manifest in git stores a hash of each path

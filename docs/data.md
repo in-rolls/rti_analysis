@@ -19,11 +19,12 @@ The originals carry filer names and addresses, phone numbers, inbox addresses, o
 
 | Input | Where in `rti/` | Files | Used for |
 | --- | --- | ---: | --- |
-| Raw emails from the 3 filing inboxes | `email_tracker/raw/` | 252 batches, 2,030 unique messages | Acknowledgments, notices, transfers, fees, office replies |
-| Email attachments | `email_tracker/attachments/` | 55 PDFs | Registration numbers quoted in replies |
-| RA filing sheets as of the data date | `raw_snapshots/2026-10-29/ra_sheets/` | 18 tabs | Registration numbers, filing dates, RA notes |
-| Tab rules, overrides, matching stop words | `raw_snapshots/2026-10-29/` | 3 | Which tabs count; earlier manual matches |
-| Reply PDFs | `rti responses/` | 151 | Reply coding |
+| Raw emails from the 3 filing inboxes | `email_tracker/raw/` | 349 batches, 2,156 unique messages | Acknowledgments, notices, transfers, fees, office replies |
+| Email attachments | `email_tracker/attachments/` | 122 | Registration numbers quoted in replies |
+| RA filing sheets as of the data date | `raw_snapshots/2026-12-02/ra_sheets/` | 18 tabs | Registration numbers, filing dates, RA notes |
+| Tab rules, overrides, matching stop words | `raw_snapshots/2026-12-02/` | 3 | Which tabs count; earlier manual matches |
+| Reply documents | `rti responses/` | 321 | Reply coding |
+| Portal status pages saved by the RAs | `RTI Status/` | 283 | Pinned from 2 December; not yet coded |
 | Filing receipts | `Filed_RTI/` | 994 | Filing audit |
 
 Only the RA sheets and overrides get overwritten, so only they are copied to the dated folder. The live RA sheets are Google Sheets; these copies are their hourly CSV mirror on the data date. Emails, attachments, PDFs and receipts only get added to, so the manifest pins them where they are. Messages dated after the data date are ignored.
@@ -43,6 +44,10 @@ All inputs now come from the consolidated fieldwork repository. Its `docs/source
 
 This keeps the chain connected from frame to sample to analysis. On 30 October 2026 the samplers in the three state repositories were rerun on fresh clones, and their frames and seeds regenerated every assignment list with no file changed. Tamil Nadu's sampler in `in-rolls/rti` was not rerun; its list is byte-identical to the copy used since the first cut.
 
+## Reference text
+
+`data/reference/rti_act_sections.csv` holds the text of each RTI Act section cited in a refusal, with the version in force, the date it took effect, a neutral gloss, and the source address, retrieval date and SHA-256 of the source PDF. India Code was unreachable on 2 December 2026, so the text comes from India Code's own PDFs as archived by the Internet Archive. It was cross-checked against India Code's 2024 edition and a copy of the 2005 Gazette text. Section 8(1)(j) appears twice: the original text, and the text as substituted by s.44(3) of the Digital Personal Data Protection Act 2023, in force from 13 November 2025 (G.S.R. 843(E)).
+
 ## Made by hand
 
 | File | What it is |
@@ -53,7 +58,8 @@ This keeps the chain connected from frame to sample to analysis. On 30 October 2
 | `data/hand/match_fixes.csv` | Messages matched by reading them during the audit |
 | `data/hand/manual_corrections.csv` | Corrections and flags, each with its source |
 | `data/hand/phone_calls.csv` | Office calls from RA notes |
-| `raw_snapshots/2026-10-29/overrides.csv` (Drive) | 25 earlier manual matches; its notes hold contact details, so it stays out of git |
+| `data/hand/refusal_reasons.csv` | One row per refusal ground: sections cited, reason codes, the office's words verbatim with a translation, file and page, appeal particulars. Extracted, then checked blind against the documents; not yet checked by a person. See `docs/coding.md` |
+| `raw_snapshots/2026-12-02/overrides.csv` (Drive) | 45 manual matches (25 at the 29 October freeze); its notes hold contact details, so it stays out of git |
 
 ## A one-off check against the email tracker
 
@@ -69,6 +75,8 @@ Ten of 1,665 applications differed:
 | KA-047, MH-053 | Unmatched office mail, read and matched by hand. Both replies were already counted |
 
 ## Audit of the matching
+
+The counts in this section are for the 29 October freeze.
 
 - **What was matched:** 961 of the 2,029 messages are about applications. The rest are OTPs, payment-processing notices, system mail and our own sent mail.
 - **Unmatched mail after the fixes:** 120 Telangana acknowledgments, 2 acknowledgments for repeat filings with one office (KA-167, TN-971), and 1 junk email. Telangana's mail carries no number, and only 123 of its 218 filed sheet rows record the filing time needed to match it. That is 23 more acknowledgments than the 97 Telangana filings without one, so some are repeat submissions or attempts not on the sheets. We cannot tell which.
@@ -91,6 +99,23 @@ Ten of 1,665 applications differed:
 Registration numbers, PIO contacts, filer names and addresses stay out of git. Parsed emails and sheets go to `data/private/`, which is gitignored. `scripts/check_privacy.R` fails if git would publish an email, a phone number, a registration number or a filled personal column. It also checks any terms in a local, gitignored `.private_terms` file, so filer names can be checked without being published. It runs in `make check`, in CI and, after `make hooks`, before every push.
 
 The research compendium is intended for public release. Private originals remain outside Git, and interim results are identified as such. Office names appear because they are public.
+
+## The 2 December 2026 freeze
+
+The data date moved from 29 October to 2 December 2026. Nothing about the matching changed; the inputs grew.
+
+- **Before the freeze,** `make verify-raw` against the 29 October manifest found all 1,473 pinned files with matching checksums. That manifest is in git history at commit `cf183b9`.
+- **RA sheets** were copied from the hourly Drive mirror on 2 December: one sheet exported at 10:14 UTC that day, the other on 30 November, with no edit after either export. The RA2 and RA4 sheet has a new `Status Check` tab, a worklist of status checks rather than filings. It was added to the tracker's ignore list, and the frozen `ra_sheet_rules.csv` was corrected to match before the manifest was written. Running `freeze_inputs.R` with the current tracker configuration reproduces it.
+- **`RTI Status/`**, the RAs' portal status pages, is now pinned. The pages are not yet read by the pipeline.
+- **Overrides** grew from 25 to 45. Two change filing records from before 29 October: KA-167 and TN-971 were each filed twice with the same office. The earlier acknowledgment is now matched, and the first filing date is used, as for KA-062.
+- **Filed** now also counts an application the portal disposed of, returned or rejected, since a portal cannot decide an application it never registered. This adds KA-150, which the portal rejected under a registration number although the RA sheet records none. Filed applications: 997.
+- **Documents recovered from WhatsApp:** the team's WhatsApp group held 109 shared files. 74 were byte-identical to files on Drive. 16 more were office documents not on Drive and were copied unchanged into `rti responses/whatsapp/` and `RTI Status/`, named by application and the date shared:
+  - letters for MH-002, KA-084, KA-174, KA-018, TN-260 and TN-281, none of which had any document on Drive;
+  - further letters for DL-042, MH-053 and TN-276;
+  - TG-251's status screenshot.
+
+  The rest were copies of documents already on Drive, a postal receipt and an email screenshot. Six applications gained a coded reply, and TN-276's posted letter replaced its portal remark.
+- **Replies:** 93 more were coded in the same way as the first 104 (see `docs/design.md`). Seven files turned out not to be replies, and two portal pages show an office decision whose document is not yet downloaded (KA-050, MH-024).
 
 ## A new data date
 

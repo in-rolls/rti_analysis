@@ -92,7 +92,8 @@ applications <- status |>
     fee_amount_inr = as.numeric(fee_amount_inr),
     reg_cell,
     n_reply_pdfs = as.integer(n_reply_pdfs),
-    n_receipts = as.integer(n_receipts)
+    n_receipts = as.integer(n_receipts),
+    n_status_pages = as.integer(n_status_pages)
   )
 
 ## Portal reply recorded only in an RA note
@@ -222,17 +223,17 @@ rti <- rti |>
 
 # Checks: stop if the numbers below move ----
 stopifnot(
-  sum(rti$filed) == 996,
-  sum(!is.na(rti$filing_date)) == 996,
-  sum(rti$past30) == 455,
-  all(table(rti$state[rti$past30 == 1]) == c(DL = 22, KA = 78, MH = 28, TG = 187, TN = 140)),
+  sum(rti$filed) == 997,
+  sum(!is.na(rti$filing_date)) == 997,
+  sum(rti$past30) == 997,
+  all(table(rti$state[rti$past30 == 1]) == c(DL = 44, KA = 149, MH = 61, TG = 218, TN = 525)),
   all(is.na(rti$days_any) | rti$days_any >= 0),
   all(is.na(rti$date_any) | rti$date_any <= as_of),
   all(rti$filed[!is.na(rti$date_any)] == 1L),
   all(rti$phone_filer[rti$phone_call == 1L] == 1L),
   all(rti$filed[rti$phone_call == 1L] == 1L),
-  sum(rti$phone_call) == 9,
-  sum(rti$coded) == 104,
+  sum(rti$phone_call) == 10,
+  sum(rti$coded) == 205,
   is.na(rti$disposition[rti$app_id == "TG-150"]),
   rti$disposition[rti$app_id == "TG-162"] == "full",
   all(rti$legal[rti$tn] %in% c(0L, 1L))

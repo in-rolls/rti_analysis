@@ -85,3 +85,48 @@ TN-492,q3_sec25,supplied,RTI reports for 2025 and January-June 2026 are in the f
 TN-492,response_date,2026-10-28,Reply letter to the applicant is dated 28.10.2026.,disagreement
 TN-492,supplied_by_email,1,"Same document, sent by email.",disagreement
 TN-926,clause_cited,none,Portal status records a transfer but cites no section of the Act.,disagreement
+DL-019,clause_cited,none,Letter mentions s.7(9) only to say it is not by itself a ground for denial (rule 5); no other section cited.,disagreement
+DL-025,medium,portal,"Office-made scan of the signed letter, PDF created on the letter date 16/10/2026, online application, no email naming: delivered electronically via portal.",disagreement
+DL-039,medium,email,Byte-identical copy of this file is stored as an email attachment dated 2026-11-04.,disagreement
+KA-027,response_date,2026-10-28,"Rule 1: response_date is the action date on the portal page, transfer as on 28/10/2026.",full_audit
+KA-044,supplied_by_email,0,Covering letter says the information is enclosed; it never says it is sent by email (email appears only as a contact).,disagreement
+KA-053,medium,portal,File is the Excel annual return attached on the portal: the status page in the same folder shows the request disposed 31/10/2026 with the annual report shared as an attachment.,disagreement
+KA-074,disposition,full,"Monthly tables Apr 2025-Aug 2026 give register counts (format_b) and the file holds the monthly s.25(3) Annexure-II report, so rule 2 is met.",disagreement
+KA-074,q3_sec25,supplied,File holds Annexure-II monthly s.25(3) report and monthly Form-I tables for 2025-26 and 2026-27 (periodic Section 25 reports actually in the file).,disagreement
+KA-090,supplied_by_email,0,Letter says information enclosed separately and does not say it is sent by email; email appears only in the letterhead.,disagreement
+KA-128,clause_cited,"8(1)(j), 11",Letter refuses citing s.11 (third-party information) and s.8(1)(j) (personal information); listed in section order.,disagreement
+KA-153,granularity,narrative_only,"Letter gives the period total in prose (305 received, 14 by post, 291 at office) with no table (rule 2).",disagreement
+MH-003,clause_cited,3(b),Letter cites Act s.3(ख) [b] with Rule 4(ब) as basis for the inspection-only offer and inspection fee; the state rule goes to notes.,disagreement
+MH-008,response_date,2026-11-25,Handwritten day matches the printed digit 5 in the letterhead phone number (printed 4 looks like 8); date is after filing.,disagreement
+MH-008,disposition,partial,"Item 1 refused, item 2 gives only one prose total (18 applications), 2025 annual report enclosed: no register table, so partial (rule 2).",disagreement
+MH-008,granularity,narrative_only,Only register information is a single prose total of 18 applications for 01/08/2025-31/07/2026.,disagreement
+MH-008,clause_cited,"8(1)(e), 8(1)(j)","Letter prints 8(1)(ड) and 8(1)(त्र), read as (ङ)=e and (ञ)=j under rule 5, as grounds for refusing the register extract.",disagreement
+MH-015,medium,email,"Digitally signed covering letter is addressed to the applicant's email and says the register details are attached in PDF form, so the file is an email attachment.",disagreement
+MH-029,response_date,2026-10-15,Rule 1 sets response_date to the action date on the status page: transferred as on 15/10/2026.,full_audit
+MH-036,supplied_by_email,0,None of the four letters says the information was or will be sent by email; they arrived by email but the office makes no such statement.,disagreement
+MH-064,disposition,full,"Rural Water Supply register photos cover Aug 2025-Jul 2026 at application level, and the twelve monthly s.25(3) reports for the period are actually in file 5.",disagreement
+MH-064,q3_sec25,supplied,Under rule 2 the monthly s.25(3) reports count as supplied because all twelve (Aug 2025-Jul 2026) are in the file.,disagreement
+TN-051,granularity,format_b,"Abstract table gives the 9 petitions' receipt dates plus counts by mode, requester category, subject, 30-day disposal and disposition, i.e. breakdowns beyond period totals.",disagreement
+TN-454,granularity,narrative_only,Letter states in prose only that no applications were received (Formats A-C nil); there is no table.,disagreement
+TN-454,q3_sec25,not_addressed,"Letter says the latest annual statement is a Nil report but no copy is in the file, which rule 2 says is not supplied.",full_audit
+TN-454,disposition,partial,"Under rule 2, a single nil total in prose is narrative_only and the Section 25 report is not in the file, so it is partial at most.",full_audit
+TN-489,medium,email,"Office-scanned PDF of a typed letter, byte-identical to the attachment collected from the filing inbox on 11 Nov 2026.",disagreement
+TN-714,response_date,2026-11-04,"Handwritten day 04 on the pre-printed month 10 would predate the 13 Oct filing, so the month is taken from the signature dated 4/11/26.",disagreement
+TN-871,medium,email,"Office-scanned PDF of a typed letter, byte-identical to the attachment collected from the filing inbox on 6 Nov 2026.",disagreement
+KA-064,disposition,returned,"Portal returned the application as not this office; coded returned, consistent with KA-115, KA-083 and MH-041",adjudicator_review
+TN-948,disposition,returned,"Portal returned the application as not covered by this office; coded returned, consistent with KA-115, KA-083 and MH-041",adjudicator_review
+MH-003,clause_cited,none,"Letter cites ""3(kha)"" and Rule 4(b) of the inspection rules, not a section of the RTI Act; recorded in the notes",adjudicator_review
+DL-022,clause_cited,none,Letter mentions s.7(9) only to say it is not a ground for denial,adjudicator_review
+KA-053,response_date,2026-10-31,Portal page in the same folder shows the request disposed on 31/10/2026,adjudicator_review
+MH-008,clause_cited,"8(1)(e), 8(1)(j)","Printed as 8(1)(nga/da) and 8(1)(nya/tra); read as e and j; lettering ambiguous, flagged for human check",adjudicator_review
+DL-041,response_date,2026-11-17,"Handwritten 17/10/26 falls before the 26 Oct filing and the 27 Oct receipt the letter cites; the RA file name dates it 18 Nov, so read as 17 Nov",adjudicator_review
+KA-084,disposition,returned,Portal returned the application with a remark that it is not for this corporation and pointing to a website; no refusal beyond that; coded returned as for KA-115 and KA-083,adjudicator_review
+KA-174,disposition,returned,Letter only asks the applicant to specify what is wanted; coded returned as for KA-097 and KA-152,adjudicator_review
+DL-042,granularity,narrative_only,The 16 Oct letter gives approximate totals in prose; the 14 Oct memo recovered from WhatsApp only returns the application to the RTI cell,whatsapp_docs
+MH-053,q3_sec25,supplied,Documents recovered from WhatsApp include the 2025 annual statement forms from the housing-scheme department,whatsapp_docs
+MH-053,fee_inr,6,"Two departments asked Rs 2 (1 page) and Rs 4 (2 pages), cash at the office",whatsapp_docs
+TN-276,response_date,2026-09-10,"Posted letter recovered from WhatsApp; printed day blank, signed 10/09/2026",whatsapp_docs
+TN-276,disposition,full,Posted letter gives period totals for Aug 2025 to Jul 2026 and encloses the 2025 annual report under s.25(2),whatsapp_docs
+TN-276,granularity,format_c,Period totals table,whatsapp_docs
+TN-276,q3_sec25,supplied,Annual report 2025 enclosed,whatsapp_docs
+TN-276,medium,post,The letter came by post; the portal page only said it had been posted,whatsapp_docs
