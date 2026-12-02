@@ -183,7 +183,7 @@ state_short <- c(TN = "TN", TG = "TG", KA = "KA", DL = "DL", MH = "MH")
 list_rows <- refusals |>
   dplyr::arrange(state, app_id, as.integer(ground_no)) |>
   dplyr::mutate(
-    words = stringr::str_trunc(stringr::str_squish(text_en), 260),
+    words = stringr::str_squish(text_en),
     sec = dplyr::if_else(sections_cited == "none", "--", sections_cited),
     codes = vapply(
       strsplit(reason_codes, ";"),
@@ -206,7 +206,7 @@ list_lines <- c(
     paste0(
       "\\noindent\\textit{Notes:} %d grounds in %d applications. Translations from Kannada, Tamil, ",
       "Marathi and Hindi by the coders; the original-language text is in data/hand/refusal\\_reasons.csv. ",
-      "Long passages are shortened. Names and reference numbers are redacted. Not yet checked by a person."
+      "Passages are given in full. Names and reference numbers are redacted. Not yet checked by a person."
     ),
     n_ref_grounds, n_ref_apps
   ),
