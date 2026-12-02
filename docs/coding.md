@@ -92,7 +92,7 @@ The one-row-per-application coding files keep the branch detail only in notes. A
    - DL-024: inspection only, 26 November.
    - DL-043: returned on 6 October as pertaining to Maharashtra.
 
-   OCR can miss coloured text, so status pages are to be read twice, like letters.
+   OCR can miss colored text, so status pages are to be read twice, like letters.
 3. **Pipeline stops.** The run stops on a reply dated before its filing date and on a response attached to an application that was not filed.
 4. **Human check (outstanding).** Research assistants who read Kannada, Tamil and Marathi check every refusal passage and a random sample of other replies and status pages against the documents. The error rate is reported. A group with a high rate is coded again.
 5. **Mismatches with what the RAs report.** RA sheet notes and screenshots are not evidence, but where they disagree with the coding, the application goes on a review list.
