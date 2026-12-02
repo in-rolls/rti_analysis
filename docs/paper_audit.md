@@ -111,3 +111,11 @@ The connected Drive supplied the three frozen extraction configuration files and
 The current Drive listing and local ZIP still lack 131 pinned receipt or response-document paths. Other receipt/response files are listed on Drive but have not all been downloaded; the full 1,473-file audit and status reconstruction remain incomplete. These limits do not change the frozen analytical results. Response extraction remains in this repository until the full cutover can be verified.
 
 The development fork is now `in-rolls/rti-paper`. Priyadarshi has transferred the original repository to `in-rolls/rti-analysis`. GitHub confirms the fork relationship, and that repository is now the destination for a subsequent paper PR.
+
+## Verification and update (2 December 2026)
+
+`make verify-raw` against the 29 October manifest (commit `cf183b9`) found all 1,473 files present with matching checksums on 2 December 2026 at 12:52 UTC, on a machine with the shared Drive synced. An independent Python check of every path hash and checksum agreed. The 131 receipt or response-document paths an earlier listing could not locate are therefore present. The gap was in that listing, not in the archive.
+
+The data date then moved to 2 December. The new freeze pins 2,090 files, including the RAs' portal status pages, and `make verify-raw` passes on it. A rebuild from the pinned originals, rerun independently on a copy of the repository, reproduced the derived files byte for byte. Ninety-three more replies were double-coded and adjudicated (see `design.md`). The filing rule now also counts an application the portal decided, which adds KA-150. The numbers in the paper and README are regenerated from these data. The portal status pages are pinned but not yet coded, so Telangana's rate is still a lower bound.
+
+`make restore` could not rebuild the pinned environment on this machine (R 4.5.2, while the lockfile records R 4.6.0; `Matrix` would not compile). `make check` passed with the installed packages: 213 assertions, one skipped test that needs the originals, lint and privacy.

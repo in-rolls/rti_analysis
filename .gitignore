@@ -32,3 +32,4 @@ renv/library/
 *.fdb_latexmk
 *.fls
 *.xdv
+data/cleaned/

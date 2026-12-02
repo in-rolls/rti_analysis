@@ -1,46 +1,46 @@
 app_id,state,group,reg_cell,sheet_filing_date,sheet_response_date,ack_date,ack_method,first_transfer_on,transferred_on,first_fee_on,fee_demanded_on,disposed_on,returned_on,rejected_on,email_response_on,appeal_filed_on,first_email_response,first_response_kind,first_response_method,first_response_confidence,first_email_response_strict,fee_amount_inr,n_reply_pdfs,n_receipts,filed,filing_date,filing_date_source,first_response,first_response_strict
 DL-001,DL,RA2_RA4,number,2026-09-26,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-26,RA sheet,,
 DL-002,DL,RA2_RA4,number,2026-09-26,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-26,RA sheet,,
-DL-003,DL,RA2_RA4,number,2026-09-19,,,,,,,,,,,,,,,,,,,1,1,1,2026-09-19,RA sheet,,
+DL-003,DL,RA2_RA4,number,2026-09-19,,,,,,,,,,,,,,,,,,,2,1,1,2026-09-19,RA sheet,,
 DL-004,DL,RA1_RA3,number,2026-09-27,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-27,RA sheet,,
-DL-005,DL,RA1_RA3,number,2026-09-27,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-27,RA sheet,,
+DL-005,DL,RA1_RA3,number,2026-09-27,,,,,,,,,,,,,,,,,,,1,1,1,2026-09-27,RA sheet,,
 DL-006,DL,RA1_RA3,number,2026-09-27,,,,,,,,,,,2026-10-14,,2026-10-14,pio_email,reg_no_in_text,high,2026-10-14,,1,1,1,2026-09-27,RA sheet,2026-10-14,2026-10-14
-DL-007,DL,RA2_RA4,number,2026-09-19,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-19,RA sheet,,
+DL-007,DL,RA2_RA4,number,2026-09-19,,,,,,,,,,,,,,,,,,,1,1,1,2026-09-19,RA sheet,,
 DL-008,DL,RA2_RA4,number,2026-09-19,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-19,RA sheet,,
-DL-009,DL,RA1_RA3,number,2026-09-27,,,,,,,,,,,2026-10-08,,2026-10-08,pio_email,reg_no_in_text,high,2026-10-08,,9,1,1,2026-09-27,RA sheet,2026-10-08,2026-10-08
-DL-010,DL,RA2_RA4,number,2026-09-19,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-19,RA sheet,,
-DL-011,DL,RA1_RA3,number,2026-09-27,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-27,RA sheet,,
+DL-009,DL,RA1_RA3,number,2026-09-27,,,,,,,,,,,2026-10-08,,2026-10-08,pio_email,reg_no_in_text,high,2026-10-08,,19,1,1,2026-09-27,RA sheet,2026-10-08,2026-10-08
+DL-010,DL,RA2_RA4,number,2026-09-19,,,,,,,,,,,,,,,,,,,1,1,1,2026-09-19,RA sheet,,
+DL-011,DL,RA1_RA3,number,2026-09-27,,,,,,,,,,,,,,,,,,,1,1,1,2026-09-27,RA sheet,,
 DL-012,DL,RA1_RA3,number,2026-09-27,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-27,RA sheet,,
-DL-013,DL,RA1_RA3,number,2026-09-27,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-27,RA sheet,,
+DL-013,DL,RA1_RA3,number,2026-09-27,,,,,,,,,,,,,,,,,,,1,1,1,2026-09-27,RA sheet,,
 DL-014,DL,RA2_RA4,number,2026-09-21,,,,,,,,,,,2026-10-16,,2026-10-16,pio_email,reg_no_in_text,high,2026-10-16,,1,1,1,2026-09-21,RA sheet,2026-10-16,2026-10-16
 DL-015,DL,RA1_RA3,number,2026-09-27,,,,,,,,,,,2026-10-21,,2026-10-21,pio_email,reg_no_in_text,high,2026-10-21,,2,1,1,2026-09-27,RA sheet,2026-10-21,2026-10-21
-DL-016,DL,RA2_RA4,number,2026-09-26,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-26,RA sheet,,
-DL-017,DL,RA1_RA3,number,2026-09-27,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-27,RA sheet,,
-DL-018,DL,RA2_RA4,number,2026-09-26,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-26,RA sheet,,
-DL-019,DL,RA2_RA4,number,2026-09-26,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-26,RA sheet,,
-DL-020,DL,RA1_RA3,number,2026-09-27,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-27,RA sheet,,
+DL-016,DL,RA2_RA4,number,2026-09-26,,,,,,,,,,,,,,,,,,,1,1,1,2026-09-26,RA sheet,,
+DL-017,DL,RA1_RA3,number,2026-09-27,,,,,,,,,,,,,,,,,,,1,1,1,2026-09-27,RA sheet,,
+DL-018,DL,RA2_RA4,number,2026-09-26,,,,,,,,,,,,,,,,,,,2,1,1,2026-09-26,RA sheet,,
+DL-019,DL,RA2_RA4,number,2026-09-26,,,,,,,,,,,,,,,,,,,1,1,1,2026-09-26,RA sheet,,
+DL-020,DL,RA1_RA3,number,2026-09-27,,,,,,,,,,,,,,,,,,,1,1,1,2026-09-27,RA sheet,,
 DL-021,DL,RA2_RA4,number,2026-09-21,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-21,RA sheet,,
-DL-022,DL,RA1_RA3,number,2026-09-27,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-27,RA sheet,,
+DL-022,DL,RA1_RA3,number,2026-09-27,,,,,,,,,,,,,,,,,,,1,1,1,2026-09-27,RA sheet,,
 DL-023,DL,RA2_RA4,number,2026-10-01,,,,,,,,,,,,,,,,,,,0,0,1,2026-10-01,RA sheet,,
 DL-024,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-26,RA sheet,,
-DL-025,DL,RA2_RA4,number,2026-10-01,,,,,,,,,,,,,,,,,,,0,0,1,2026-10-01,RA sheet,,
-DL-026,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-26,RA sheet,,
-DL-027,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-26,RA sheet,,
+DL-025,DL,RA2_RA4,number,2026-10-01,,,,,,,,,,,,,,,,,,,1,0,1,2026-10-01,RA sheet,,
+DL-026,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,1,1,1,2026-10-26,RA sheet,,
+DL-027,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,1,1,1,2026-10-26,RA sheet,,
 DL-028,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-26,RA sheet,,
-DL-029,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-26,RA sheet,,
-DL-030,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-26,RA sheet,,
-DL-031,DL,RA2_RA4,number,2026-09-30,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-30,RA sheet,,
-DL-032,DL,RA2_RA4,number,2026-09-30,,,,,,,,,,,,,,,,,,,2,1,1,2026-09-30,RA sheet,,
+DL-029,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,1,1,1,2026-10-26,RA sheet,,
+DL-030,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,1,1,1,2026-10-26,RA sheet,,
+DL-031,DL,RA2_RA4,number,2026-09-30,,,,,,,,,,,,,,,,,,,1,1,1,2026-09-30,RA sheet,,
+DL-032,DL,RA2_RA4,number,2026-09-30,,,,,,,,,,,,,,,,,,,4,1,1,2026-09-30,RA sheet,,
 DL-033,DL,RA2_RA4,number,2026-09-30,,,,,,,,,,,,,,,,,,,1,1,1,2026-09-30,RA sheet,,
-DL-034,DL,RA2_RA4,number,2026-09-30,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-30,RA sheet,,
+DL-034,DL,RA2_RA4,number,2026-09-30,,,,,,,,,,,,,,,,,,,1,1,1,2026-09-30,RA sheet,,
 DL-035,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-26,RA sheet,,
 DL-036,DL,RA2_RA4,number,2026-09-30,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-30,RA sheet,,
-DL-037,DL,RA2_RA4,number,2026-10-01,,,,,,,,,,,,,,,,,,,0,0,1,2026-10-01,RA sheet,,
-DL-038,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-26,RA sheet,,
-DL-039,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-26,RA sheet,,
+DL-037,DL,RA2_RA4,number,2026-10-01,,,,,,,,,,,,,,,,,,,1,0,1,2026-10-01,RA sheet,,
+DL-038,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,1,1,1,2026-10-26,RA sheet,,
+DL-039,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,2026-11-04,,2026-11-04,pio_email,reg_no_in_text,high,2026-11-04,,2,1,1,2026-10-26,RA sheet,2026-11-04,2026-11-04
 DL-040,DL,RA2_RA4,number,2026-09-30,,,,,,,,,,,2026-10-09,,2026-10-09,pio_email,reg_no_in_text,high,2026-10-09,,2,1,1,2026-09-30,RA sheet,2026-10-09,2026-10-09
-DL-041,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-26,RA sheet,,
-DL-042,DL,RA2_RA4,number,2026-10-01,,,,,,,,,,,,,,,,,,,1,0,1,2026-10-01,RA sheet,,
+DL-041,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,1,1,1,2026-10-26,RA sheet,,
+DL-042,DL,RA2_RA4,number,2026-10-01,,,,,,,,,,,2026-11-27,,2026-11-27,pio_email,office_and_date,low,,,1,0,1,2026-10-01,RA sheet,2026-11-27,
 DL-043,DL,RA2_RA4,number,2026-10-01,,,,,,,,,,,,,,,,,,,0,0,1,2026-10-01,RA sheet,,
 DL-044,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-26,RA sheet,,
 KA-001,KA,RA2_RA4,number,2026-09-11,,2026-09-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-11,portal acknowledgment,,
@@ -48,36 +48,36 @@ KA-002,KA,RA2_RA4,number,2026-09-11,,2026-09-11,reg_no,,,,,2026-09-25,,,2026-09-
 KA-003,KA,RA2_RA4,number,2026-09-11,,2026-09-11,reg_no,,,,,2026-09-24,,,,,2026-09-24,disposed,reg_no,high,2026-09-24,,1,1,1,2026-09-11,portal acknowledgment,2026-09-24,2026-09-24
 KA-004,KA,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-17,portal acknowledgment,,
 KA-005,KA,RA2_RA4,number,2026-09-28,,2026-09-28,reg_no,,,,,,2026-10-05,,,,2026-10-05,returned,reg_no,high,2026-10-05,,1,1,1,2026-09-28,portal acknowledgment,2026-10-05,2026-10-05
-KA-006,KA,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-17,portal acknowledgment,,
-KA-007,KA,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,,,2026-10-17,,,2026-10-17,rejected,reg_no,high,2026-10-17,,0,1,1,2026-10-17,portal acknowledgment,2026-10-17,2026-10-17
+KA-006,KA,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,2026-11-25,,,,,2026-11-25,disposed,reg_no,high,2026-11-25,,1,1,1,2026-10-17,portal acknowledgment,2026-11-25,2026-11-25
+KA-007,KA,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,,,2026-10-17,,,2026-10-17,rejected,reg_no,high,2026-10-17,,1,1,1,2026-10-17,portal acknowledgment,2026-10-17,2026-10-17
 KA-008,KA,RA2_RA4,number,2026-09-11,,2026-09-11,reg_no,,,,,,,,2026-10-07,,2026-10-07,pio_email,reg_no_in_text,high,2026-10-07,,2,1,1,2026-09-11,portal acknowledgment,2026-10-07,2026-10-07
-KA-009,KA,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-17,portal acknowledgment,,
+KA-009,KA,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,,,,2026-11-23,,2026-11-23,pio_email,pio_email,high,2026-11-23,,8,1,1,2026-10-17,portal acknowledgment,2026-11-23,2026-11-23
 KA-010,KA,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-17,portal acknowledgment,,
 KA-011,KA,RA1_RA3,number,2026-09-12,,2026-09-12,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-12,portal acknowledgment,,
 KA-012,KA,RA2_RA4,number,2026-09-11,,2026-09-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-11,portal acknowledgment,,
 KA-013,KA,RA1_RA3,number,2026-09-12,,2026-09-12,reg_no,,,,,,2026-10-05,,,,2026-10-05,returned,reg_no,high,2026-10-05,,1,1,1,2026-09-12,portal acknowledgment,2026-10-05,2026-10-05
 KA-014,KA,RA2_RA4,number,2026-09-28,,2026-09-28,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-28,portal acknowledgment,,
-KA-015,KA,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-17,portal acknowledgment,,
+KA-015,KA,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,2026-10-30,,,,,2026-10-30,disposed,reg_no,high,2026-10-30,,2,1,1,2026-10-17,portal acknowledgment,2026-10-30,2026-10-30
 KA-016,KA,RA2_RA4,number,2026-09-11,,2026-09-11,reg_no,,,,,,2026-09-29,,,,2026-09-29,returned,reg_no,high,2026-09-29,,1,1,1,2026-09-11,portal acknowledgment,2026-09-29,2026-09-29
 KA-017,KA,RA2_RA4,number,2026-09-11,,2026-09-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-11,portal acknowledgment,,
 KA-018,KA,RA2_RA4,number,2026-09-28,,2026-09-28,reg_no,,,,,2026-10-28,,,,,2026-10-28,disposed,reg_no,high,2026-10-28,,0,1,1,2026-09-28,portal acknowledgment,2026-10-28,2026-10-28
 KA-019,KA,RA2_RA4,number,2026-09-11,,2026-09-11,reg_no,,,,,2026-09-26,,,,,2026-09-26,disposed,reg_no,high,2026-09-26,,1,1,1,2026-09-11,portal acknowledgment,2026-09-26,2026-09-26
 KA-020,KA,RA2_RA4,number,2026-09-29,,2026-09-29,reg_no,,,,,,2026-10-06,,2026-10-06,,2026-10-06,pio_email,reg_no_in_text,high,2026-10-06,,2,0,1,2026-09-29,portal acknowledgment,2026-10-06,2026-10-06
-KA-021,KA,RA2_RA4,number,2026-09-11,,2026-09-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-11,portal acknowledgment,,
+KA-021,KA,RA2_RA4,number,2026-09-11,,2026-09-11,reg_no,,,,,2026-11-19,,,,,2026-11-19,disposed,reg_no,high,2026-11-19,,0,1,1,2026-09-11,portal acknowledgment,2026-11-19,2026-11-19
 KA-022,KA,RA1_RA3,number,2026-09-12,,2026-09-12,reg_no,,,,,,2026-09-16,,,,2026-09-16,returned,reg_no,high,2026-09-16,,1,1,1,2026-09-12,portal acknowledgment,2026-09-16,2026-09-16
 KA-023,KA,RA2_RA4,number,2026-09-29,,2026-09-29,reg_no,,,,,2026-10-28,,,,,2026-10-28,disposed,reg_no,high,2026-10-28,,1,0,1,2026-09-29,portal acknowledgment,2026-10-28,2026-10-28
 KA-024,KA,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,2026-10-22,,,2026-10-22,,2026-10-22,pio_email,office_and_date,low,2026-10-22,,1,1,1,2026-10-17,portal acknowledgment,2026-10-22,2026-10-22
 KA-025,KA,RA1_RA3,number,2026-09-15,,2026-09-12,authority_name,,,,,,,,,,,,,,,,1,1,1,2026-09-12,portal acknowledgment,,
-KA-026,KA,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-17,portal acknowledgment,,
-KA-027,KA,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,2026-10-28,2026-10-28,,,,,,,,,,,,,,0,1,1,2026-10-17,portal acknowledgment,,
-KA-028,KA,RA2_RA4,number,2026-10-04,,2026-10-04,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-04,portal acknowledgment,,
+KA-026,KA,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,2026-11-09,2026-11-09,2026-11-17,,,,,2026-11-17,disposed,reg_no,high,2026-11-17,30,2,1,1,2026-10-17,portal acknowledgment,2026-11-17,2026-11-17
+KA-027,KA,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,2026-10-28,2026-10-28,,,,,,,,,,,,,,1,1,1,2026-10-17,portal acknowledgment,,
+KA-028,KA,RA2_RA4,number,2026-10-04,,2026-10-04,reg_no,,,,,,2026-11-03,,,,2026-11-03,returned,reg_no,high,2026-11-03,,0,1,1,2026-10-04,portal acknowledgment,2026-11-03,2026-11-03
 KA-029,KA,RA2_RA4,number,2026-09-11,,2026-09-11,reg_no,,,,,2026-10-08,,,,,2026-10-08,disposed,reg_no,high,2026-10-08,,1,1,1,2026-09-11,portal acknowledgment,2026-10-08,2026-10-08
-KA-030,KA,RA2_RA4,number,2026-09-11,,2026-09-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-11,portal acknowledgment,,
+KA-030,KA,RA2_RA4,number,2026-09-11,,2026-09-11,reg_no,,,,,2026-11-13,,,,,2026-11-13,disposed,reg_no,high,2026-11-13,,1,1,1,2026-09-11,portal acknowledgment,2026-11-13,2026-11-13
 KA-031,KA,RA2_RA4,number,2026-09-12,,2026-09-12,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-12,portal acknowledgment,,
 KA-032,KA,RA2_RA4,number,2026-10-04,,2026-10-04,reg_no,,,,,,2026-10-29,,,,2026-10-29,returned,reg_no,high,2026-10-29,,1,1,1,2026-10-04,portal acknowledgment,2026-10-29,2026-10-29
 KA-033,KA,RA2_RA4,number,2026-09-12,,2026-09-12,reg_no,,,,,2026-09-23,,,,,2026-09-23,disposed,reg_no,high,2026-09-23,,1,1,1,2026-09-12,portal acknowledgment,2026-09-23,2026-09-23
 KA-034,KA,RA1_RA3,number,2026-09-15,,2026-09-15,reg_no,,,,,2026-10-14,,,2026-10-13,,2026-10-13,pio_email,pio_email,high,2026-10-13,,1,1,1,2026-09-15,portal acknowledgment,2026-10-13,2026-10-13
-KA-035,KA,RA1_RA3,number,2026-09-15,,2026-09-15,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-15,portal acknowledgment,,
+KA-035,KA,RA1_RA3,number,2026-09-15,,2026-09-15,reg_no,,,,,,,,,,,,,,,,2,1,1,2026-09-15,portal acknowledgment,,
 KA-036,KA,RA1_RA3,number,2026-09-15,,2026-09-15,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-09-15,portal acknowledgment,,
 KA-037,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 KA-038,KA,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-17,portal acknowledgment,,
@@ -86,27 +86,27 @@ KA-040,KA,RA2_RA4,number,2026-09-12,,2026-09-12,reg_no,,,,,,2026-10-08,,,,2026-1
 KA-041,KA,RA2_RA4,number,2026-10-04,,2026-10-04,reg_no,,,,,2026-10-17,,,2026-10-13,,2026-10-13,pio_email,office_and_date,low,2026-10-17,,1,1,1,2026-10-04,portal acknowledgment,2026-10-13,2026-10-17
 KA-042,KA,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-17,portal acknowledgment,,
 KA-043,KA,RA2_RA4,number,2026-10-04,,2026-10-04,reg_no,,,,,2026-10-14,,,,,2026-10-14,disposed,reg_no,high,2026-10-14,,1,1,1,2026-10-04,portal acknowledgment,2026-10-14,2026-10-14
-KA-044,KA,RA1_RA3,number,2026-10-19,,2026-10-19,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-19,portal acknowledgment,,
+KA-044,KA,RA1_RA3,number,2026-10-19,,2026-10-19,reg_no,,,,,2026-11-17,,,2026-11-17,,2026-11-17,disposed,reg_no,high,2026-11-17,,4,1,1,2026-10-19,portal acknowledgment,2026-11-17,2026-11-17
 KA-045,KA,RA1_RA3,number,2026-09-15,,2026-09-15,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-15,portal acknowledgment,,
 KA-046,KA,RA2_RA4,number,2026-09-12,,2026-09-12,reg_no,,,,,,2026-10-05,,2026-10-05,,2026-10-05,returned,reg_no,high,2026-10-05,,1,1,1,2026-09-12,portal acknowledgment,2026-10-05,2026-10-05
 KA-047,KA,RA2_RA4,number,2026-09-12,,2026-09-12,reg_no,,,,,2026-10-09,,,2026-10-09,,2026-10-09,disposed,reg_no,high,2026-10-09,,1,1,1,2026-09-12,portal acknowledgment,2026-10-09,2026-10-09
-KA-048,KA,RA1_RA3,number,2026-10-25,,2026-10-25,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-25,portal acknowledgment,,
+KA-048,KA,RA1_RA3,number,2026-10-25,,2026-10-25,reg_no,,,,,,2026-11-24,,2026-11-24,,2026-11-24,pio_email,reg_no_in_text,high,2026-11-24,,2,1,1,2026-10-25,portal acknowledgment,2026-11-24,2026-11-24
 KA-049,KA,RA1_RA3,number,2026-10-25,,2026-10-25,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-25,portal acknowledgment,,
-KA-050,KA,RA1_RA3,number,2026-10-25,,2026-10-25,reg_no,,,,,,2026-10-29,,,,2026-10-29,returned,reg_no,high,2026-10-29,,0,1,1,2026-10-25,portal acknowledgment,2026-10-29,2026-10-29
+KA-050,KA,RA1_RA3,number,2026-10-25,,2026-10-25,reg_no,,,,,,2026-10-29,,,,2026-10-29,returned,reg_no,high,2026-10-29,,1,1,1,2026-10-25,portal acknowledgment,2026-10-29,2026-10-29
 KA-051,KA,RA2_RA4,number,2026-09-12,,2026-09-12,reg_no,,,,,,2026-10-08,,,,2026-10-08,returned,reg_no,high,2026-10-08,,1,1,1,2026-09-12,portal acknowledgment,2026-10-08,2026-10-08
 KA-052,KA,RA2_RA4,number,2026-09-12,,2026-09-12,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-12,portal acknowledgment,,
-KA-053,KA,RA1_RA3,number,2026-10-25,,2026-10-25,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-25,portal acknowledgment,,
+KA-053,KA,RA1_RA3,number,2026-10-25,,2026-10-25,reg_no,,,,,2026-10-31,,,,,2026-10-31,disposed,reg_no,high,2026-10-31,,2,1,1,2026-10-25,portal acknowledgment,2026-10-31,2026-10-31
 KA-054,KA,RA2_RA4,number,2026-10-04,,2026-10-04,reg_no,,,,,,2026-10-08,,,,2026-10-08,returned,reg_no,high,2026-10-08,,1,1,1,2026-10-04,portal acknowledgment,2026-10-08,2026-10-08
 KA-055,KA,RA2_RA4,number,2026-09-12,,2026-09-12,reg_no,,,,,,2026-09-19,,,,2026-09-19,returned,reg_no,high,2026-09-19,,1,1,1,2026-09-12,portal acknowledgment,2026-09-19,2026-09-19
 KA-056,KA,RA1_RA3,number,2026-09-16,,2026-09-16,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-16,portal acknowledgment,,
 KA-057,KA,RA2_RA4,number,2026-09-12,,2026-09-12,reg_no,,,,,2026-09-18,,,,,2026-09-18,disposed,reg_no,high,2026-09-18,,2,1,1,2026-09-12,portal acknowledgment,2026-09-18,2026-09-18
 KA-058,KA,RA1_RA3,number,2026-09-16,,2026-09-16,reg_no,,,,,,2026-09-21,,,,2026-09-21,returned,reg_no,high,2026-09-21,,2,1,1,2026-09-16,portal acknowledgment,2026-09-21,2026-09-21
 KA-059,KA,RA1_RA3,number,2026-09-16,,2026-09-16,reg_no,,,,,2026-10-03,,,,,2026-10-03,disposed,reg_no,high,2026-10-03,,1,1,1,2026-09-16,portal acknowledgment,2026-10-03,2026-10-03
-KA-060,KA,RA1_RA3,number,2026-09-16,,2026-09-16,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-16,portal acknowledgment,,
+KA-060,KA,RA1_RA3,number,2026-09-16,,2026-09-16,reg_no,,,,,,,,2026-10-31,,2026-10-31,pio_email,pio_email,high,2026-10-31,,0,1,1,2026-09-16,portal acknowledgment,2026-10-31,2026-10-31
 KA-061,KA,RA2_RA4,number,2026-09-13,,2026-09-13,reg_no,,,,,,2026-09-25,,,,2026-09-25,returned,reg_no,high,2026-09-25,,1,1,1,2026-09-13,portal acknowledgment,2026-09-25,2026-09-25
 KA-062,KA,RA1_RA3,number,2026-09-16,,2026-09-16,authority_name,,,,,,,,,,,,,,,,0,1,1,2026-09-16,portal acknowledgment,,
 KA-063,KA,RA1_RA3,number,2026-10-25,,2026-10-25,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-25,portal acknowledgment,,
-KA-064,KA,RA1_RA3,number,2026-10-28,,2026-10-28,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-28,portal acknowledgment,,
+KA-064,KA,RA1_RA3,number,2026-10-28,,2026-10-28,reg_no,,,,,,2026-10-31,,,,2026-10-31,returned,reg_no,high,2026-10-31,,1,1,1,2026-10-28,portal acknowledgment,2026-10-31,2026-10-31
 KA-065,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 KA-066,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 KA-067,KA,RA1_RA3,number,2026-09-16,,2026-09-16,reg_no,,,,,2026-10-14,,,2026-10-14,,2026-10-14,pio_email,override,manual,2026-10-14,,4,1,1,2026-09-16,portal acknowledgment,2026-10-14,2026-10-14
@@ -116,10 +116,10 @@ KA-070,KA,RA2_RA4,number,2026-10-04,,2026-10-04,reg_no,,,,,,,,,,,,,,,,0,1,1,2026
 KA-071,KA,RA2_RA4,number,2026-10-04,,2026-10-04,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-04,portal acknowledgment,,
 KA-072,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 KA-073,KA,RA2_RA4,number,2026-09-13,,2026-09-13,reg_no,,,,,,2026-10-06,,2026-10-06,,2026-10-06,pio_email,override,manual,2026-10-06,,1,1,1,2026-09-13,portal acknowledgment,2026-10-06,2026-10-06
-KA-074,KA,RA2_RA4,number,2026-10-04,,2026-10-04,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-04,portal acknowledgment,,
+KA-074,KA,RA2_RA4,number,2026-10-04,,2026-10-04,reg_no,,,,,,2026-11-03,,2026-11-03,,2026-11-03,returned,reg_no,high,2026-11-03,,1,1,1,2026-10-04,portal acknowledgment,2026-11-03,2026-11-03
 KA-075,KA,RA1_RA3,number,2026-09-16,,2026-09-16,reg_no,,,,,2026-10-06,,,,,2026-10-06,disposed,reg_no,high,2026-10-06,,1,1,1,2026-09-16,portal acknowledgment,2026-10-06,2026-10-06
 KA-076,KA,RA2_RA4,number,2026-10-04,,2026-10-04,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-04,portal acknowledgment,,
-KA-077,KA,RA2_RA4,number,2026-10-04,,2026-10-04,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-04,portal acknowledgment,,
+KA-077,KA,RA2_RA4,number,2026-10-04,,2026-10-04,reg_no,,,,,,2026-11-03,,2026-11-03,,2026-11-03,pio_email,office_and_date,low,2026-11-03,,1,1,1,2026-10-04,portal acknowledgment,2026-11-03,2026-11-03
 KA-078,KA,RA1_RA3,number,2026-09-20,,2026-09-20,reg_no,,,,,2026-10-16,,,2026-10-16,,2026-10-16,pio_email,reg_no_in_text,high,2026-10-16,,1,1,1,2026-09-20,portal acknowledgment,2026-10-16,2026-10-16
 KA-079,KA,RA2_RA4,number,2026-10-04,,2026-10-04,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-04,portal acknowledgment,,
 KA-080,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
@@ -132,15 +132,15 @@ KA-086,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 KA-087,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 KA-088,KA,RA2_RA4,number,2026-09-13,,2026-09-13,reg_no,,,,,2026-10-13,,,,,2026-10-13,disposed,reg_no,high,2026-10-13,,0,1,1,2026-09-13,portal acknowledgment,2026-10-13,2026-10-13
 KA-089,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-KA-090,KA,RA2_RA4,number,2026-10-07,,2026-10-07,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-07,portal acknowledgment,,
+KA-090,KA,RA2_RA4,number,2026-10-07,,2026-10-07,reg_no,,,,,,,,2026-11-06,,2026-11-06,pio_email,pio_email,high,2026-11-06,,1,1,1,2026-10-07,portal acknowledgment,2026-11-06,2026-11-06
 KA-091,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 KA-092,KA,RA2_RA4,number,2026-10-07,,2026-10-07,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-07,portal acknowledgment,,
-KA-093,KA,RA2_RA4,number,2026-10-07,,2026-10-07,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-07,portal acknowledgment,,
+KA-093,KA,RA2_RA4,number,2026-10-07,,2026-10-07,reg_no,,,,,2026-11-17,,,,,2026-11-17,disposed,reg_no,high,2026-11-17,,0,1,1,2026-10-07,portal acknowledgment,2026-11-17,2026-11-17
 KA-094,KA,RA2_RA4,number,2026-09-13,,2026-09-13,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-13,portal acknowledgment,,
-KA-095,KA,RA2_RA4,number,2026-10-07,,2026-10-07,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-07,portal acknowledgment,,
+KA-095,KA,RA2_RA4,number,2026-10-07,,2026-10-07,reg_no,,,,,,2026-11-06,,,,2026-11-06,returned,reg_no,high,2026-11-06,,1,1,1,2026-10-07,portal acknowledgment,2026-11-06,2026-11-06
 KA-096,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 KA-097,KA,RA1_RA3,number,2026-09-20,,2026-09-20,reg_no,,,,,,2026-09-22,,,,2026-09-22,returned,reg_no,high,2026-09-22,,1,1,1,2026-09-20,portal acknowledgment,2026-09-22,2026-09-22
-KA-098,KA,RA2_RA4,number,2026-10-07,,2026-10-07,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-07,portal acknowledgment,,
+KA-098,KA,RA2_RA4,number,2026-10-07,,2026-10-07,reg_no,,,2026-11-03,2026-11-03,,,,,,,,,,,160,0,1,1,2026-10-07,portal acknowledgment,,
 KA-099,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 KA-100,KA,RA2_RA4,number,2026-09-14,,2026-09-14,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-14,portal acknowledgment,,
 KA-101,KA,RA2_RA4,number,2026-10-07,,2026-10-07,reg_no,,,,,2026-10-12,,,,,2026-10-12,disposed,reg_no,high,2026-10-12,,0,1,1,2026-10-07,portal acknowledgment,2026-10-12,2026-10-12
@@ -151,12 +151,12 @@ KA-105,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 KA-106,KA,RA2_RA4,number,2026-10-09,,2026-10-09,reg_no,,,2026-10-17,2026-10-17,,,,,,,,,,,20,1,1,1,2026-10-09,portal acknowledgment,,
 KA-107,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 KA-108,KA,RA2_RA4,number,2026-09-14,,2026-09-14,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-14,portal acknowledgment,,
-KA-109,KA,RA2_RA4,number,2026-10-09,,2026-10-09,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-09,portal acknowledgment,,
-KA-110,KA,RA1_RA3,number,2026-09-20,,2026-09-20,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-20,portal acknowledgment,,
+KA-109,KA,RA2_RA4,number,2026-10-09,,2026-10-09,reg_no,,,,,2026-11-19,,,,,2026-11-19,disposed,reg_no,high,2026-11-19,,0,1,1,2026-10-09,portal acknowledgment,2026-11-19,2026-11-19
+KA-110,KA,RA1_RA3,number,2026-09-20,,2026-09-20,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-09-20,portal acknowledgment,,
 KA-111,KA,RA2_RA4,number,2026-09-14,,2026-09-14,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-14,portal acknowledgment,,
 KA-112,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 KA-113,KA,RA1_RA3,number,2026-09-20,,2026-09-20,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-20,portal acknowledgment,,
-KA-114,KA,RA2_RA4,number,2026-10-09,,2026-10-09,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-09,portal acknowledgment,,
+KA-114,KA,RA2_RA4,number,2026-10-09,,2026-10-09,reg_no,,,,,,,,2026-11-06,,2026-11-06,pio_email,override,manual,2026-11-06,,1,1,1,2026-10-09,portal acknowledgment,2026-11-06,2026-11-06
 KA-115,KA,RA1_RA3,number,2026-09-20,,2026-09-20,reg_no,,,,,,2026-09-21,,,,2026-09-21,returned,reg_no,high,2026-09-21,,1,1,1,2026-09-20,portal acknowledgment,2026-09-21,2026-09-21
 KA-116,KA,RA2_RA4,number,2026-10-09,,2026-10-09,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-09,portal acknowledgment,,
 KA-117,KA,RA1_RA3,number,2026-09-20,,2026-09-20,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-09-20,portal acknowledgment,,
@@ -170,13 +170,13 @@ KA-124,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 KA-125,KA,RA2_RA4,number,2026-09-14,,2026-09-14,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-14,portal acknowledgment,,
 KA-126,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 KA-127,KA,RA2_RA4,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,0,1,2026-10-11,portal acknowledgment,,
-KA-128,KA,RA2_RA4,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,0,1,2026-10-11,portal acknowledgment,,
+KA-128,KA,RA2_RA4,number,2026-10-11,,2026-10-11,reg_no,,,,,2026-11-13,,,,,2026-11-13,disposed,reg_no,high,2026-11-13,,1,0,1,2026-10-11,portal acknowledgment,2026-11-13,2026-11-13
 KA-129,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 KA-130,KA,RA2_RA4,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
 KA-131,KA,RA2_RA4,number,2026-09-14,,2026-09-14,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-14,portal acknowledgment,,
 KA-132,KA,RA1_RA3,number,2026-09-20,,2026-09-20,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-20,portal acknowledgment,,
 KA-133,KA,RA2_RA4,number,2026-09-14,,2026-09-14,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-14,portal acknowledgment,,
-KA-134,KA,RA1_RA3,number,2026-09-20,,2026-09-20,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-20,portal acknowledgment,,
+KA-134,KA,RA1_RA3,number,2026-09-20,,2026-09-20,reg_no,,,,,2026-11-21,,,,,2026-11-21,disposed,reg_no,high,2026-11-21,,1,1,1,2026-09-20,portal acknowledgment,2026-11-21,2026-11-21
 KA-135,KA,RA2_RA4,number,2026-10-11,,2026-10-11,reg_no,,,,,2026-10-12,,,,,2026-10-12,disposed,reg_no,high,2026-10-12,,0,1,1,2026-10-11,portal acknowledgment,2026-10-12,2026-10-12
 KA-136,KA,RA2_RA4,number,2026-09-14,,2026-09-14,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-14,portal acknowledgment,,
 KA-137,KA,RA1_RA3,number,2026-09-20,,2026-09-20,reg_no,,,,,,2026-10-22,,,,2026-10-22,returned,reg_no,high,2026-10-22,,2,1,1,2026-09-20,portal acknowledgment,2026-10-22,2026-10-22
@@ -189,17 +189,17 @@ KA-143,KA,RA2_RA4,number,2026-09-14,,2026-09-14,reg_no,,,,,,,,,,,,,,,,0,1,1,2026
 KA-144,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 KA-145,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 KA-146,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-KA-147,KA,RA2_RA4,number,2026-09-16,,2026-09-16,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-16,portal acknowledgment,,
+KA-147,KA,RA2_RA4,number,2026-09-16,,2026-09-16,reg_no,,,,,,,2026-10-31,,,2026-10-31,rejected,reg_no,high,2026-10-31,,1,1,1,2026-09-16,portal acknowledgment,2026-10-31,2026-10-31
 KA-148,KA,RA2_RA4,number,2026-09-16,,2026-09-16,reg_no,,,,,2026-10-28,,,,,2026-10-28,disposed,reg_no,high,2026-10-28,,1,1,1,2026-09-16,portal acknowledgment,2026-10-28,2026-10-28
 KA-149,KA,RA1_RA3,number,2026-10-06,,2026-10-06,reg_no,2026-10-15,2026-10-15,,,,,,,,,,,,,,1,1,1,2026-10-06,portal acknowledgment,,
-KA-150,KA,RA1_RA3,text,2026-10-11,,,,,,,,,,,,,,,,,,,0,0,0,,,,
+KA-150,KA,RA1_RA3,text,2026-10-11,,,,,,,,,,2026-11-06,,,2026-11-06,rejected,override,manual,2026-11-06,,0,0,1,2026-10-11,RA sheet,2026-11-06,2026-11-06
 KA-151,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 KA-152,KA,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,2026-10-13,,,,2026-10-13,returned,audit_fix,manual,2026-10-13,,1,1,1,2026-10-11,portal acknowledgment,2026-10-13,2026-10-13
-KA-153,KA,RA2_RA4,number,2026-09-16,,2026-09-16,reg_no,,,,,2026-10-29,,,,,2026-10-29,disposed,reg_no,high,2026-10-29,,0,1,1,2026-09-16,portal acknowledgment,2026-10-29,2026-10-29
-KA-154,KA,RA2_RA4,number,2026-10-18,,2026-10-18,reg_no,,,,,,2026-10-29,,2026-10-29,,2026-10-29,pio_email,reg_no_in_text,high,2026-10-29,,2,1,1,2026-10-18,portal acknowledgment,2026-10-29,2026-10-29
+KA-153,KA,RA2_RA4,number,2026-09-16,,2026-09-16,reg_no,,,,,2026-10-29,,,,,2026-10-29,disposed,reg_no,high,2026-10-29,,1,1,1,2026-09-16,portal acknowledgment,2026-10-29,2026-10-29
+KA-154,KA,RA2_RA4,number,2026-10-18,,2026-10-18,reg_no,,,,,,2026-10-29,,2026-10-29,,2026-10-29,pio_email,reg_no_in_text,high,2026-10-29,,5,1,1,2026-10-18,portal acknowledgment,2026-10-29,2026-10-29
 KA-155,KA,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,2026-10-15,,,2026-10-15,rejected,reg_no,high,2026-10-15,,0,1,1,2026-10-11,portal acknowledgment,2026-10-15,2026-10-15
 KA-156,KA,RA2_RA4,number,2026-10-18,,2026-10-18,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-18,portal acknowledgment,,
-KA-157,KA,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
+KA-157,KA,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-10-11,portal acknowledgment,,
 KA-158,KA,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
 KA-159,KA,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
 KA-160,KA,RA2_RA4,number,2026-09-16,,2026-09-16,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-16,portal acknowledgment,,
@@ -209,7 +209,7 @@ KA-163,KA,RA2_RA4,number,2026-10-18,,2026-10-18,reg_no,,,,,,,,,,,,,,,,0,1,1,2026
 KA-164,KA,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
 KA-165,KA,RA2_RA4,number,2026-10-18,,2026-10-18,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-18,portal acknowledgment,,
 KA-166,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-KA-167,KA,RA2_RA4,number,2026-10-20,,2026-10-20,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-20,portal acknowledgment,,
+KA-167,KA,RA2_RA4,number,2026-10-20,,2026-10-18,override,,,,,,,,,,,,,,,,0,1,1,2026-10-18,portal acknowledgment,,
 KA-168,KA,RA1_RA3,number,2026-10-15,,2026-10-15,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-15,portal acknowledgment,,
 KA-169,KA,RA1_RA3,number,2026-10-15,,2026-10-15,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-15,portal acknowledgment,,
 KA-170,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
@@ -219,25 +219,25 @@ KA-173,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 KA-174,KA,RA2_RA4,number,2026-09-19,,2026-09-19,reg_no,,,,,,2026-10-27,,,,2026-10-27,returned,reg_no,high,2026-10-27,,0,1,1,2026-09-19,portal acknowledgment,2026-10-27,2026-10-27
 KA-175,KA,RA1_RA3,number,2026-10-15,,2026-10-15,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-15,portal acknowledgment,,
 KA-176,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-KA-177,KA,RA1_RA3,number,2026-10-15,,2026-10-15,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-15,portal acknowledgment,,
-KA-178,KA,RA2_RA4,number,2026-09-19,,2026-09-19,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-19,portal acknowledgment,,
+KA-177,KA,RA1_RA3,number,2026-10-15,,2026-10-15,reg_no,,,,,2026-11-06,,,,,2026-11-06,disposed,reg_no,high,2026-11-06,,2,1,1,2026-10-15,portal acknowledgment,2026-11-06,2026-11-06
+KA-178,KA,RA2_RA4,number,2026-09-19,,2026-09-19,reg_no,,,,,,2026-10-31,,2026-10-31,,2026-10-31,returned,reg_no,high,2026-10-31,,1,1,1,2026-09-19,portal acknowledgment,2026-10-31,2026-10-31
 KA-179,KA,RA2_RA4,number,2026-09-19,,2026-09-19,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-19,portal acknowledgment,,
 KA-180,KA,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-MH-001,MH,RA2_RA4,number,2026-09-26,,2026-09-26,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-26,portal acknowledgment,,
+MH-001,MH,RA2_RA4,number,2026-09-26,,2026-09-26,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-09-26,portal acknowledgment,,
 MH-002,MH,RA2_RA4,number,2026-09-26,,2026-09-26,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-26,portal acknowledgment,,
-MH-003,MH,RA2_RA4,number,2026-09-26,,2026-09-26,reg_no,,,,,,,,2026-10-26,,2026-10-26,pio_email,reg_no_in_text,high,2026-10-26,,0,1,1,2026-09-26,portal acknowledgment,2026-10-26,2026-10-26
-MH-004,MH,RA1_RA3,number,2026-09-27,,2026-09-27,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-27,portal acknowledgment,,
+MH-003,MH,RA2_RA4,number,2026-09-26,,2026-09-26,reg_no,,,,,,,,2026-10-26,,2026-10-26,pio_email,reg_no_in_text,high,2026-10-26,,1,1,1,2026-09-26,portal acknowledgment,2026-10-26,2026-10-26
+MH-004,MH,RA1_RA3,number,2026-09-27,,2026-09-27,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-09-27,portal acknowledgment,,
 MH-005,MH,RA2_RA4,number,2026-09-21,,2026-09-22,reg_no,,,,,,,,2026-10-24,,2026-10-24,pio_email,reg_no_in_text,high,2026-10-24,,3,1,1,2026-09-22,portal acknowledgment,2026-10-24,2026-10-24
 MH-006,MH,RA1_RA3,number,2026-09-15,,,,,,,,,,,,,,,,,,,1,1,1,2026-09-15,RA sheet,,
 MH-007,MH,RA2_RA4,number,2026-09-26,,2026-09-26,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-26,portal acknowledgment,,
-MH-008,MH,RA2_RA4,number,2026-09-26,,2026-09-26,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-26,portal acknowledgment,,
+MH-008,MH,RA2_RA4,number,2026-09-26,,2026-09-26,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-09-26,portal acknowledgment,,
 MH-009,MH,RA1_RA3,number,2026-09-27,,2026-09-27,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-27,portal acknowledgment,,
 MH-010,MH,RA2_RA4,number,2026-09-21,,2026-09-22,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-22,portal acknowledgment,,
 MH-011,MH,RA1_RA3,number,2026-09-27,,2026-09-27,reg_no,,,,,,,,2026-10-07,,2026-10-07,pio_email,reg_no_in_text,high,2026-10-07,,2,1,1,2026-09-27,portal acknowledgment,2026-10-07,2026-10-07
 MH-012,MH,RA1_RA3,number,2026-09-27,,2026-09-27,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-27,portal acknowledgment,,
-MH-013,MH,RA1_RA3,number,2026-09-27,,2026-09-27,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-27,portal acknowledgment,,
-MH-014,MH,RA1_RA3,number,2026-09-27,,2026-09-27,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-27,portal acknowledgment,,
-MH-015,MH,RA1_RA3,number,2026-10-05,,2026-10-05,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-05,portal acknowledgment,,
+MH-013,MH,RA1_RA3,number,2026-09-27,,2026-09-27,reg_no,,,,,,,,2026-11-27,,2026-11-27,pio_email,override,manual,2026-11-27,,3,1,1,2026-09-27,portal acknowledgment,2026-11-27,2026-11-27
+MH-014,MH,RA1_RA3,number,2026-09-27,,2026-09-27,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-09-27,portal acknowledgment,,
+MH-015,MH,RA1_RA3,number,2026-10-05,,2026-10-05,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-10-05,portal acknowledgment,,
 MH-016,MH,RA2_RA4,number,2026-09-25,,2026-09-25,reg_no,,,,,,,,2026-10-23,,2026-10-23,pio_email,pio_email,high,2026-10-23,,2,1,1,2026-09-25,portal acknowledgment,2026-10-23,2026-10-23
 MH-017,MH,RA2_RA4,number,2026-09-25,,2026-09-25,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-25,portal acknowledgment,,
 MH-018,MH,RA1_RA3,number,2026-09-27,,2026-09-27,reg_no,,,,,,,,,,,,,,,,2,1,1,2026-09-27,portal acknowledgment,,
@@ -246,28 +246,28 @@ MH-020,MH,RA1_RA3,number,2026-10-05,,2026-10-05,reg_no,,,,,,,,,,,,,,,,0,1,1,2026
 MH-021,MH,RA1_RA3,number,2026-09-27,,2026-09-27,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-27,portal acknowledgment,,
 MH-022,MH,RA2_RA4,number,2026-09-26,,2026-09-26,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-09-26,portal acknowledgment,,
 MH-023,MH,RA1_RA3,number,2026-09-27,,2026-09-27,reg_no,,,,,,,,2026-10-07,,2026-10-07,pio_email,reg_no_in_text,high,2026-10-07,,4,1,1,2026-09-27,portal acknowledgment,2026-10-07,2026-10-07
-MH-024,MH,RA1_RA3,number,2026-10-05,,2026-10-05,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-05,portal acknowledgment,,
+MH-024,MH,RA1_RA3,number,2026-10-05,,2026-10-05,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-10-05,portal acknowledgment,,
 MH-025,MH,RA2_RA4,number,2026-09-26,,2026-09-26,reg_no,,,,,,,,2026-10-27,,2026-10-27,pio_email,reg_no_in_text,high,2026-10-27,,1,1,1,2026-09-26,portal acknowledgment,2026-10-27,2026-10-27
 MH-026,MH,RA2_RA4,number,2026-09-25,,2026-09-25,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-25,portal acknowledgment,,
 MH-027,MH,RA2_RA4,number,2026-09-25,,2026-09-25,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-25,portal acknowledgment,,
 MH-028,MH,RA2_RA4,number,2026-09-25,,2026-09-25,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-09-25,portal acknowledgment,,
-MH-029,MH,RA1_RA3,number,2026-10-05,,2026-10-05,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-05,portal acknowledgment,,
+MH-029,MH,RA1_RA3,number,2026-10-05,,2026-10-05,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-10-05,portal acknowledgment,,
 MH-030,MH,RA1_RA3,number,2026-09-27,,2026-09-27,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-27,portal acknowledgment,,
 MH-031,MH,RA2_RA4,number,2026-09-26,,2026-09-26,reg_no,,,,,,,,2026-09-28,,2026-09-28,pio_email,pio_email,high,2026-09-28,,3,1,1,2026-09-26,portal acknowledgment,2026-09-28,2026-09-28
 MH-032,MH,RA1_RA3,number,2026-10-05,,2026-10-05,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-05,portal acknowledgment,,
 MH-033,MH,RA2_RA4,number,2026-09-25,,2026-09-25,reg_no,,,,,,,,2026-10-15,,2026-10-15,pio_email,reg_no_in_text,high,2026-10-15,,1,1,1,2026-09-25,portal acknowledgment,2026-10-15,2026-10-15
 MH-034,MH,RA1_RA3,number,2026-10-27,,2026-10-27,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-27,portal acknowledgment,,
 MH-035,MH,RA1_RA3,number,2026-10-26,,2026-10-26,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-26,portal acknowledgment,,
-MH-036,MH,RA2_RA4,number,2026-09-30,,2026-09-30,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-30,portal acknowledgment,,
+MH-036,MH,RA2_RA4,number,2026-09-30,,2026-09-30,reg_no,,,,,,,,2026-11-06,,2026-11-06,pio_email,override,manual,2026-11-06,,4,1,1,2026-09-30,portal acknowledgment,2026-11-06,2026-11-06
 MH-037,MH,RA2_RA4,number,2026-09-30,,2026-09-30,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-09-30,portal acknowledgment,,
-MH-038,MH,RA1_RA3,number,2026-10-26,,2026-10-26,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-26,portal acknowledgment,,
-MH-039,MH,RA1_RA3,number,2026-10-27,,2026-10-27,reg_no,,,,,,,,,,,,,,,,0,0,1,2026-10-27,portal acknowledgment,,
-MH-040,MH,RA1_RA3,number,2026-10-27,,2026-10-27,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-27,portal acknowledgment,,
-MH-041,MH,RA1_RA3,number,2026-10-27,,2026-10-27,reg_no,,,,,,,,,,,,,,,,0,0,1,2026-10-27,portal acknowledgment,,
-MH-042,MH,RA2_RA4,number,2026-10-01,,2026-10-07,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-07,portal acknowledgment,,
+MH-038,MH,RA1_RA3,number,2026-10-26,,2026-10-26,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-10-26,portal acknowledgment,,
+MH-039,MH,RA1_RA3,number,2026-10-27,,2026-10-27,reg_no,,,,,,,,,,,,,,,,1,0,1,2026-10-27,portal acknowledgment,,
+MH-040,MH,RA1_RA3,number,2026-10-27,,2026-10-27,reg_no,,,,,,,,2026-11-26,,2026-11-26,pio_email,override,manual,2026-11-26,,1,1,1,2026-10-27,portal acknowledgment,2026-11-26,2026-11-26
+MH-041,MH,RA1_RA3,number,2026-10-27,,2026-10-27,reg_no,,,,,,,,,,,,,,,,1,0,1,2026-10-27,portal acknowledgment,,
+MH-042,MH,RA2_RA4,number,2026-10-01,,2026-10-07,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-10-07,portal acknowledgment,,
 MH-043,MH,RA2_RA4,number,2026-10-01,,2026-10-07,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-07,portal acknowledgment,,
 MH-044,MH,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-MH-045,MH,RA2_RA4,number,2026-10-01,,2026-10-07,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-07,portal acknowledgment,,
+MH-045,MH,RA2_RA4,number,2026-10-01,,2026-10-07,reg_no,,,,,,,,2026-12-02,,2026-12-02,pio_email,pio_email,high,2026-12-02,,0,1,1,2026-10-07,portal acknowledgment,2026-12-02,2026-12-02
 MH-046,MH,RA1_RA3,number,2026-10-27,,2026-10-27,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-27,portal acknowledgment,,
 MH-047,MH,RA1_RA3,number,2026-10-27,,2026-10-27,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-27,portal acknowledgment,,
 MH-048,MH,RA1_RA3,number,2026-10-27,,2026-10-27,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-27,portal acknowledgment,,
@@ -275,7 +275,7 @@ MH-049,MH,RA2_RA4,number,2026-10-01,,2026-10-07,reg_no,,,,,,,,,,,,,,,,2,1,1,2026
 MH-050,MH,RA2_RA4,number,2026-10-01,,2026-10-07,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-07,portal acknowledgment,,
 MH-051,MH,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 MH-052,MH,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-MH-053,MH,RA2_RA4,number,2026-10-01,,2026-10-07,reg_no,,,,,,,,2026-10-28,,2026-10-28,pio_email,audit_fix,manual,2026-10-28,,3,1,1,2026-10-07,portal acknowledgment,2026-10-28,2026-10-28
+MH-053,MH,RA2_RA4,number,2026-10-01,,2026-10-07,reg_no,,,,,,,,2026-10-28,,2026-10-28,pio_email,audit_fix,manual,2026-10-28,,8,1,1,2026-10-07,portal acknowledgment,2026-10-28,2026-10-28
 MH-054,MH,RA2_RA4,number,2026-09-30,,2026-09-30,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-30,portal acknowledgment,,
 MH-055,MH,RA2_RA4,number,2026-10-01,,2026-10-07,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-07,portal acknowledgment,,
 MH-056,MH,RA2_RA4,number,2026-09-30,,2026-09-30,reg_no,,,,,,,,2026-10-28,,2026-10-28,pio_email,pio_email,high,2026-10-28,,1,1,1,2026-09-30,portal acknowledgment,2026-10-28,2026-10-28
@@ -286,7 +286,7 @@ MH-060,MH,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 MH-061,MH,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 MH-062,MH,RA2_RA4,number,2026-09-30,,2026-09-30,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-30,portal acknowledgment,,
 MH-063,MH,RA2_RA4,number,2026-09-30,,2026-09-30,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-09-30,portal acknowledgment,,
-MH-064,MH,RA1_RA3,number,2026-10-27,,2026-10-27,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-27,portal acknowledgment,,
+MH-064,MH,RA1_RA3,number,2026-10-27,,2026-10-27,reg_no,,,,,,,,2026-11-18,,2026-11-18,pio_email,reg_no_in_text,high,2026-11-18,,8,1,1,2026-10-27,portal acknowledgment,2026-11-18,2026-11-18
 MH-065,MH,RA2_RA4,number,2026-10-01,,2026-10-07,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-07,portal acknowledgment,,
 MH-066,MH,RA2_RA4,number,2026-09-30,,2026-09-30,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-09-30,portal acknowledgment,,
 TG-001,TG,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
@@ -689,7 +689,7 @@ TN-047,TN,RA2_RA4,number,2026-08-26,,2026-08-26,reg_no,,,,,,,,,,,,,,,,0,1,1,2026
 TN-048,TN,RA1_RA3,number,2026-08-28,,2026-08-28,reg_no,,,,,2026-09-16,,,,,2026-09-16,disposed,reg_no,high,2026-09-16,,1,1,1,2026-08-28,portal acknowledgment,2026-09-16,2026-09-16
 TN-049,TN,RA1_RA3,number,2026-10-24,,2026-10-24,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-24,portal acknowledgment,,
 TN-050,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-051,TN,RA2_RA4,number,2026-08-26,,2026-08-26,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-08-26,portal acknowledgment,,
+TN-051,TN,RA2_RA4,number,2026-08-26,,2026-08-26,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-08-26,portal acknowledgment,,
 TN-052,TN,RA2_RA4,number,2026-08-26,,2026-08-26,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-08-26,portal acknowledgment,,
 TN-053,TN,RA1_RA3,number,2026-10-24,,2026-10-24,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-24,portal acknowledgment,,
 TN-054,TN,RA2_RA4,number,2026-10-25,,2026-10-25,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-25,portal acknowledgment,,
@@ -721,8 +721,8 @@ TN-079,TN,RA1_RA3,number,2026-10-28,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-28,RA sheet,
 TN-080,TN,RA2_RA4,number,2026-08-27,,2026-08-27,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-08-27,portal acknowledgment,,
 TN-081,TN,RA1_RA3,number,2026-08-29,,2026-08-29,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-08-29,portal acknowledgment,,
 TN-082,TN,RA1_RA3,number,2026-08-29,,,,,,,,,,,,,,,,,,,0,1,1,2026-08-29,RA sheet,,
-TN-083,TN,RA2_RA4,number,2026-10-25,,2026-10-25,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-25,portal acknowledgment,,
-TN-084,TN,RA1_RA3,number,2026-08-29,,,,,,,,,,,,,,,,,,,0,1,1,2026-08-29,RA sheet,,
+TN-083,TN,RA2_RA4,number,2026-10-25,,2026-10-25,reg_no,,,,,,,,2026-11-26,,2026-11-26,pio_email,reg_no_in_text,high,2026-11-26,,1,1,1,2026-10-25,portal acknowledgment,2026-11-26,2026-11-26
+TN-084,TN,RA1_RA3,number,2026-08-29,,,,,,,,,,2026-11-02,,,2026-11-02,rejected,reg_no,high,2026-11-02,,1,1,1,2026-08-29,RA sheet,2026-11-02,2026-11-02
 TN-085,TN,RA2_RA4,number,2026-10-25,,2026-10-25,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-25,portal acknowledgment,,
 TN-086,TN,RA1_RA3,number,2026-10-28,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-28,RA sheet,,
 TN-087,TN,RA1_RA3,number,2026-08-29,,2026-08-29,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-08-29,portal acknowledgment,,
@@ -779,7 +779,7 @@ TN-111,TN,RA2_RA4,number,2026-08-28,,2026-08-28,reg_no,,,,,,,,,,,,,,,,0,1,1,2026
 TN-112,TN,RA1_RA3,number,2026-08-29,,2026-08-29,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-08-29,portal acknowledgment,,
 TN-113,TN,RA2_RA4,number,2026-08-28,,2026-08-28,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-08-28,portal acknowledgment,,
 TN-114,TN,RA1_RA3,number,2026-10-28,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-28,RA sheet,,
-TN-115,TN,RA2_RA4,number,2026-08-28,,2026-08-28,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-08-28,portal acknowledgment,,
+TN-115,TN,RA2_RA4,number,2026-08-28,,2026-08-28,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-08-28,portal acknowledgment,,
 TN-116,TN,RA1_RA3,number,2026-08-29,,2026-08-29,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-08-29,portal acknowledgment,,
 TN-117,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-118,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
@@ -971,7 +971,7 @@ TN-303,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-304,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-305,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-306,TN,RA1_RA3,number,2026-09-01,,,,,,,,,,,,,,,,,,,0,1,1,2026-09-01,RA sheet,,
-TN-307,TN,RA2_RA4,number,2026-10-07,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-07,RA sheet,,
+TN-307,TN,RA2_RA4,number,2026-10-07,,,,,,,,,,,,,,,,,,,1,1,1,2026-10-07,RA sheet,,
 TN-308,TN,RA1_RA3,number,2026-10-11,,2026-09-01,reg_no,,,,,2026-09-10,,,2026-09-10,,2026-09-10,disposed,reg_no,high,2026-09-10,,1,1,1,2026-09-01,portal acknowledgment,2026-09-10,2026-09-10
 TN-309,TN,RA2_RA4,number,2026-10-07,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-07,RA sheet,,
 TN-310,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
@@ -1003,7 +1003,7 @@ TN-335,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-336,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-337,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-338,TN,RA2_RA4,number,2026-10-07,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-07,RA sheet,,
-TN-339,TN,RA1_RA3,number,2026-10-06,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-06,RA sheet,,
+TN-339,TN,RA1_RA3,number,2026-10-06,,,,,,,,,,,2026-11-04,,2026-11-04,pio_email,reg_no_in_text,high,2026-11-04,,6,1,1,2026-10-06,RA sheet,2026-11-04,2026-11-04
 TN-340,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-341,TN,RA1_RA3,number,2026-10-06,,2026-10-06,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-06,portal acknowledgment,,
 TN-342,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
@@ -1058,8 +1058,8 @@ TN-390,TN,RA1_RA3,number,2026-10-06,,2026-10-06,reg_no,,,,,,,,,,,,,,,,0,1,1,2026
 TN-391,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-392,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-393,TN,RA1_RA3,number,2026-10-06,,,,,,,,2026-10-13,,,,,2026-10-13,disposed,reg_no,high,2026-10-13,,1,1,1,2026-10-06,RA sheet,2026-10-13,2026-10-13
-TN-394,TN,RA1_RA3,number,2026-10-06,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-06,RA sheet,,
-TN-395,TN,RA2_RA4,number,2026-10-08,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-08,RA sheet,,
+TN-394,TN,RA1_RA3,number,2026-10-06,,,,,,,,,,,2026-11-10,,2026-11-10,pio_email,pio_email,high,2026-11-10,,6,1,1,2026-10-06,RA sheet,2026-11-10,2026-11-10
+TN-395,TN,RA2_RA4,number,2026-10-08,,,,,,,,,,,,,,,,,,,2,1,1,2026-10-08,RA sheet,,
 TN-396,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-397,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-398,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
@@ -1074,7 +1074,7 @@ TN-406,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-407,TN,RA2_RA4,number,2026-10-08,,2026-10-08,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-08,portal acknowledgment,,
 TN-408,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-409,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-410,TN,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
+TN-410,TN,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,2026-11-10,,2026-11-10,pio_email,override,manual,2026-11-10,,1,1,1,2026-10-11,portal acknowledgment,2026-11-10,2026-11-10
 TN-411,TN,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
 TN-412,TN,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
 TN-413,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
@@ -1085,10 +1085,10 @@ TN-417,TN,RA2_RA4,number,2026-10-08,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-08,RA sheet,
 TN-418,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-419,TN,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
 TN-420,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-421,TN,RA2_RA4,number,2026-10-09,,2026-10-09,reg_no,2026-10-13,2026-10-13,,,,,,,,,,,,,,0,1,1,2026-10-09,portal acknowledgment,,
+TN-421,TN,RA2_RA4,number,2026-10-09,,2026-10-09,reg_no,2026-10-13,2026-10-13,,,,,,,,,,,,,,1,1,1,2026-10-09,portal acknowledgment,,
 TN-422,TN,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
 TN-423,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-424,TN,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
+TN-424,TN,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,2026-11-06,,,,,2026-11-06,disposed,reg_no,high,2026-11-06,,1,1,1,2026-10-11,portal acknowledgment,2026-11-06,2026-11-06
 TN-425,TN,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
 TN-426,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-427,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
@@ -1115,10 +1115,10 @@ TN-447,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-448,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-449,TN,RA2_RA4,number,2026-10-09,,2026-10-09,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-09,portal acknowledgment,,
 TN-450,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-451,TN,RA2_RA4,number,2026-10-09,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-09,RA sheet,,
+TN-451,TN,RA2_RA4,number,2026-10-09,,,,,,,,,,,,,,,,,,,2,1,1,2026-10-09,RA sheet,,
 TN-452,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-453,TN,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
-TN-454,TN,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
+TN-454,TN,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,2026-11-06,,2026-11-06,pio_email,override,manual,2026-11-06,,1,1,1,2026-10-11,portal acknowledgment,2026-11-06,2026-11-06
 TN-455,TN,RA2_RA4,number,2026-10-09,,2026-10-09,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-09,portal acknowledgment,,
 TN-456,TN,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
 TN-457,TN,RA2_RA4,number,2026-10-09,,2026-10-09,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-09,portal acknowledgment,,
@@ -1129,7 +1129,7 @@ TN-461,TN,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026
 TN-462,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-463,TN,RA2_RA4,number,2026-10-09,,2026-10-09,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-09,portal acknowledgment,,
 TN-464,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-465,TN,RA2_RA4,number,2026-10-09,,2026-10-09,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-09,portal acknowledgment,,
+TN-465,TN,RA2_RA4,number,2026-10-09,,2026-10-09,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-10-09,portal acknowledgment,,
 TN-466,TN,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
 TN-467,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-468,TN,RA1_RA3,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
@@ -1153,10 +1153,10 @@ TN-485,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-486,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-487,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-488,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-489,TN,RA1_RA3,number,2026-10-15,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-15,RA sheet,,
+TN-489,TN,RA1_RA3,number,2026-10-15,,,,,,,,2026-11-12,,,2026-11-11,,2026-11-11,pio_email,pio_email,high,2026-11-11,,2,1,1,2026-10-15,RA sheet,2026-11-11,2026-11-11
 TN-490,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-491,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-492,TN,RA2_RA4,number,2026-10-09,,2026-10-09,reg_no,,,,,2026-10-29,,,2026-10-29,,2026-10-29,pio_email,pio_email,high,2026-10-29,,1,1,1,2026-10-09,portal acknowledgment,2026-10-29,2026-10-29
+TN-492,TN,RA2_RA4,number,2026-10-09,,2026-10-09,reg_no,,,,,2026-10-29,,,2026-10-29,,2026-10-29,pio_email,pio_email,high,2026-10-29,,2,1,1,2026-10-09,portal acknowledgment,2026-10-29,2026-10-29
 TN-493,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-494,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-495,TN,RA2_RA4,number,2026-10-09,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-09,RA sheet,,
@@ -1188,11 +1188,11 @@ TN-520,TN,RA2_RA4,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026
 TN-521,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-522,TN,RA2_RA4,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
 TN-523,TN,RA2_RA4,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
-TN-524,TN,RA2_RA4,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
+TN-524,TN,RA2_RA4,number,2026-10-11,,2026-10-11,reg_no,,,,,2026-11-26,,,,,2026-11-26,disposed,reg_no,high,2026-11-26,,0,1,1,2026-10-11,portal acknowledgment,2026-11-26,2026-11-26
 TN-525,TN,RA2_RA4,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
 TN-526,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-527,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-528,TN,RA1_RA3,number,2026-10-16,,2026-10-16,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-16,portal acknowledgment,,
+TN-528,TN,RA1_RA3,number,2026-10-16,,2026-10-16,reg_no,,,,,,,,2026-11-15,,2026-11-15,pio_email,reg_no_in_text,high,2026-11-15,,3,1,1,2026-10-16,portal acknowledgment,2026-11-15,2026-11-15
 TN-529,TN,RA1_RA3,number,2026-10-16,,2026-10-16,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-16,portal acknowledgment,,
 TN-530,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-531,TN,RA2_RA4,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
@@ -1238,7 +1238,7 @@ TN-570,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-571,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-572,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-573,TN,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-17,portal acknowledgment,,
-TN-574,TN,RA2_RA4,number,2026-10-11,,2026-10-11,reg_no,2026-10-13,2026-10-13,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
+TN-574,TN,RA2_RA4,number,2026-10-11,,2026-10-11,reg_no,2026-10-13,2026-10-13,,,,,,,,,,,,,,1,1,1,2026-10-11,portal acknowledgment,,
 TN-575,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-576,TN,RA2_RA4,number,2026-10-11,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-11,RA sheet,,
 TN-577,TN,RA1_RA3,number,2026-10-17,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-17,RA sheet,,
@@ -1279,7 +1279,7 @@ TN-611,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-612,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-613,TN,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-17,portal acknowledgment,,
 TN-614,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-615,TN,RA2_RA4,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
+TN-615,TN,RA2_RA4,number,2026-10-11,,2026-10-11,reg_no,,,,,2026-11-06,,,,,2026-11-06,disposed,reg_no,high,2026-11-06,,0,1,1,2026-10-11,portal acknowledgment,2026-11-06,2026-11-06
 TN-616,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-617,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-618,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
@@ -1290,7 +1290,7 @@ TN-622,TN,RA2_RA4,number,2026-10-11,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-11,RA sheet,
 TN-623,TN,RA2_RA4,number,2026-10-11,,2026-10-11,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-11,portal acknowledgment,,
 TN-624,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-625,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-626,TN,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-17,portal acknowledgment,,
+TN-626,TN,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,2026-11-05,,,,,2026-11-05,disposed,reg_no,high,2026-11-05,,1,1,1,2026-10-17,portal acknowledgment,2026-11-05,2026-11-05
 TN-627,TN,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-17,portal acknowledgment,,
 TN-628,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-629,TN,RA2_RA4,number,2026-10-11,,,,2026-10-12,2026-10-12,,,,,,,,,,,,,,0,1,1,2026-10-11,RA sheet,,
@@ -1334,7 +1334,7 @@ TN-666,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-667,TN,RA2_RA4,number,2026-10-12,,2026-10-12,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-12,portal acknowledgment,,
 TN-668,TN,RA2_RA4,number,2026-10-12,,2026-10-12,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-12,portal acknowledgment,,
 TN-669,TN,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-17,portal acknowledgment,,
-TN-670,TN,RA2_RA4,number,2026-10-12,,2026-10-12,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-12,portal acknowledgment,,
+TN-670,TN,RA2_RA4,number,2026-10-12,,2026-10-12,reg_no,,,,,2026-11-19,,,,,2026-11-19,disposed,reg_no,high,2026-11-19,,0,1,1,2026-10-12,portal acknowledgment,2026-11-19,2026-11-19
 TN-671,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-672,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-673,TN,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-17,portal acknowledgment,,
@@ -1344,7 +1344,7 @@ TN-676,TN,RA1_RA3,number,2026-10-17,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-17,RA sheet,
 TN-677,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-678,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-679,TN,RA1_RA3,number,2026-10-17,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-17,RA sheet,,
-TN-680,TN,RA2_RA4,number,2026-10-12,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-12,RA sheet,,
+TN-680,TN,RA2_RA4,number,2026-10-12,,,,,,,,,2026-11-04,,,,2026-11-04,returned,reg_no,high,2026-11-04,,0,1,1,2026-10-12,RA sheet,2026-11-04,2026-11-04
 TN-681,TN,RA2_RA4,number,2026-10-12,,2026-10-12,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-12,portal acknowledgment,,
 TN-682,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-683,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
@@ -1372,18 +1372,18 @@ TN-704,TN,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,,,,,,,,,,,,0,1,1,2026
 TN-705,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-706,TN,RA2_RA4,number,2026-10-13,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-13,RA sheet,,
 TN-707,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-708,TN,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-17,portal acknowledgment,,
+TN-708,TN,RA1_RA3,number,2026-10-17,,2026-10-17,reg_no,,,,,2026-11-19,,,,,2026-11-19,disposed,reg_no,high,2026-11-19,,1,1,1,2026-10-17,portal acknowledgment,2026-11-19,2026-11-19
 TN-709,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-710,TN,RA2_RA4,number,2026-10-13,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-13,RA sheet,,
 TN-711,TN,RA2_RA4,number,2026-10-13,,2026-10-13,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-13,portal acknowledgment,,
 TN-712,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-713,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-714,TN,RA2_RA4,number,2026-10-13,,2026-10-13,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-13,portal acknowledgment,,
+TN-714,TN,RA2_RA4,number,2026-10-13,,2026-10-13,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-10-13,portal acknowledgment,,
 TN-715,TN,RA1_RA3,number,2026-10-18,,2026-10-18,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-18,portal acknowledgment,,
 TN-716,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-717,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-718,TN,RA2_RA4,number,2026-10-13,,2026-10-13,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-13,portal acknowledgment,,
-TN-719,TN,RA2_RA4,number,2026-10-13,,2026-10-13,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-13,portal acknowledgment,,
+TN-718,TN,RA2_RA4,number,2026-10-13,,2026-10-13,reg_no,,,,,,,,2026-11-11,,2026-11-11,pio_email,reg_no_in_text,high,2026-11-11,,1,1,1,2026-10-13,portal acknowledgment,2026-11-11,2026-11-11
+TN-719,TN,RA2_RA4,number,2026-10-13,,2026-10-13,reg_no,,,,,,,,2026-11-16,,2026-11-16,pio_email,reg_no_in_text,high,2026-11-16,,1,1,1,2026-10-13,portal acknowledgment,2026-11-16,2026-11-16
 TN-720,TN,RA2_RA4,number,2026-10-13,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-13,RA sheet,,
 TN-721,TN,RA2_RA4,number,2026-10-13,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-13,RA sheet,,
 TN-722,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
@@ -1405,7 +1405,7 @@ TN-737,TN,RA1_RA3,number,2026-10-18,,2026-10-18,reg_no,,,,,,,,,,,,,,,,0,1,1,2026
 TN-738,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-739,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-740,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-741,TN,RA1_RA3,number,2026-10-18,,2026-10-18,reg_no,,,,,2026-10-27,,,,,2026-10-27,disposed,reg_no,high,2026-10-27,,0,1,1,2026-10-18,portal acknowledgment,2026-10-27,2026-10-27
+TN-741,TN,RA1_RA3,number,2026-10-18,,2026-10-18,reg_no,,,,,2026-10-27,,,,,2026-10-27,disposed,reg_no,high,2026-10-27,,1,1,1,2026-10-18,portal acknowledgment,2026-10-27,2026-10-27
 TN-742,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-743,TN,RA2_RA4,number,2026-10-13,,,,2026-10-14,2026-10-14,,,,,,,,,,,,,,0,1,1,2026-10-13,RA sheet,,
 TN-744,TN,RA1_RA3,number,2026-10-18,,2026-10-18,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-18,portal acknowledgment,,
@@ -1445,7 +1445,7 @@ TN-777,TN,RA1_RA3,number,2026-10-18,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-18,RA sheet,
 TN-778,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-779,TN,RA1_RA3,number,2026-10-18,,2026-10-18,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-18,portal acknowledgment,,
 TN-780,TN,RA1_RA3,number,2026-10-18,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-18,RA sheet,,
-TN-781,TN,RA2_RA4,number,2026-10-14,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-14,RA sheet,,
+TN-781,TN,RA2_RA4,number,2026-10-14,,,,,,,,,,,,,,,,,,,1,1,1,2026-10-14,RA sheet,,
 TN-782,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-783,TN,RA2_RA4,number,2026-10-14,,2026-10-14,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-14,portal acknowledgment,,
 TN-784,TN,RA1_RA3,number,2026-10-18,,2026-10-18,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-18,portal acknowledgment,,
@@ -1509,13 +1509,13 @@ TN-841,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-842,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-843,TN,RA1_RA3,number,2026-10-19,,2026-10-19,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-19,portal acknowledgment,,
 TN-844,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-845,TN,RA2_RA4,number,2026-10-14,,2026-10-14,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-14,portal acknowledgment,,
-TN-846,TN,RA2_RA4,number,2026-10-14,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-14,RA sheet,,
+TN-845,TN,RA2_RA4,number,2026-10-14,,2026-10-14,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-10-14,portal acknowledgment,,
+TN-846,TN,RA2_RA4,number,2026-10-14,,,,,,,,2026-11-17,,,,,2026-11-17,disposed,reg_no,high,2026-11-17,,0,1,1,2026-10-14,RA sheet,2026-11-17,2026-11-17
 TN-847,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-848,TN,RA1_RA3,number,2026-10-19,,2026-10-19,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-19,portal acknowledgment,,
 TN-849,TN,RA1_RA3,number,2026-10-19,,2026-10-19,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-19,portal acknowledgment,,
-TN-850,TN,RA1_RA3,number,2026-10-19,,2026-10-19,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-19,portal acknowledgment,,
-TN-851,TN,RA2_RA4,number,2026-10-14,,2026-10-14,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-14,portal acknowledgment,,
+TN-850,TN,RA1_RA3,number,2026-10-19,,2026-10-19,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-10-19,portal acknowledgment,,
+TN-851,TN,RA2_RA4,number,2026-10-14,,2026-10-14,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-10-14,portal acknowledgment,,
 TN-852,TN,RA2_RA4,number,2026-10-14,,2026-10-14,reg_no,,,,,2026-10-29,,,,,2026-10-29,disposed,reg_no,high,2026-10-29,,0,1,1,2026-10-14,portal acknowledgment,2026-10-29,2026-10-29
 TN-853,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-854,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
@@ -1535,9 +1535,9 @@ TN-867,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-868,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-869,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-870,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-871,TN,RA1_RA3,number,2026-10-19,,2026-10-19,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-19,portal acknowledgment,,
+TN-871,TN,RA1_RA3,number,2026-10-19,,2026-10-19,reg_no,,,,,,,,2026-11-06,,2026-11-06,pio_email,override,manual,2026-11-06,,2,1,1,2026-10-19,portal acknowledgment,2026-11-06,2026-11-06
 TN-872,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-873,TN,RA2_RA4,number,2026-10-14,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-14,RA sheet,,
+TN-873,TN,RA2_RA4,number,2026-10-14,,,,,,,,,,,,,,,,,,,1,1,1,2026-10-14,RA sheet,,
 TN-874,TN,RA2_RA4,number,2026-10-14,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-14,RA sheet,,
 TN-875,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-876,TN,RA2_RA4,number,2026-10-14,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-14,RA sheet,,
@@ -1568,7 +1568,7 @@ TN-900,TN,RA2_RA4,empty,2026-10-14,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-901,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-902,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-903,TN,RA1_RA3,number,2026-10-19,,2026-10-19,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-19,portal acknowledgment,,
-TN-904,TN,RA2_RA4,number,2026-10-14,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-14,RA sheet,,
+TN-904,TN,RA2_RA4,number,2026-10-14,,,,,,,,,,,,,,,,,,,1,1,1,2026-10-14,RA sheet,,
 TN-905,TN,RA2_RA4,number,2026-10-15,,2026-10-15,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-15,portal acknowledgment,,
 TN-906,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-907,TN,RA2_RA4,number,2026-10-15,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-15,RA sheet,,
@@ -1587,12 +1587,12 @@ TN-919,TN,RA1_RA3,number,2026-10-19,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-19,RA sheet,
 TN-920,TN,RA1_RA3,number,2026-10-19,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-19,RA sheet,,
 TN-921,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-922,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-923,TN,RA2_RA4,number,2026-10-15,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-15,RA sheet,,
+TN-923,TN,RA2_RA4,number,2026-10-15,,,,,,,,,,,2026-11-05,,2026-11-05,pio_email,reg_no_in_text,high,2026-11-05,,2,1,1,2026-10-15,RA sheet,2026-11-05,2026-11-05
 TN-924,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-925,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-926,TN,RA1_RA3,number,2026-10-19,,,,2026-10-21,2026-10-21,,,,,,,,,,,,,,1,1,1,2026-10-19,RA sheet,,
+TN-926,TN,RA1_RA3,number,2026-10-19,,,,2026-10-21,2026-10-21,,,,,,2026-11-25,,2026-11-25,pio_email,office_and_date,low,,,1,1,1,2026-10-19,RA sheet,2026-11-25,
 TN-927,TN,RA1_RA3,number,2026-10-19,,2026-10-19,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-19,portal acknowledgment,,
-TN-928,TN,RA2_RA4,number,2026-10-15,,2026-10-15,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-15,portal acknowledgment,,
+TN-928,TN,RA2_RA4,number,2026-10-15,,2026-10-15,reg_no,,,,,2026-11-05,,,,,2026-11-05,disposed,reg_no,high,2026-11-05,,1,1,1,2026-10-15,portal acknowledgment,2026-11-05,2026-11-05
 TN-929,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-930,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-931,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
@@ -1612,7 +1612,7 @@ TN-944,TN,RA2_RA4,number,2026-10-15,,2026-10-15,reg_no,,,,,,,,,,,,,,,,0,1,1,2026
 TN-945,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-946,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-947,TN,RA2_RA4,number,2026-10-15,,2026-10-15,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-15,portal acknowledgment,,
-TN-948,TN,RA1_RA3,number,2026-10-19,,2026-10-19,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-19,portal acknowledgment,,
+TN-948,TN,RA1_RA3,number,2026-10-19,,2026-10-19,reg_no,,,,,,2026-11-09,,,,2026-11-09,returned,reg_no,high,2026-11-09,,1,1,1,2026-10-19,portal acknowledgment,2026-11-09,2026-11-09
 TN-949,TN,RA1_RA3,number,2026-10-19,,2026-10-19,reg_no,2026-10-20,2026-10-20,,,,,,,,,,,,,,1,1,1,2026-10-19,portal acknowledgment,,
 TN-950,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-951,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
@@ -1625,7 +1625,7 @@ TN-957,TN,RA2_RA4,number,2026-10-15,,2026-10-15,reg_no,,,,,,,,,,,,,,,,0,1,1,2026
 TN-958,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-959,TN,RA2_RA4,number,2026-10-15,,2026-10-15,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-15,portal acknowledgment,,
 TN-960,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-961,TN,RA1_RA3,number,2026-10-19,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-19,RA sheet,,
+TN-961,TN,RA1_RA3,number,2026-10-19,,,,,,,,,,,2026-11-13,,2026-11-13,pio_email,office_and_date,low,,,0,1,1,2026-10-19,RA sheet,2026-11-13,
 TN-962,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-963,TN,RA2_RA4,number,2026-10-15,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-15,RA sheet,,
 TN-964,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
@@ -1635,17 +1635,17 @@ TN-967,TN,RA1_RA3,number,2026-10-19,,2026-10-19,reg_no,,,,,,,,,,,,,,,,0,1,1,2026
 TN-968,TN,RA1_RA3,number,2026-10-19,,2026-10-19,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-19,portal acknowledgment,,
 TN-969,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-970,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-971,TN,RA1_RA3,number,2026-10-19,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-19,RA sheet,,
+TN-971,TN,RA1_RA3,number,2026-10-19,,2026-10-19,override,,,,,,,,,,,,,,,,0,1,1,2026-10-19,portal acknowledgment,,
 TN-972,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-973,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-974,TN,RA2_RA4,number,2026-10-15,,2026-10-15,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-15,portal acknowledgment,,
-TN-975,TN,RA2_RA4,number,2026-10-15,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-15,RA sheet,,
+TN-975,TN,RA2_RA4,number,2026-10-15,,,,,,,,,,,,,,,,,,,2,1,1,2026-10-15,RA sheet,,
 TN-976,TN,RA1_RA3,number,2026-10-19,,2026-10-19,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-19,portal acknowledgment,,
-TN-977,TN,RA2_RA4,number,2026-10-16,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-16,RA sheet,,
+TN-977,TN,RA2_RA4,number,2026-10-16,,,,,,,,,,,2026-11-11,,2026-11-11,pio_email,reg_no_in_text,high,2026-11-11,,1,1,1,2026-10-16,RA sheet,2026-11-11,2026-11-11
 TN-978,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-979,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-980,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
-TN-981,TN,RA2_RA4,number,2026-10-16,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-16,RA sheet,,
+TN-981,TN,RA2_RA4,number,2026-10-16,,,,,,,,2026-11-02,,,,,2026-11-02,disposed,reg_no,high,2026-11-02,,0,1,1,2026-10-16,RA sheet,2026-11-02,2026-11-02
 TN-982,TN,RA2_RA4,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-983,TN,RA1_RA3,number,2026-10-20,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-20,RA sheet,,
 TN-984,TN,RA1_RA3,number,2026-10-20,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-20,RA sheet,,
@@ -1663,4 +1663,4 @@ TN-995,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-996,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,,,,
 TN-997,TN,RA2_RA4,number,2026-10-16,,,,,,,,,,,,,,,,,,,0,1,1,2026-10-16,RA sheet,,
 TN-998,TN,RA1_RA3,number,2026-10-20,,2026-10-20,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-20,portal acknowledgment,,
-TN-999,TN,RA2_RA4,number,2026-10-17,,2026-10-17,reg_no,,,,,,,,,,,,,,,,0,1,1,2026-10-17,portal acknowledgment,,
+TN-999,TN,RA2_RA4,number,2026-10-17,,2026-10-17,reg_no,,,,,,,,,,,,,,,,1,1,1,2026-10-17,portal acknowledgment,,

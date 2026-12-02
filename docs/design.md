@@ -19,11 +19,15 @@ The exceptions are not modeled: 35 days through an Assistant PIO (s.5(2)), a fre
 
 Silent applications are right-censored at the data date in the Kaplan-Meier curves.
 
-An application counts as **filed** if the RA sheet holds a real registration number or the portal sent an acknowledgment. A note typed into the number cell does not count.
+An application counts as **filed** if the RA sheet holds a real registration number, the portal sent an acknowledgment, or the portal later disposed of, returned or rejected it. A note typed into the number cell does not count.
 
 ## Coding the replies
 
 Two coders read each reply independently, and the second could not see the first codes. Where they disagreed, an adjudicator who could not tell them apart settled the field from the documents, under the rules below. A last audit re-read every reply coded full or as supplying the Section 25 return, because codes both coders agreed on had not been checked against those rules. It changed 3 replies, including TN-027, whose letter says a report is enclosed when the file holds none. Codes describe what is in the file, not what a letter claims. TN-492 arrived too late for the first pass, so it has only the second coder and the adjudicator. Agreement is measured on the 104 files coded twice, which include TN-469, later found to be no reply.
+
+A second round on 2 December 2026 coded the replies uploaded since, the same way: a first pass, a blind second pass, and an adjudicator who saw the two codes only as A and B, followed by the same re-read of every reply coded full or as supplying the Section 25 return. It covered 97 applications. Of these, 93 hold a reply, 7 hold something else (a status page with no office action, an appeal hearing notice, or another office's letter), and 4 applications with only status pages were coded by the adjudicator alone. On the 91 replies coded twice in this round, the coders agreed on the disposition for 88 and on whether information was supplied for all 91. Both passes ran the same model, so their errors may be correlated and this agreement overstates reliability. The pooled agreement in the appendix covers both rounds.
+
+Two rules were made explicit in this round. A portal status page counts as a reply when it records the office acting toward the applicant: a transfer, a return, a rejection, or a disposal with a remark. It is dated by the action date the page shows. A page showing only receipt or forwarding is not a reply. A page showing disposal without the document is recorded as a portal reply with that date, not yet coded. Second, a section counts as cited only when the office relies on it, not when the letter mentions it to say it does not apply.
 
 | Disposition | Rule |
 | --- | --- |

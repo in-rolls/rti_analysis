@@ -35,7 +35,7 @@ fill <- c(
   n_past30 = format_count(sum(rti$past30)), results_table = paste(results_table, collapse = "\n"),
   any_extg = rate("All excl. Telangana"), info_extg = rate("All excl. Telangana", "info"),
   any_tn = rate("Tamil Nadu"), any_tn_w = rate("Tamil Nadu, adjusted for office level"),
-  any_ka = rate("Karnataka"), any_tg = rate("Telangana"),
+  any_ka = rate("Karnataka"), any_dl = rate("Delhi"), any_tg = rate("Telangana"),
   b_tn = effect("Tamil Nadu", "b"), se_tn = effect("Tamil Nadu", "se"),
   mde_tn = effect("Tamil Nadu", "mde"),
   b_other = effect("Other states", "b"), se_other = effect("Other states", "se"),
