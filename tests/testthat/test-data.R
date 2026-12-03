@@ -56,6 +56,19 @@ testthat::test_that("outcomes are nested and dated in order", {
   testthat::expect_lt(sum(e$any_strict_30), sum(e$any_30))
 })
 
+testthat::test_that("a transfer does not erase a separate reply event", {
+  ## KA-061: portal return on day 12, then a s.6(3) transfer letter on day 17
+  ka061 <- applications[applications$app_id == "KA-061", ]
+  testthat::expect_equal(ka061$days_reply, 12L)
+  testthat::expect_equal(ka061$reply_30, 100)
+  ## The transfer document itself never dates a reply
+  moved <- applications[applications$disposition %in% "transferred", ]
+  own_event <- !is.na(moved$date_notice) & moved$date_reply == moved$date_notice |
+    !is.na(moved$date_fee) & moved$date_reply == moved$date_fee
+  testthat::expect_true(all(is.na(moved$date_reply) | own_event))
+  testthat::expect_equal(sort(moved$app_id[!is.na(moved$date_reply)]), c("KA-061", "MH-005", "TN-926"))
+})
+
 testthat::test_that("arms follow the design: 30% legal within each randomization block", {
   tn <- applications[applications$state == "TN", ]
   testthat::expect_equal(sum(tn$legal), 300L)

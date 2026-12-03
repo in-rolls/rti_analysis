@@ -130,14 +130,16 @@ stopifnot(nrow(rti) == 1665)
 
 # Outcome dates ----
 ## Any response: earliest office action of any kind.
-## Reply: the same without transfers. A document coded as a transfer is not a reply.
+## Reply: the same without transfers. Each event is judged on its own: a document coded as a
+## transfer is not a reply, but it does not erase an earlier portal return or a later office email
+## (KA-061 was returned on day 12 and transferred by letter on day 17). date_notice comes only from
+## email, disposal, return and rejection events, never from a portal transfer.
 ## Information supplied: coded full or partial, a lower bound while some replies are uncoded.
 rti <- rti |>
   dplyr::mutate(
     date_any = pmin(date_notice, date_transfer, date_fee, date_doc, na.rm = TRUE),
-    date_reply = dplyr::if_else(dplyr::coalesce(disposition == "transferred", FALSE), as.Date(NA),
-      pmin(date_notice, date_fee, date_doc, na.rm = TRUE)
-    ),
+    date_doc_reply = dplyr::if_else(dplyr::coalesce(disposition == "transferred", FALSE), as.Date(NA), date_doc),
+    date_reply = pmin(date_notice, date_fee, date_doc_reply, na.rm = TRUE),
     date_info = dplyr::if_else(dplyr::coalesce(disposition %in% c("full", "partial"), FALSE), date_doc,
       as.Date(NA)
     ),
@@ -146,7 +148,8 @@ rti <- rti |>
     days_reply = as.integer(date_reply - filing_date),
     days_info = as.integer(date_info - filing_date),
     past30 = as.integer(dplyr::coalesce(exposure >= 30, FALSE))
-  )
+  ) |>
+  dplyr::select(-date_doc_reply)
 
 ## Response by each horizon, defined only for applications exposed that long
 for (h in horizons) {
@@ -236,6 +239,8 @@ stopifnot(
   sum(rti$coded) == 205,
   is.na(rti$disposition[rti$app_id == "TG-150"]),
   rti$disposition[rti$app_id == "TG-162"] == "full",
+  rti$days_reply[rti$app_id == "KA-061"] == 12,
+  sum(rti$reply_30[rti$state != "TG"] == 100, na.rm = TRUE) == 181,
   all(rti$legal[rti$tn] %in% c(0L, 1L))
 )
 

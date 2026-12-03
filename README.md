@@ -17,11 +17,11 @@ This is the analysis and paper repository. [in-rolls/rti](https://github.com/in-
 | Tamil Nadu | 525 | 11.6 | 10.3 | 5.5 |
 | Tamil Nadu, adjusted for office level |  | 6.9 | 6.2 | 3.3 |
 | Telangana | 218 | 0.9 | 0.9 | 0.9 |
-| Karnataka | 149 | 52.3 | 50.3 | 25.5 |
+| Karnataka | 149 | 52.3 | 51.0 | 25.5 |
 | Delhi | 44 | 63.6 | 61.4 | 34.1 |
 | Maharashtra | 61 | 47.5 | 39.3 | 23.0 |
-| All states | 997 | 19.9 | 18.3 | 9.8 |
-| All excl. Telangana | 779 | 25.2 | 23.1 | 12.3 |
+| All states | 997 | 19.9 | 18.4 | 9.8 |
+| All excl. Telangana | 779 | 25.2 | 23.2 | 12.3 |
 
 Any response is any office action, including a transfer or fee demand. Reply excludes transfers. Information supplied is a reply coded full or partial, a lower bound while some replies have not been downloaded.
 
