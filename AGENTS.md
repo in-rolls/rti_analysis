@@ -30,7 +30,7 @@ make check        # analysis, paper, tests, lint, privacy
 
 5. **Check the denominator, not only the numerator.** "Filed" means the application reached an officer. *Why:* seven Telangana applications were counted as filed and unanswered, though their status pages show the fee was never paid and the portal never sent them on.
 
-6. **Pin, then analyze; change the pins only on purpose.** Do not move or rename files on Drive after a freeze. If they move, rerun `scripts/write_manifest.R`, check that every previously pinned checksum is still pinned, rebuild, and record what changed in `docs/data.md`. *Why:* 112 reply documents were reorganized after the 2 December freeze; the data were intact, but `verify-raw` and `rebuild` failed until the manifest was re-pinned.
+6. **Pin, then analyze; change the pins only on purpose, and make the pins portable.** Do not move or rename files on Drive after a freeze. If they move, rerun `scripts/write_manifest.R`, check that every previously pinned checksum is still pinned, rebuild, and record what changed in `docs/data.md`. A pin has to mean the same file on every machine. Drive titles can hold characters a file system cannot (`/`), and each client translates them differently. Before blaming a move, compare the file's Drive title, location and dates. *Why:* 112 reply documents looked "moved and renamed" after the 2 December freeze. They had not moved. Their titles contain `/`, spaces or brackets (`Response_DL-006_14/10/2026`), which Google Drive for desktop wrote as `Response_DL-006_14 10 2026.pdf` and a web download wrote as `Response_DL-006_14_10_2026.pdf`. Each manifest verified only on the machine that wrote it.
 
 7. **Nothing drops silently.** A stage that reads files says how many it read, how many it matched, and stops on what it could not classify. *Why:* a status page named `TG-93.png` was skipped for weeks because file names needed three-digit ids.
 
@@ -45,6 +45,19 @@ make check        # analysis, paper, tests, lint, privacy
 12. **Privacy.** Quotes and remarks keep the office's words only: names, phone numbers, email addresses and registration numbers are replaced with `[redacted]`. `make privacy` must pass, and Indian-script names need a separate reading because the automated check cannot catch them.
 
 13. **Code standards.** `make lint` passes clean (styler formats with `make format`). Comments say why, not what. American spelling (codespell runs in CI).
+
+14. **Missing means looked for and not found, by reading.** To say a document is missing from Drive, open the candidates and compare page against page. A checksum or an image match can show that two files are the same. It cannot show that a letter is absent, because the same page photographed twice matches neither. When a check cannot decide, report the document as unverified, not missing. *Why:* MH-053's 15 October fee letter was judged absent from Drive because a WhatsApp copy matched no Drive file by checksum or thumbnail. It was on Drive under its own name, photographed separately.
+
+15. **A portal page is read in full.** Record the status label, its date, and any reply or remark text under it. The label alone can hide the answer. *Why:* DL-024's status page said only "disposed". The reply under it, offering inspection, was missed until the page text was read.
+
+## Rules for the research assistants
+
+These keep the archive usable. They go to the RAs in their own words, not as a link to this file.
+
+- **Every reply goes on Drive**, in `rti responses`, the day it arrives: letters, portal downloads, emails the office sent, and photos of anything received by post. WhatsApp is only a heads-up. *Why:* 16 documents shared in the team's WhatsApp group were never uploaded, including replies for six applications that were counted as unanswered.
+- **Name files `Response_<ID>_<ddmmyyyy>.pdf`**, for example `Response_DL-006_14102026.pdf`, with no slashes, spaces or brackets, and with the extension. Add `_2`, `_3` for further documents. *Why:* titles such as `Response_DL-006_14/10/2026` cannot be pinned portably (rule 6).
+- **Never move, rename or delete a file once it is uploaded.** If a name is wrong, tell the team. Do not fix it yourself.
+- **Save each status check** in `RTI Status` as `Status_<ID>_<ddmmyyyy>.pdf`, as the full page including any reply or remark. Where the portal has an action history, save that page as well.
 
 ## When you finish a change
 
