@@ -411,7 +411,7 @@ id_from_name <- function(path) {
 # Portal status pages ----
 ## Two templates. The NIC portals (Delhi, Karnataka, Maharashtra, Tamil Nadu) print
 ## "REQUEST <STATUS> as on dd/mm/yyyy" and, once disposed of, the office's remark after "Reply :-".
-## Telangana's portal prints "Filed On" and "Last Updated" stamps and a coloured status badge.
+## Telangana's portal prints "Filed On" and "Last Updated" stamps and a colored status badge.
 ## Layouts split the label across columns ("TRANSFERRED TO OTHER PUBLIC Status AUTHORITY") or put a
 ## "Date of Action" label before the date, so the date is the first "as on" within 80 characters.
 nic_status_re <- paste0(
