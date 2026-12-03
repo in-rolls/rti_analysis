@@ -1,3 +1,6 @@
+## Stop if the derived files were not built from the snapshot that 00_config.R declares
+check_build_stamp(here::here(), raw_freeze, as_of)
+
 read_character_csv <- function(...) {
   readr::read_csv(here::here("data", ...), col_types = readr::cols(.default = "c"), show_col_types = FALSE, na = "")
 }
@@ -117,35 +120,77 @@ coded_clean <- coded |>
     confidence
   )
 
+# Replies from other offices ----
+## A transferred application can be answered by the office it went to, and a department can answer
+## through several branches. The application is the unit (docs/coding.md): its first reply is the
+## earliest from any office, and it supplied information if any office did. The coded reply above is
+## the first office's; later replies from other offices are in data/hand/later_replies.csv.
+later <- read_character_csv("hand", "later_replies.csv") |>
+  dplyr::mutate(response_date = to_date(response_date)) |>
+  dplyr::arrange(app_id, response_date)
+later_by_app <- later |>
+  dplyr::group_by(app_id) |>
+  dplyr::summarise(
+    date_later_reply = min(response_date),
+    date_later_info = suppressWarnings(min(response_date[disposition %in% c("full", "partial")])),
+    ## The content of the first reply that supplied information, else of the first reply
+    pick = list(dplyr::coalesce(which(disposition %in% c("full", "partial"))[1], 1L)),
+    later_disposition = disposition[pick[[1]]],
+    later_granularity = granularity[pick[[1]]],
+    later_q3 = q3_sec25[pick[[1]]],
+    later_clause = dplyr::first(clause_cited),
+    .groups = "drop"
+  ) |>
+  dplyr::mutate(date_later_info = dplyr::if_else(is.infinite(date_later_info), as.Date(NA), date_later_info)) |>
+  dplyr::select(-pick)
+
 # Merge ----
 rti <- assignments |>
   dplyr::left_join(applications, by = "app_id") |>
   dplyr::left_join(coded_clean, by = "app_id") |>
+  dplyr::left_join(later_by_app, by = "app_id") |>
   dplyr::mutate(
     coded = as.integer(!is.na(disposition)),
-    date_doc = dplyr::if_else(coded == 1L, dplyr::coalesce(coded_response_date, date_notice), as.Date(NA))
+    date_doc = dplyr::if_else(coded == 1L, dplyr::coalesce(coded_response_date, date_notice), as.Date(NA)),
+    doc_is_transfer = dplyr::coalesce(disposition == "transferred", FALSE),
+    date_doc_info = dplyr::if_else(
+      dplyr::coalesce(disposition %in% c("full", "partial"), FALSE), date_doc, as.Date(NA)
+    ),
+    ## A transfer letter carries no content, so the application takes the content of the reply that
+    ## followed it
+    replace_content = doc_is_transfer & !is.na(later_disposition),
+    disposition = dplyr::if_else(replace_content, later_disposition, disposition),
+    granularity = dplyr::if_else(replace_content, later_granularity, granularity),
+    q3_sec25 = dplyr::if_else(replace_content, later_q3, q3_sec25),
+    clause_cited = dplyr::if_else(replace_content, later_clause, clause_cited)
   )
 
-stopifnot(nrow(rti) == 1665)
+stopifnot(nrow(rti) == 1665, all(later$app_id %in% coded$app_id))
 
 # Outcome dates ----
 ## Any response: earliest office action of any kind.
-## Reply: the same without transfers. A document coded as a transfer is not a reply.
-## Information supplied: coded full or partial, a lower bound while some replies are uncoded.
+## Reply: the same without transfers. Each event counts on its own: a transfer letter is not a reply,
+## but it does not cancel a separate disposal, return, office email, fee demand or later reply.
+## date_notice comes only from email, disposal, return and rejection events and from status pages,
+## never from a transfer. Emails that turned out to be transfer letters are recoded in the hand file
+## event_kinds.csv.
+## Information supplied: coded full or partial by any office.
 rti <- rti |>
   dplyr::mutate(
-    date_any = pmin(date_notice, date_transfer, date_fee, date_doc, na.rm = TRUE),
-    date_reply = dplyr::if_else(dplyr::coalesce(disposition == "transferred", FALSE), as.Date(NA),
-      pmin(date_notice, date_fee, date_doc, na.rm = TRUE)
+    date_any = pmin(date_notice, date_transfer, date_fee, date_doc, date_later_reply, na.rm = TRUE),
+    date_reply = pmin(date_notice, date_fee, dplyr::if_else(doc_is_transfer, as.Date(NA), date_doc),
+      date_later_reply,
+      na.rm = TRUE
     ),
-    date_info = dplyr::if_else(dplyr::coalesce(disposition %in% c("full", "partial"), FALSE), date_doc,
-      as.Date(NA)
-    ),
+    date_info = pmin(date_doc_info, date_later_info, na.rm = TRUE),
     exposure = as.integer(as_of - filing_date),
     days_any = as.integer(date_any - filing_date),
     days_reply = as.integer(date_reply - filing_date),
     days_info = as.integer(date_info - filing_date),
     past30 = as.integer(dplyr::coalesce(exposure >= 30, FALSE))
+  ) |>
+  dplyr::select(
+    -date_doc_info, -replace_content, -later_disposition, -later_granularity, -later_q3, -later_clause
   )
 
 ## Response by each horizon, defined only for applications exposed that long
@@ -223,19 +268,21 @@ rti <- rti |>
 
 # Checks: stop if the numbers below move ----
 stopifnot(
-  sum(rti$filed) == 997,
-  sum(!is.na(rti$filing_date)) == 997,
-  sum(rti$past30) == 997,
-  all(table(rti$state[rti$past30 == 1]) == c(DL = 44, KA = 149, MH = 61, TG = 218, TN = 525)),
+  sum(rti$filed) == 990,
+  sum(!is.na(rti$filing_date)) == 990,
+  sum(rti$past30) == 990,
+  all(table(rti$state[rti$past30 == 1]) == c(DL = 44, KA = 149, MH = 61, TG = 211, TN = 525)),
   all(is.na(rti$days_any) | rti$days_any >= 0),
   all(is.na(rti$date_any) | rti$date_any <= as_of),
   all(rti$filed[!is.na(rti$date_any)] == 1L),
   all(rti$phone_filer[rti$phone_call == 1L] == 1L),
   all(rti$filed[rti$phone_call == 1L] == 1L),
   sum(rti$phone_call) == 10,
-  sum(rti$coded) == 205,
+  sum(rti$coded) == 215,
   is.na(rti$disposition[rti$app_id == "TG-150"]),
   rti$disposition[rti$app_id == "TG-162"] == "full",
+  is.na(rti$days_reply[rti$app_id == "KA-061"]),
+  rti$days_reply[rti$app_id == "MH-005"] == 46,
   all(rti$legal[rti$tn] %in% c(0L, 1L))
 )
 

@@ -6,7 +6,7 @@ testthat::test_that("the manifest pins every original, and matches them when the
   testthat::expect_false(any(duplicated(manifest$path_md5)))
   folders <- c("email_tracker/raw", "email_tracker/attachments", "rti responses", "Filed_RTI", "RTI Status")
   testthat::expect_true(all(folders %in% manifest$folder))
-  testthat::expect_equal(nrow(manifest), 2106L)
+  testthat::expect_equal(nrow(manifest), 2148L)
   raw_root <- path.expand(Sys.getenv("RTI_RAW"))
   testthat::skip_if(!nzchar(raw_root) || !dir.exists(raw_root), "originals are not on this machine")
   source(file.path(root, "R", "raw.R"), local = TRUE)
@@ -17,12 +17,12 @@ testthat::test_that("the manifest pins every original, and matches them when the
 testthat::test_that("sample accounting holds by state", {
   testthat::expect_equal(nrow(applications), 1665L)
   testthat::expect_false(any(duplicated(applications$app_id)))
-  testthat::expect_equal(sum(applications$filed), 997L)
-  testthat::expect_equal(sum(!is.na(applications$filing_date)), 997L)
-  testthat::expect_equal(sum(applications$past30), 997L)
+  testthat::expect_equal(sum(applications$filed), 990L)
+  testthat::expect_equal(sum(!is.na(applications$filing_date)), 990L)
+  testthat::expect_equal(sum(applications$past30), 990L)
   past30 <- table(applications$state[applications$past30 == 1])
   testthat::expect_equal(
-    as.integer(past30[c("TN", "TG", "KA", "DL", "MH")]), c(525L, 218L, 149L, 44L, 61L)
+    as.integer(past30[c("TN", "TG", "KA", "DL", "MH")]), c(525L, 211L, 149L, 44L, 61L)
   )
 })
 
@@ -54,6 +54,30 @@ testthat::test_that("outcomes are nested and dated in order", {
   testthat::expect_true(all(e$any_strict_30 <= e$any_30))
   ## The bound has to be able to bite: some first responses rest on a low-confidence match
   testthat::expect_lt(sum(e$any_strict_30), sum(e$any_30))
+})
+
+testthat::test_that("transfers are not replies, and replies after a transfer count", {
+  ## KA-061: the portal's "returned" notice was the closure of a s.6(3) transfer (event_kinds.csv)
+  testthat::expect_true(is.na(applications$days_reply[applications$app_id == "KA-061"]))
+  ## MH-005: the 24 Oct email is the transfer letter; the transferee replied with information on day 46
+  mh005 <- applications[applications$app_id == "MH-005", ]
+  testthat::expect_equal(mh005$days_reply, 46L)
+  testthat::expect_equal(mh005$days_info, 46L)
+  testthat::expect_equal(mh005$any_30, 100)
+  ## A transfer letter never dates a reply
+  moved <- applications[applications$doc_is_transfer, ]
+  other_events <- moved$date_reply %in% c(moved$date_notice, moved$date_fee, moved$date_later_reply)
+  testthat::expect_true(all(is.na(moved$date_reply) | moved$date_reply != moved$date_doc | other_events))
+})
+
+testthat::test_that("status pages decide office action and unpaid fees", {
+  pages <- read.csv(file.path(root, "data", "derived", "status_pages.csv"), colClasses = "character")
+  testthat::expect_false(any(pages$status == "unread"))
+  unpaid <- pages$app_id[pages$status == "fee_unpaid"]
+  testthat::expect_equal(length(unpaid), 7L)
+  testthat::expect_true(all(applications$filed[applications$app_id %in% unpaid] == 0L))
+  ## DL-021 was disposed of on day 26, shown only on its status page
+  testthat::expect_equal(applications$days_reply[applications$app_id == "DL-021"], 26L)
 })
 
 testthat::test_that("arms follow the design: 30% legal within each randomization block", {
@@ -92,7 +116,7 @@ testthat::test_that("hand corrections and adjudicated coding are applied", {
   testthat::expect_equal(applications$coded_response_date[applications$app_id == "KA-137"], as.Date("2026-10-13"))
   ## No dated letter, but still a reply with a date
   testthat::expect_equal(applications$coded_response_date[applications$app_id == "MH-022"], as.Date("2026-10-23"))
-  testthat::expect_equal(sum(applications$coded), 205L)
+  testthat::expect_equal(sum(applications$coded), 215L)
   ## Full requires the Section 25 return to be answered as well
   testthat::expect_equal(sum(applications$disposition == "full", na.rm = TRUE), 38L)
 })

@@ -13,8 +13,8 @@ The exceptions are not modeled: 35 days through an Assistant PIO (s.5(2)), a fre
 | Outcome | Definition |
 | --- | --- |
 | Any response | Earliest of a portal notice (disposed, returned, rejected), office email, s.6(3) transfer, fee demand, a coded reply document, or a response date on the RA sheet. MH-002's portal reply, once seen only in an RA note, was recovered from the team's WhatsApp group on 2 December 2026 and is now a coded reply |
-| Reply | The same, excluding transfers. A document coded as a transfer is not a reply |
-| Information supplied | A reply coded full or partial. A lower bound, because some disposed notices have no document downloaded yet |
+| Reply | The same, excluding transfers. Each event counts on its own: a transfer letter is not a reply, but it does not cancel a separate disposal, return, office email, fee demand, or a later reply from the office the application was transferred to (`data/hand/later_replies.csv`). Emails whose content contradicts their template are recoded in `data/hand/event_kinds.csv`: KA-061's portal "returned" notice closed a s.6(3) transfer, so KA-061 has no reply; MH-005's first reply is the transferee's letter on day 46 |
+| Information supplied | A reply coded full or partial by any office, including the office an application was transferred to (`data/hand/later_replies.csv`). Disposed notices with no document downloaded are not counted |
 | Phone call | Reported separately and never counted as a response. Only RA2 and RA4 could receive calls |
 
 Silent applications are right-censored at the data date in the Kaplan-Meier curves.
@@ -58,7 +58,7 @@ Standard errors are robust. Each office appears once in the sample, so this is t
 
 - **Filing order is not random.** Tamil Nadu's applications past day 30 are RA1 and RA2's first batch, from 11 of 40 departments, and all 7 department-tier filings among them got the legal letter. Raw comparisons by letter are confounded with tier, which the block fixed effects remove.
 - **Filers are bundled.** RA2 and RA4 are one person, and RA1 and RA3 another. Phone reachability cannot be separated from the filer's name and postal address.
-- **Telangana is a lower bound.** Its portal sends filing acknowledgments only, and the RA sheets record no status checks.
+- **Telangana's rate is read from status pages.** Its portal sends filing acknowledgments only. The RAs' saved status pages show the portal's automatic deemed refusal for almost every application, so the low rate is silence, not missing records. Applications whose fee was never paid are not counted as filed.
 - **Reply coding was done by Claude:** the first pass, the second coding and the adjudication, each in a separate context. It has not yet been checked by a person.
 - **Maharashtra's letter is shorter**, because its portal caps requests at 150 words. The robustness table excludes it.
 
