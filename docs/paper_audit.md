@@ -120,7 +120,7 @@ The data date then moved to 2 December. The new freeze pins 2,106 files, includi
 
 `make restore` could not rebuild the pinned environment on this machine (R 4.5.2, while the lockfile records R 4.6.0; `Matrix` would not compile). `make check` passed with the installed packages: 213 assertions, one skipped test that needs the originals, lint and privacy.
 
-Later on 2 December the team's WhatsApp group of shared replies was compared with Drive. 16 office documents were missing from Drive, including replies for six applications counted as no response or recorded only in an RA note. They were copied to `rti responses/whatsapp/` and `RTI Status/`, the freeze was re-pinned (2,106 files, `make verify-raw` passes), and the documents were double-coded and adjudicated. Replies that RAs share by message but do not upload are a source of missed responses. Uploading to Drive is the rule.
+Later on 2 December the team's WhatsApp group of shared replies was compared with Drive. 16 files were not in the shared folder: 13 had never been uploaded, 2 were in an RA's personal Drive, and one held a page already there. Six applications gained a coded reply; only two of them (TN-260, TN-281) had been counted as no response. They were copied to `rti responses/whatsapp/` and `RTI Status/`, the freeze was re-pinned (2,106 files, `make verify-raw` passes), and the documents were double-coded and adjudicated. Replies that RAs share by message but do not upload are a source of missed responses. Uploading to Drive is the rule.
 
 ## Audit against the full Drive download (3 December 2026)
 

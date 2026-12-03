@@ -4,7 +4,7 @@ Instructions for anyone, person or agent, changing the data or the analysis. Eac
 
 ## The pipeline in one paragraph
 
-Originals live on the shared Drive (`RTI_RAW`) and never enter git. `data/raw_manifest.csv` pins them by path hash and checksum. `make rebuild` turns the pinned originals into `data/derived/` and writes `data/derived/build_stamp.csv`. Hand-coded readings of documents live in `data/hand/`. `make check` runs the analysis from `data/derived/` and `data/hand/`, builds the paper, and runs the tests, lint and privacy check. The analysis stops if the derived files do not match the stamp.
+Originals live on the shared Drive (`RTI_RAW`) and never enter git. `data/raw_manifest.csv` pins them by path hash and checksum. `make rebuild` turns the pinned originals into `data/derived/` and writes `data/derived/build_stamp.csv`. Readings of documents that are made by judgment rather than computed live in `data/hand/`. Despite the folder's name, "hand" does not mean made by a person: rows are made by model agents unless the row or file says otherwise. The exception so far is the five pages in `status_page_reads.csv`, which Gaurav read by eye. No row has yet been checked against its document by a person. `make check` runs the analysis from `data/derived/` and `data/hand/`, builds the paper, and runs the tests, lint and privacy check. The analysis stops if the derived files do not match the stamp.
 
 ```sh
 export RTI_RAW="/path/to/shared/drive/rti"
@@ -38,7 +38,7 @@ make check        # analysis, paper, tests, lint, privacy
 
 9. **Numbers in prose are generated.** The README comes from `docs/README.md.in` and the paper's numbers from `tabs/macros.tex`, both written by `scripts/08_write_paper_values.R`. Never type a result into prose. After changing data, search the docs for every number it feeds.
 
-10. **Say who coded what.** Model coding is labeled as such. A single reading is marked single-coded until the blind second pass and the adjudication are done. Agreement between two model passes is not accuracy; no person has yet checked the codes. Never describe model-coded results as validated.
+10. **Say who coded what.** Model coding is labeled as such. A single reading is marked single-coded until the blind second pass and the adjudication are done. Agreement between two model passes is not accuracy; no person has yet checked the codes. Never describe model-coded results as validated. Every row in `data/hand/`, and every row of the tracker's `overrides.csv`, records who made it: a named person, or the agent and the session it ran in. *Why:* 44 of the 45 overrides can be traced to the agent session that wrote them. KA-150's, which makes KA-150 count as filed, cannot, so a correct entry has no author on record.
 
 11. **Show the human the data.** When a stage produces a new kind of output, put rows beside the documents they came from in front of a person before building on them. A passing test shows the code did what it was told, not that it was told the right thing.
 
@@ -54,7 +54,7 @@ make check        # analysis, paper, tests, lint, privacy
 
 These keep the archive usable. They go to the RAs in their own words, not as a link to this file.
 
-- **Every reply goes on Drive**, in `rti responses`, the day it arrives: letters, portal downloads, emails the office sent, and photos of anything received by post. WhatsApp is only a heads-up. *Why:* 16 documents shared in the team's WhatsApp group were never uploaded, including replies for six applications that were counted as unanswered.
+- **Every reply goes on Drive**, in `rti responses`, the day it arrives: letters, portal downloads, emails the office sent, and photos of anything received by post. WhatsApp is only a heads-up. *Why:* 16 files shared in the team's WhatsApp group were not in the shared Drive folder. 13 had never been uploaded, 2 had gone to an RA's personal Drive, and one held a page already in the folder under its own name. Six applications gained a coded reply from them, and two of those (TN-260, TN-281) had been counted as no response.
 - **Name files `Response_<ID>_<ddmmyyyy>.pdf`**, for example `Response_DL-006_14102026.pdf`, with no slashes, spaces or brackets, and with the extension. Add `_2`, `_3` for further documents. *Why:* titles such as `Response_DL-006_14/10/2026` cannot be pinned portably (rule 6).
 - **Never move, rename or delete a file once it is uploaded.** If a name is wrong, tell the team. Do not fix it yourself.
 - **Save each status check** in `RTI Status` as `Status_<ID>_<ddmmyyyy>.pdf`, as the full page including any reply or remark. Where the portal has an action history, save that page as well.

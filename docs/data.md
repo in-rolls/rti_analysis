@@ -11,7 +11,7 @@ frames, assignment lists ┘                                  ├─ scripts/99_
 reply PDFs ── read by two coders and an adjudicator ──> data/hand/ ─┘
 ```
 
-Everything reruns from the originals except what is made by hand: the reply coding and the small files listed below. Those are judgment. They can be audited against the originals or redone, but not recomputed.
+Everything reruns from the originals except what is made by judgment: the reply coding and the small files listed below. Those were made by model agents unless a row or file says otherwise (see `AGENTS.md`); no row has yet been checked by a person. They can be audited against the originals or redone, but not recomputed.
 
 ## Originals
 
@@ -48,7 +48,7 @@ This keeps the chain connected from frame to sample to analysis. On 30 October 2
 
 `data/reference/rti_act_sections.csv` holds the text of each RTI Act section cited in a refusal, with the version in force, the date it took effect, a neutral gloss, and the source address, retrieval date and SHA-256 of the source PDF. India Code was unreachable on 2 December 2026, so the text comes from India Code's own PDFs as archived by the Internet Archive. It was cross-checked against India Code's 2024 edition and a copy of the 2005 Gazette text. Section 8(1)(j) appears twice: the original text, and the text as substituted by s.44(3) of the Digital Personal Data Protection Act 2023, in force from 13 November 2025 (G.S.R. 843(E)).
 
-## Made by hand
+## Made by judgment
 
 | File | What it is |
 | --- | --- |
@@ -109,12 +109,12 @@ The data date moved from 29 October to 2 December 2026. Nothing about the matchi
 - **`RTI Status/`**, the RAs' portal status pages, is now pinned. Since 3 December the pipeline reads them (see below).
 - **Overrides** grew from 25 to 45. Two change filing records from before 29 October: KA-167 and TN-971 were each filed twice with the same office. The earlier acknowledgment is now matched, and the first filing date is used, as for KA-062.
 - **Filed** now also counts an application the portal disposed of, returned or rejected, since a portal cannot decide an application it never registered. This adds KA-150, which the portal rejected under a registration number although the RA sheet records none. Filed applications: 997.
-- **Documents recovered from WhatsApp:** the team's WhatsApp group held 109 shared files. 74 were byte-identical to files on Drive. 16 more were office documents not on Drive and were copied unchanged into `rti responses/whatsapp/` and `RTI Status/`, named by application and the date shared:
-  - letters for MH-002, KA-084, KA-174, KA-018, TN-260 and TN-281, none of which had any document on Drive;
+- **Documents recovered from WhatsApp:** the team's WhatsApp group held 109 shared files. 74 were byte-identical to files on Drive. 16 more were not in the shared folder: 2 (DL-042's 14 October memo and KA-018's letter) had been uploaded to an RA's personal Drive, and one MH-053 file held a page already in the folder. They were copied unchanged into `rti responses/whatsapp/` and `RTI Status/`, named by application and the date shared:
+  - letters for MH-002, KA-084, KA-174, KA-018, TN-260 and TN-281, none of which had any document in the shared folder;
   - further letters for DL-042, MH-053 and TN-276;
   - TG-251's status screenshot.
 
-  The rest were copies of documents already on Drive, a postal receipt and an email screenshot. Six applications gained a coded reply, and TN-276's posted letter replaced its portal remark.
+  The rest were copies of documents already on Drive, a postal receipt and an email screenshot. Six applications gained a coded reply; two of them (TN-260, TN-281) had been counted as no response, and the other four already counted as responses from portal emails or an RA note. TN-276's posted letter replaced its portal remark.
 - **Replies:** 93 more were coded in the same way as the first 104 (see `docs/design.md`). Seven files turned out not to be replies, and two portal pages show an office decision whose document is not yet downloaded (KA-050, MH-024).
 
 ## The 3 December 2026 audit
