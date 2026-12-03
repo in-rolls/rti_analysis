@@ -1,7 +1,7 @@
 item,value
 raw_freeze,raw_snapshots/2026-12-02
 as_of,2026-12-02
-data/raw_manifest.csv,8531b83177392b7c60259a480117b8f5
+data/raw_manifest.csv,36b7ce0382b945bad0b51beb27c5e8fa
 data/hand/match_fixes.csv,e92bb36ea7ea3b6b3c57b3c6c0550397
 data/hand/event_kinds.csv,7fbaa964f65fb915ecee60a331aef1a8
 data/hand/status_page_reads.csv,4a4ca8f90f2047fb4849c5bfb5c47ef7

@@ -186,3 +186,30 @@ testthat::test_that("the committed derived files match the committed stamp", {
   source(file.path(root, "scripts", "00_config.R"), local = TRUE)
   testthat::expect_true(check_build_stamp(root, raw_freeze, as_of))
 })
+
+testthat::test_that("a path key does not depend on how a client writes a Drive title", {
+  ## Drive for desktop writes "/" in a title as a space, a web download as "_"
+  testthat::expect_identical(
+    hash_path("rti responses/DL/Response_DL-006_14 10 2026.pdf"),
+    hash_path("rti responses/DL/Response_DL-006_14_10_2026.pdf")
+  )
+  testthat::expect_identical(
+    hash_path("rti responses/TN/RA1/Reponse_TN-308_10_Sept_26.PDF"),
+    hash_path("rti responses/TN/RA1/Reponse_TN-308_10_Sept_26.pdf")
+  )
+  testthat::expect_identical(
+    hash_path("rti responses/Response_TN-451 (1).pdf"),
+    hash_path("rti responses/Response_TN-451_(1).pdf")
+  )
+  testthat::expect_identical(
+    hash_path("rti responses/KA/RA1/Response_KA-067_2_14 10 2027_Letter dated 13.10.2026.pdf"),
+    hash_path("rti responses/KA/RA1/Response_KA-067_2_14_10_2027_Letter_dated_13.10.2026.pdf")
+  )
+  ## Different files keep different keys
+  testthat::expect_false(identical(
+    hash_path("rti responses/Response_DL-006.pdf"), hash_path("rti responses/Response_DL-007.pdf")
+  ))
+  testthat::expect_false(identical(
+    hash_path("rti responses/Response_KA-026_2.pdf"), hash_path("rti responses/Response_KA-026.pdf")
+  ))
+})

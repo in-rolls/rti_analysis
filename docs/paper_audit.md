@@ -124,7 +124,7 @@ Later on 2 December the team's WhatsApp group of shared replies was compared wit
 
 ## Audit against the full Drive download (3 December 2026)
 
-A full download of the shared Drive folder was checked against both manifests by two independent routes (`make verify-raw` and a separate script). Every pinned file was present with identical content: the 131 paths an earlier listing missed exist. 112 reply documents had been moved and renamed after the freeze, so the manifest was re-pinned (see `docs/data.md`). Rebuilt from the originals with fresh OCR, all six derived files and the build stamp were byte-identical to those committed.
+A full download of the shared Drive folder was checked against both manifests by two independent routes (`make verify-raw` and a separate script). Every pinned file was present with identical content: the 131 paths an earlier listing missed exist. 112 reply documents failed by path on the download. They had not moved: their Drive titles contain `/`, spaces or brackets, which Google Drive for desktop and a web download write differently. The manifest was re-pinned, and its keys are now computed from a normalized path, so it verifies by path on both (see `docs/data.md`). Rebuilt from the originals with fresh OCR, all six derived files and the build stamp were byte-identical to those committed.
 
 Corrections, each recorded in a source table:
 

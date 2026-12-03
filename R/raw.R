@@ -6,7 +6,21 @@ original_folders <- c(
 
 ## Paths can hold inbox and filer names, so the manifest in git stores a hash of each path
 hash_path <- function(path) {
-  vapply(path, digest::digest, "", algo = "md5", serialize = FALSE, USE.NAMES = FALSE)
+  vapply(normalize_path(path), digest::digest, "", algo = "md5", serialize = FALSE, USE.NAMES = FALSE)
+}
+
+## Drive titles can hold "/", spaces or brackets, which each client writes differently on disk:
+## Google Drive for desktop turns "Response_DL-006_14/10/2026" into "Response_DL-006_14 10 2026.pdf",
+## a web download into "Response_DL-006_14_10_2026.pdf". The key is computed from a form every
+## client agrees on: lower case, any run of other characters becomes "_" within each folder or file
+## name, and no "_" next to a dot or at either end of a name.
+normalize_path <- function(path) {
+  vapply(strsplit(tolower(path), "/", fixed = TRUE), function(parts) {
+    parts <- gsub("[^a-z0-9.-]+", "_", parts)
+    parts <- gsub("_*\\._*", ".", parts)
+    parts <- gsub("^_+|_+$", "", parts)
+    paste(parts, collapse = "/")
+  }, "", USE.NAMES = FALSE)
 }
 
 list_originals <- function(raw_root, folder) {
