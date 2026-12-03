@@ -356,3 +356,42 @@ match_office_and_date <- function(blob, info, stop_words = match_stop_words, res
   ok <- clear && ((best$date_hit && best$overlap >= 0.5) || best$overlap >= 0.99)
   if (ok) best$aid else ""
 }
+
+# Build stamp ----
+## make rebuild records which snapshot it read and what it wrote, so the analysis can refuse derived
+## files that came from another snapshot or were edited by hand. Code is not stamped, only data: a
+## restyled stage script should not demand a rebuild that needs Drive. A logic change to a stage
+## script still needs the byte-for-byte rebuild check.
+stamp_inputs <- c("data/raw_manifest.csv", "data/hand/match_fixes.csv", "data/upstream.csv")
+stamp_outputs <- paste0("data/derived/", c(
+  "events.csv", "status.csv", "email_audit.csv", "ra_filings.csv", "tn_frame_tiers.csv", "frame_sizes.csv"
+))
+stamp_path <- "data/derived/build_stamp.csv"
+
+compute_build_stamp <- function(root, freeze, data_date) {
+  files <- c(stamp_inputs, stamp_outputs)
+  dplyr::tibble(
+    item = c("raw_freeze", "as_of", files),
+    value = c(freeze, format(data_date), unname(tools::md5sum(file.path(root, files))))
+  )
+}
+
+write_build_stamp <- function(root, freeze, data_date) {
+  readr::write_csv(compute_build_stamp(root, freeze, data_date), file.path(root, stamp_path))
+}
+
+check_build_stamp <- function(root, freeze, data_date) {
+  if (!file.exists(file.path(root, stamp_path))) stop(stamp_path, " is missing; run make rebuild")
+  stamped <- readr::read_csv(file.path(root, stamp_path), col_types = "cc")
+  now <- compute_build_stamp(root, freeze, data_date)
+  both <- dplyr::full_join(stamped, now, by = "item", suffix = c("_built", "_now"))
+  bad <- both |> dplyr::filter(is.na(value_built) | is.na(value_now) | value_built != value_now)
+  if (nrow(bad) > 0) {
+    stop(
+      "Derived data do not match the declared snapshot; run make rebuild.\n",
+      paste0("  ", bad$item, ": built from ", bad$value_built, ", now ", bad$value_now, collapse = "\n"),
+      call. = FALSE
+    )
+  }
+  invisible(TRUE)
+}

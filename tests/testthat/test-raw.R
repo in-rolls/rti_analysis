@@ -160,3 +160,29 @@ testthat::test_that("a pinned file is checked against its checksum", {
   pin$md5 <- unname(tools::md5sum(cached))
   testthat::expect_equal(fetch_pinned(pin, dir), cached)
 })
+
+testthat::test_that("the build stamp refuses another snapshot or an edited file", {
+  dir <- tempfile("stamp")
+  for (file in c(stamp_inputs, stamp_outputs)) {
+    dir.create(file.path(dir, dirname(file)), recursive = TRUE, showWarnings = FALSE)
+    writeLines(file, file.path(dir, file))
+  }
+  date <- as.Date("2026-12-02")
+  testthat::expect_error(check_build_stamp(dir, "raw_snapshots/2026-12-02", date), "missing")
+  write_build_stamp(dir, "raw_snapshots/2026-12-02", date)
+  testthat::expect_true(check_build_stamp(dir, "raw_snapshots/2026-12-02", date))
+  testthat::expect_error(check_build_stamp(dir, "raw_snapshots/2027-01-15", date), "raw_freeze")
+  testthat::expect_error(check_build_stamp(dir, "raw_snapshots/2026-12-02", date + 1), "as_of")
+  ## Re-pinning the manifest without a rebuild
+  cat("x\n", file = file.path(dir, "data/raw_manifest.csv"), append = TRUE)
+  testthat::expect_error(check_build_stamp(dir, "raw_snapshots/2026-12-02", date), "raw_manifest")
+  write_build_stamp(dir, "raw_snapshots/2026-12-02", date)
+  ## A derived file edited by hand
+  cat("x\n", file = file.path(dir, "data/derived/status.csv"), append = TRUE)
+  testthat::expect_error(check_build_stamp(dir, "raw_snapshots/2026-12-02", date), "status.csv")
+})
+
+testthat::test_that("the committed derived files match the committed stamp", {
+  source(file.path(root, "scripts", "00_config.R"), local = TRUE)
+  testthat::expect_true(check_build_stamp(root, raw_freeze, as_of))
+})

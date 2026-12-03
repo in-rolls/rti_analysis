@@ -1,0 +1,12 @@
+item,value
+raw_freeze,raw_snapshots/2026-12-02
+as_of,2026-12-02
+data/raw_manifest.csv,0bf0dbec1bb26466683232007d1747c2
+data/hand/match_fixes.csv,e92bb36ea7ea3b6b3c57b3c6c0550397
+data/upstream.csv,f43dba554f9a2b958f0a2703fad00585
+data/derived/events.csv,baaf442525a41f2d6a830dbc10a03b82
+data/derived/status.csv,11caacddeb7a870d5fced214f867d3f1
+data/derived/email_audit.csv,0e654b77e56c55eaa31cb9de98bf243b
+data/derived/ra_filings.csv,b8af5e754bce082346424d368b916816
+data/derived/tn_frame_tiers.csv,38788bc9c71d8636e8a17f12ae101808
+data/derived/frame_sizes.csv,fa3ee49e4fd312b770ada64afa76ef55

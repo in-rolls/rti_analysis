@@ -1,3 +1,6 @@
+## Stop if the derived files were not built from the snapshot that 00_config.R declares
+check_build_stamp(here::here(), raw_freeze, as_of)
+
 read_character_csv <- function(...) {
   readr::read_csv(here::here("data", ...), col_types = readr::cols(.default = "c"), show_col_types = FALSE, na = "")
 }
