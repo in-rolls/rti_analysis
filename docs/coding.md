@@ -20,6 +20,9 @@ Model agreement is not accuracy. Two passes of one model can share the same erro
   - **The office acted:** a page that records an action toward the applicant (a transfer, a return, a rejection, or a disposal with a reply or remark) is a reply. It is dated by the action date the page shows, and the remark is coded like a letter.
   - **No action:** a page showing only receipt, forwarding to the PIO, or "under process" is not a reply.
   - **Disposal without the document:** if the page shows a disposal but neither the reply text nor the document, it is recorded as a portal reply not yet coded (`add_portal_reply` in `data/hand/manual_corrections.csv`).
+  - **Reading them.** The pages in `RTI Status/` are read by `scripts/read_status_pages.R`; a page it cannot classify is read by eye and recorded in `data/hand/status_page_reads.csv` with what it shows. A page saying the application fee was never paid means the application is not counted as filed.
+- **Emails that are not what their template says** are recorded in `data/hand/event_kinds.csv`, with the reading that settles it: a transfer letter sent as an office email is a transfer, and a letter about another filing is not an event for the application.
+- **Replies from another office** after the coded reply, such as the office an application was transferred to, go in `data/hand/later_replies.csv`, one row per reply, with the same fields.
 - **Clauses** count as cited only when the office relies on them, not when a letter mentions one to say it does not apply.
 - **Devanagari clause letters** follow the Hindi text of the Act: (क) a, (ख) b, (ग) c, (घ) d, (ङ) e, (च) f, (छ) g, (ज) h, (झ) i, (ञ) j. Some Marathi letters use अ ब क ड for a b c d. Where the reading is uncertain, the printed form is kept in the notes and the row is marked for the human check.
 

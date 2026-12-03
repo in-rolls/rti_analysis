@@ -19,12 +19,12 @@ The originals carry filer names and addresses, phone numbers, inbox addresses, o
 
 | Input | Where in `rti/` | Files | Used for |
 | --- | --- | ---: | --- |
-| Raw emails from the 3 filing inboxes | `email_tracker/raw/` | 349 batches, 2,156 unique messages | Acknowledgments, notices, transfers, fees, office replies |
+| Raw emails from the 3 filing inboxes | `email_tracker/raw/` | 351 batches, 2,165 unique messages | Acknowledgments, notices, transfers, fees, office replies |
 | Email attachments | `email_tracker/attachments/` | 122 | Registration numbers quoted in replies |
 | RA filing sheets as of the data date | `raw_snapshots/2026-12-02/ra_sheets/` | 18 tabs | Registration numbers, filing dates, RA notes |
 | Tab rules, overrides, matching stop words | `raw_snapshots/2026-12-02/` | 3 | Which tabs count; earlier manual matches |
-| Reply documents | `rti responses/` | 321 | Reply coding |
-| Portal status pages saved by the RAs | `RTI Status/` | 283 | Pinned from 2 December; not yet coded |
+| Reply documents | `rti responses/` | 340 | Reply coding |
+| Portal status pages saved by the RAs | `RTI Status/` | 319 | Read by `scripts/read_status_pages.R` into `data/derived/status_pages.csv` |
 | Filing receipts | `Filed_RTI/` | 994 | Filing audit |
 
 Only the RA sheets and overrides get overwritten, so only they are copied to the dated folder. The live RA sheets are Google Sheets; these copies are their hourly CSV mirror on the data date. Emails, attachments, PDFs and receipts only get added to, so the manifest pins them where they are. Messages dated after the data date are ignored.
@@ -106,7 +106,7 @@ The data date moved from 29 October to 2 December 2026. Nothing about the matchi
 
 - **Before the freeze,** `make verify-raw` against the 29 October manifest found all 1,473 pinned files with matching checksums. That manifest is in git history at commit `cf183b9`.
 - **RA sheets** were copied from the hourly Drive mirror on 2 December: one sheet exported at 10:14 UTC that day, the other on 30 November, with no edit after either export. The RA2 and RA4 sheet has a new `Status Check` tab, a worklist of status checks rather than filings. It was added to the tracker's ignore list, and the frozen `ra_sheet_rules.csv` was corrected to match before the manifest was written. Running `freeze_inputs.R` with the current tracker configuration reproduces it.
-- **`RTI Status/`**, the RAs' portal status pages, is now pinned. The pages are not yet read by the pipeline.
+- **`RTI Status/`**, the RAs' portal status pages, is now pinned. Since 3 December the pipeline reads them (see below).
 - **Overrides** grew from 25 to 45. Two change filing records from before 29 October: KA-167 and TN-971 were each filed twice with the same office. The earlier acknowledgment is now matched, and the first filing date is used, as for KA-062.
 - **Filed** now also counts an application the portal disposed of, returned or rejected, since a portal cannot decide an application it never registered. This adds KA-150, which the portal rejected under a registration number although the RA sheet records none. Filed applications: 997.
 - **Documents recovered from WhatsApp:** the team's WhatsApp group held 109 shared files. 74 were byte-identical to files on Drive. 16 more were office documents not on Drive and were copied unchanged into `rti responses/whatsapp/` and `RTI Status/`, named by application and the date shared:
@@ -116,6 +116,16 @@ The data date moved from 29 October to 2 December 2026. Nothing about the matchi
 
   The rest were copies of documents already on Drive, a postal receipt and an email screenshot. Six applications gained a coded reply, and TN-276's posted letter replaced its portal remark.
 - **Replies:** 93 more were coded in the same way as the first 104 (see `docs/design.md`). Seven files turned out not to be replies, and two portal pages show an office decision whose document is not yet downloaded (KA-050, MH-024).
+
+## The 3 December 2026 audit
+
+An audit against a full download of the Drive folder on 3 December found the archive complete and the rebuild reproducible, and corrected several measurements. All corrections are rows in source tables that cite the document they rest on; none is a special case in code.
+
+- **Re-pinned.** All 2,106 pinned files were present with identical content, but 112 reply documents had been moved into state and RA folders under new names, so `make verify-raw` failed on the live Drive. `write_manifest.R` was rerun: the manifest now pins 2,148 files. The 42 additions are 35 Karnataka status pages and 5 Karnataka replies saved on 1 and 2 December, and 2 email batches of 3 December one-time-password mails, which fall after the data date. Every file pinned before is still pinned with the same checksum. A rebuild from the old pins, reached by content, reproduced every derived file byte for byte before the re-pin.
+- **Status pages are read.** A new rebuild stage, `scripts/read_status_pages.R`, reads every page in `RTI Status/` by its text layer or by OCR into `data/derived/status_pages.csv`: the portal status, the action date and the office's remark, with contact details redacted. Pages the reader cannot classify are read by eye and recorded in `data/hand/status_page_reads.csv` (5 pages); the stage stops if any page is left unread. Telangana's portal stamps its automatic deemed refusal at 23:00 on day 31; on 138 pages where both the badge and the stamps are legible the stamp always agrees, so 16 pages with an illegible badge are read by the stamp. `build_status.R` treats a disposal, return, rejection, transfer or fee demand on a page like the matching portal email.
+- **Unpaid fees.** Seven Telangana pages show the application fee was never paid, so the portal never sent the application to an officer. These applications are not counted as filed: 990 filed applications, not 997.
+- **What an email is.** `data/hand/event_kinds.csv` records emails whose content contradicts their template: KA-061's portal "returned" notice was the closure of a s.6(3) transfer, MH-005's office email of 24 October delivered the transfer letter, and an email matched to MH-005 concerned another filing.
+- **Replies from other offices.** `data/hand/later_replies.csv` holds replies from the office an application was transferred to (MH-005, TN-926). The application's reply and information dates are the earliest from any office.
 
 ## A new data date
 

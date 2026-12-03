@@ -362,9 +362,13 @@ match_office_and_date <- function(blob, info, stop_words = match_stop_words, res
 ## files that came from another snapshot or were edited by hand. Code is not stamped, only data: a
 ## restyled stage script should not demand a rebuild that needs Drive. A logic change to a stage
 ## script still needs the byte-for-byte rebuild check.
-stamp_inputs <- c("data/raw_manifest.csv", "data/hand/match_fixes.csv", "data/upstream.csv")
+stamp_inputs <- c(
+  "data/raw_manifest.csv", "data/hand/match_fixes.csv", "data/hand/event_kinds.csv",
+  "data/hand/status_page_reads.csv", "data/upstream.csv"
+)
 stamp_outputs <- paste0("data/derived/", c(
-  "events.csv", "status.csv", "email_audit.csv", "ra_filings.csv", "tn_frame_tiers.csv", "frame_sizes.csv"
+  "events.csv", "status_pages.csv", "status.csv", "email_audit.csv", "ra_filings.csv", "tn_frame_tiers.csv",
+  "frame_sizes.csv"
 ))
 stamp_path <- "data/derived/build_stamp.csv"
 
@@ -394,4 +398,81 @@ check_build_stamp <- function(root, freeze, data_date) {
     )
   }
   invisible(TRUE)
+}
+
+# Application ids in file names ----
+## Two digits are allowed: one status page is saved as TG-93.png
+loose_id <- "\\b(TN|KA|TG|DL|MH)\\b[^0-9]{0,24}?(\\d{2,4})\\b"
+id_from_name <- function(path) {
+  model <- stringr::str_match(stringr::str_replace_all(stringr::str_to_upper(basename(path)), "_", "-"), loose_id)
+  dplyr::if_else(is.na(model[, 1]), NA_character_, sprintf("%s-%03d", model[, 2], as.integer(model[, 3])))
+}
+
+# Portal status pages ----
+## Two templates. The NIC portals (Delhi, Karnataka, Maharashtra, Tamil Nadu) print
+## "REQUEST <STATUS> as on dd/mm/yyyy" and, once disposed of, the office's remark after "Reply :-".
+## Telangana's portal prints "Filed On" and "Last Updated" stamps and a coloured status badge.
+## Layouts split the label across columns ("TRANSFERRED TO OTHER PUBLIC Status AUTHORITY") or put a
+## "Date of Action" label before the date, so the date is the first "as on" within 80 characters.
+nic_status_re <- paste0(
+  "(?:REQUEST\\s+(?:PHYSICALLY\\s+|APPLICATION\\s+)?(RECEIVED|FORWARDED TO [A-Z]+|DISPOSED OF|RETURNED|REJECTED|",
+  "TRANSFERRED)|(ADDITIONAL PAYMENT REQUIRED))",
+  ".{0,80}?as on\\s+(\\d{2}/\\d{2}/\\d{4})"
+)
+tg_stamp_re <- "(\\d{2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \\d{4}), (\\d{1,2}:\\d{2})"
+
+parse_status_page <- function(text) {
+  flat <- stringr::str_squish(text)
+  out <- list(status = "unread", action_date = as.Date(NA), filed_on = as.Date(NA), remark = "", read_by = "")
+  nic <- stringr::str_match(flat, stringr::regex(nic_status_re, ignore_case = TRUE))
+  if (!is.na(nic[1, 1])) {
+    label <- stringr::str_to_lower(dplyr::coalesce(nic[1, 2], nic[1, 3]))
+    out$status <- dplyr::case_when(
+      stringr::str_starts(label, "additional payment") ~ "fee_demand",
+      stringr::str_starts(label, "forwarded") ~ "forwarded",
+      stringr::str_starts(label, "disposed") ~ "disposed",
+      stringr::str_starts(label, "returned") ~ "returned",
+      stringr::str_starts(label, "transferred") ~ "transferred",
+      TRUE ~ label
+    )
+    out$action_date <- as.Date(nic[1, 4], "%d/%m/%Y")
+    ## The remark ends where the portal's contact block begins; any address or number left in it is
+    ## redacted, as for quotes in the refusal file
+    remark_re <- "(?:Reply|Remarks) :-\\s*(.+?)\\s*(?:Nodal (?:Officer|Contact)|Contact Details|Print RTI|$)"
+    remark <- stringr::str_match(flat, remark_re)[1, 2] |>
+      stringr::str_replace_all("[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+", "[redacted]") |>
+      stringr::str_replace_all("\\b\\d[\\d -]{8,}\\d\\b", "[redacted]")
+    out$remark <- dplyr::coalesce(remark, "")
+    out$read_by <- "template"
+    return(out)
+  }
+  unpaid_re <- stringr::regex("fee has not been paid|Pending Fee|Payment Not Completed", ignore_case = TRUE)
+  if (stringr::str_detect(flat, unpaid_re)) {
+    out$status <- "fee_unpaid"
+    out$read_by <- "template"
+    return(out)
+  }
+  ## OCR can read the two stamps in either order: filing is the earlier, the update the later
+  stamps <- stringr::str_match_all(flat, tg_stamp_re)[[1]]
+  stamps <- stamps[order(as.POSIXct(paste(stamps[, 2], stamps[, 3]), format = "%d %b %Y %H:%M", tz = "UTC")), ,
+    drop = FALSE
+  ]
+  if (nrow(stamps) >= 1) out$filed_on <- as.Date(stamps[1, 2], "%d %b %Y")
+  if (stringr::str_detect(flat, stringr::regex("Deemed Refusal", ignore_case = TRUE))) {
+    out$status <- "deemed_refusal"
+    out$read_by <- "template"
+  } else if (nrow(stamps) >= 2) {
+    ## The portal stamps its automatic deemed refusal at 23:00 on day 31. Any other update time is
+    ## an action by someone, so the page needs reading by eye.
+    last <- nrow(stamps)
+    updated <- as.Date(stamps[last, 2], "%d %b %Y")
+    if (stamps[last, 3] == "23:00" && as.integer(updated - out$filed_on) == 31) {
+      out$status <- "deemed_refusal"
+      out$read_by <- "deemed refusal stamp"
+    }
+  }
+  if (out$status == "deemed_refusal" && nrow(stamps) >= 2) {
+    out$action_date <- as.Date(stamps[nrow(stamps), 2], "%d %b %Y")
+  }
+  out
 }

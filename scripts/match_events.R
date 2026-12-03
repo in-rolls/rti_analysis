@@ -241,6 +241,15 @@ stopifnot(all(fixes$message_id %in% emails$msg_id))
 matched <- emails |> dplyr::mutate(
   app_id = links$app_id, method = links$method, confidence = links$confidence
 )
+
+## What a message is, where reading it contradicts its template: a transfer letter sent as an office
+## email, or a letter about another filing. Kinds outside derived_kinds below leave events.csv.
+event_kinds <- readr::read_csv(here::here("data", "hand", "event_kinds.csv"),
+  col_types = readr::cols(.default = "c"), show_col_types = FALSE
+)
+stopifnot(all(event_kinds$message_id %in% matched$msg_id))
+hit <- match(matched$msg_id, event_kinds$message_id)
+matched$kind[!is.na(hit)] <- event_kinds$kind[hit[!is.na(hit)]]
 readr::write_rds(matched, here::here("data", "private", "events_matched.rds"))
 
 derived_kinds <- c(
