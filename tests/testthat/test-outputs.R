@@ -64,3 +64,18 @@ testthat::test_that("macro names are valid and collisions stop generation", {
   ))
   testthat::expect_error(write_macros(c(a_b = "1", ab = "2"), path))
 })
+
+testthat::test_that("the refusal exhibit preserves missing citations and appears in the main paper", {
+  grounds <- read.csv(project_file("data", "hand", "refusal_reasons.csv"), colClasses = "character")
+  refusals <- grounds[grounds$kind == "refusal", ]
+  by_app <- split(refusals$sections_cited, refusals$app_id)
+  cited <- vapply(by_app, function(x) any(!is.na(x) & nzchar(x) & x != "none"), logical(1))
+  unknown <- !cited & vapply(by_app, function(x) any(is.na(x) | !nzchar(x)), logical(1))
+  table <- readLines(project_file("tabs", "tab_refusal_reasons.tex"))
+  expected <- function(label, count) {
+    format_table_row(label, "", format_count(count), sprintf("%.0f", 100 * count / length(by_app)))
+  }
+  testthat::expect_true(expected("Explicit RTI Act citation recorded", sum(cited)) %in% table)
+  testthat::expect_true(expected("Citation status unrecorded", sum(unknown)) %in% table)
+  testthat::expect_true("\\input{../tabs/tab_refusal_reasons}" %in% readLines(project_file("ms", "main.tex")))
+})

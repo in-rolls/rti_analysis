@@ -90,8 +90,16 @@ body <- c(
   }),
   format_table_panel("Form of the refusal (applications)", 4),
   format_table_row(
-    "Cites a section of the Act", "", format_count(sum(cites_any$cites)),
-    pct(sum(cites_any$cites), n_ref_apps)
+    "Explicit RTI Act citation recorded", "", format_count(sum(cites_any$cites, na.rm = TRUE)),
+    pct(sum(cites_any$cites, na.rm = TRUE), n_ref_apps)
+  ),
+  format_table_row(
+    "No RTI Act citation recorded on any ground", "", format_count(sum(!cites_any$cites, na.rm = TRUE)),
+    pct(sum(!cites_any$cites, na.rm = TRUE), n_ref_apps)
+  ),
+  format_table_row(
+    "Citation status unrecorded", "", format_count(sum(is.na(cites_any$cites))),
+    pct(sum(is.na(cites_any$cites)), n_ref_apps)
   ),
   format_table_row(
     "Gives the appeal period and appellate authority (s.7(8))", "",
@@ -111,10 +119,10 @@ save_table(
   "Why offices refused",
   sprintf(
     paste0(
-      "%d refusal grounds in %d coded replies that refuse some or all of the request, whenever they ",
-      "came. A reply answered by several offices can give several grounds; the last two columns ",
-      "count each application once. Excludes %d returns that only ask for clarification. Grounds were ",
-      "extracted verbatim and checked blind against the documents; see docs/coding.md."
+      "%d grounds in %d applications with a full or partial refusal through the data cutoff. ",
+      "Each application counts once per reason. Categories overlap. Section numbers in reason labels ",
+      "identify the type of reason. The citation rows count sections explicitly recorded. ",
+      "Excludes %d clarification-only returns. Grounds were model-coded. Human review is pending."
     ),
     n_ref_grounds, n_ref_apps, dplyr::n_distinct(reasons$app_id[reasons$kind == "clarification"])
   ),
@@ -184,7 +192,7 @@ list_rows <- refusals |>
   dplyr::arrange(state, app_id, as.integer(ground_no)) |>
   dplyr::mutate(
     words = stringr::str_squish(text_en),
-    sec = dplyr::if_else(sections_cited == "none", "--", sections_cited),
+    sec = dplyr::if_else(sections_cited == "none", "--", sections_cited, missing = "Unrecorded"),
     codes = vapply(
       strsplit(reason_codes, ";"),
       function(x) paste(reason_labels[stringr::str_trim(x)], collapse = "; "), ""

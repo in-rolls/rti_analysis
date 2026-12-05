@@ -57,6 +57,8 @@ The one-row-per-application coding files keep the branch detail only in notes. A
 - whether the letter gives the appeal particulars that s.7(8) requires when a request is rejected;
 - confidence and notes.
 
+`make analysis` runs `scripts/09_summarize_refusals.R` on these coded passages. It keeps refusal grounds, splits multiple reason codes and statutory references, and counts each application once per reason or section across replies. For citation status, a named section on any ground counts as an explicit citation. An application counts as having no citation when all its grounds record `none`. A blank field leaves citation status unknown unless another ground records a section. The manuscript and companion exhibits include the same generated table. The case comparisons in the manuscript illustrate how a reason fits a requested item. They do not assign legal-validity scores to the remaining cases.
+
 ### Reason codes
 
 | Code | Meaning |
