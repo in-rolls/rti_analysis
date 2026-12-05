@@ -160,3 +160,70 @@ testthat::test_that("a pinned file is checked against its checksum", {
   pin$md5 <- unname(tools::md5sum(cached))
   testthat::expect_equal(fetch_pinned(pin, dir), cached)
 })
+
+testthat::test_that("the build stamp refuses another snapshot or an edited file", {
+  dir <- tempfile("stamp")
+  for (file in c(stamp_inputs, stamp_outputs)) {
+    dir.create(file.path(dir, dirname(file)), recursive = TRUE, showWarnings = FALSE)
+    writeLines(file, file.path(dir, file))
+  }
+  date <- as.Date("2026-12-02")
+  testthat::expect_error(check_build_stamp(dir, "raw_snapshots/2026-12-02", date), "missing")
+  write_build_stamp(dir, "raw_snapshots/2026-12-02", date)
+  testthat::expect_true(check_build_stamp(dir, "raw_snapshots/2026-12-02", date))
+  testthat::expect_error(check_build_stamp(dir, "raw_snapshots/2027-01-15", date), "raw_freeze")
+  testthat::expect_error(check_build_stamp(dir, "raw_snapshots/2026-12-02", date + 1), "as_of")
+  ## Re-pinning the manifest without a rebuild
+  cat("x\n", file = file.path(dir, "data/raw_manifest.csv"), append = TRUE)
+  testthat::expect_error(check_build_stamp(dir, "raw_snapshots/2026-12-02", date), "raw_manifest")
+  write_build_stamp(dir, "raw_snapshots/2026-12-02", date)
+  ## A derived file edited by hand
+  cat("x\n", file = file.path(dir, "data/derived/status.csv"), append = TRUE)
+  testthat::expect_error(check_build_stamp(dir, "raw_snapshots/2026-12-02", date), "status.csv")
+})
+
+testthat::test_that("the committed derived files match the committed stamp", {
+  source(file.path(root, "scripts", "00_config.R"), local = TRUE)
+  testthat::expect_true(check_build_stamp(root, raw_freeze, as_of))
+})
+
+testthat::test_that("a path key does not depend on how a client writes a Drive title", {
+  ## Drive for desktop writes "/" in a title as a space, a web download as "_"
+  testthat::expect_identical(
+    hash_path("rti responses/DL/Response_DL-006_14 10 2026.pdf"),
+    hash_path("rti responses/DL/Response_DL-006_14_10_2026.pdf")
+  )
+  testthat::expect_identical(
+    hash_path("rti responses/TN/RA1/Reponse_TN-308_10_Sept_26.PDF"),
+    hash_path("rti responses/TN/RA1/Reponse_TN-308_10_Sept_26.pdf")
+  )
+  testthat::expect_identical(
+    hash_path("rti responses/Response_TN-451 (1).pdf"),
+    hash_path("rti responses/Response_TN-451_(1).pdf")
+  )
+  testthat::expect_identical(
+    hash_path("rti responses/KA/RA1/Response_KA-067_2_14 10 2027_Letter dated 13.10.2026.pdf"),
+    hash_path("rti responses/KA/RA1/Response_KA-067_2_14_10_2027_Letter_dated_13.10.2026.pdf")
+  )
+  ## Different files keep different keys
+  testthat::expect_false(identical(
+    hash_path("rti responses/Response_DL-006.pdf"), hash_path("rti responses/Response_DL-007.pdf")
+  ))
+  testthat::expect_false(identical(
+    hash_path("rti responses/Response_KA-026_2.pdf"), hash_path("rti responses/Response_KA-026.pdf")
+  ))
+})
+
+testthat::test_that("a downloaded PDF without its suffix matches the desktop pin", {
+  root <- tempfile()
+  folder <- "rti responses"
+  dir.create(file.path(root, folder), recursive = TRUE)
+  stem <- file.path(folder, "Response_KA-067_2_14_10_2027_Letter dated 13.10.2026")
+  writeBin(charToRaw("%PDF-1.4"), file.path(root, stem))
+  writeLines("a note", file.path(root, folder, "note"))
+  files <- list_originals(root, folder)
+  testthat::expect_equal(files$path_md5[files$path == stem], hash_path(paste0(stem, ".pdf")))
+  testthat::expect_true(hash_path(file.path(folder, "note")) %in% files$path_md5)
+  file.copy(file.path(root, stem), file.path(root, paste0(stem, ".pdf")))
+  testthat::expect_error(list_originals(root, folder), "same normalized path")
+})

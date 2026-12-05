@@ -111,3 +111,31 @@ The connected Drive supplied the three frozen extraction configuration files and
 The current Drive listing and local ZIP still lack 131 pinned receipt or response-document paths. Other receipt/response files are listed on Drive but have not all been downloaded; the full 1,473-file audit and status reconstruction remain incomplete. These limits do not change the frozen analytical results. Response extraction remains in this repository until the full cutover can be verified.
 
 The development fork is now `in-rolls/rti-paper`. Priyadarshi has transferred the original repository to `in-rolls/rti-analysis`. GitHub confirms the fork relationship, and that repository is now the destination for a subsequent paper PR.
+
+## Verification and update (2 December 2026)
+
+`make verify-raw` against the 29 October manifest (commit `cf183b9`) found all 1,473 files present with matching checksums on 2 December 2026 at 12:52 UTC, on a machine with the shared Drive synced. An independent Python check of every path hash and checksum agreed. The 131 receipt or response-document paths an earlier listing could not locate are therefore present. The gap was in that listing, not in the archive.
+
+The data date then moved to 2 December. The new freeze pins 2,106 files, including the RAs' portal status pages, and `make verify-raw` passes on it. A rebuild from the pinned originals, rerun independently on a copy of the repository, reproduced the derived files byte for byte. Ninety-three more replies were double-coded and adjudicated (see `design.md`). The filing rule now also counts an application the portal decided, which adds KA-150. The numbers in the paper and README are regenerated from these data. The portal status pages are pinned but not yet coded, so Telangana's rate is still a lower bound.
+
+`make restore` could not rebuild the pinned environment on this machine (R 4.5.2, while the lockfile records R 4.6.0; `Matrix` would not compile). `make check` passed with the installed packages: 213 assertions, one skipped test that needs the originals, lint and privacy.
+
+Later on 2 December the team's WhatsApp group of shared replies was compared with Drive. 16 files were not in the shared folder: 13 had never been uploaded, 2 were in an RA's personal Drive, and one held a page already there. Six applications gained a coded reply; only two of them (TN-260, TN-281) had been counted as no response. They were copied to `rti responses/whatsapp/` and `RTI Status/`, the freeze was re-pinned (2,106 files, `make verify-raw` passes), and the documents were double-coded and adjudicated. Replies that RAs share by message but do not upload are a source of missed responses. Uploading to Drive is the rule.
+
+## Audit against the full Drive download (3 December 2026)
+
+A full download of the shared Drive folder was checked against both manifests by two independent routes (`make verify-raw` and a separate script). Every pinned file was present with identical content: the 131 paths an earlier listing missed exist. 112 reply documents failed by path on the download. They had not moved: their Drive titles contain `/`, spaces or brackets, which Google Drive for desktop and a web download write differently. The manifest was re-pinned, and its keys are now computed from a normalized path, so it verifies by path on both (see `docs/data.md`). Rebuilt from the originals with fresh OCR, all six derived files and the build stamp were byte-identical to those committed.
+
+Corrections, each recorded in a source table:
+
+| Change | Applications | Effect, all excluding Telangana, by day 30 |
+|---|---|---|
+| Status pages show office action not otherwise recorded | DL-021 (disposed, day 26), MH-043 (transferred, day 1), DL-002 (disposed, day 31) | any response 196 to 198; reply 180 to 181 |
+| Fee never paid; application never reached an officer | TG-093, 196, 209, 213, 217, 242, 248 | filed 997 to 990; Telangana 218 to 211 |
+| Replies uploaded 1-2 December, now coded | KA-088, KA-093, KA-101, KA-109 | information 96 to 97 |
+| Portal "returned" notice was a transfer | KA-061 | none (reply stays 180 before the additions above) |
+| Transfer letter sent by email; reply came from the transferee | MH-005 (day 46), TN-926 (day 35) | none by day 30 |
+
+Of the 183 Telangana applications with a status page, 173 show only the portal's automatic deemed refusal, 7 an unpaid fee, 2 an office action already coded, and 1 (TG-251) only a screenshot from the day of filing. The earlier description of Telangana's rate as a lower bound is withdrawn.
+
+The ten new coded replies, the two later replies and the five new refusal rows are single-coded by Claude and still need the blind second pass and the human check. Of 125 earlier refusal quotes, 39 could be compared automatically with a document's text layer; 34 matched exactly and 5 closely. The rest are scans or garbled text layers and need reading by a person.

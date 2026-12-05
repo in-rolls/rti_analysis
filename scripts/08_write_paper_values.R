@@ -28,14 +28,22 @@ n_coded <- sum(rti$coded)
 n_full <- sum(rti$disposition == "full", na.rm = TRUE)
 n_informed <- sum(rti$disposition %in% c("full", "partial"))
 
+## Telangana's status pages, by application
+tg_pages <- readr::read_csv(here::here("data", "derived", "status_pages.csv"), show_col_types = FALSE) |>
+  dplyr::filter(stringr::str_starts(app_id, "TG")) |>
+  dplyr::group_by(app_id) |>
+  dplyr::summarise(status = paste(sort(unique(status)), collapse = "+"), .groups = "drop")
+
 fill <- c(
   n_coded = format_count(n_coded), n_full = format_count(n_full), n_informed = format_count(n_informed),
   agree_info = agree_rate("information"), agree_disp = agree_rate("disposition"),
+  tg_pages = format_count(nrow(tg_pages)), tg_deemed = format_count(sum(tg_pages$status == "deemed_refusal")),
+  tg_unpaid = format_count(sum(tg_pages$status == "fee_unpaid")),
   as_of = format(as_of, "%d %B %Y"), n_drawn = format_count(nrow(rti)), n_filed = format_count(sum(rti$filed)),
   n_past30 = format_count(sum(rti$past30)), results_table = paste(results_table, collapse = "\n"),
   any_extg = rate("All excl. Telangana"), info_extg = rate("All excl. Telangana", "info"),
   any_tn = rate("Tamil Nadu"), any_tn_w = rate("Tamil Nadu, adjusted for office level"),
-  any_ka = rate("Karnataka"), any_tg = rate("Telangana"),
+  any_ka = rate("Karnataka"), any_dl = rate("Delhi"), any_tg = rate("Telangana"),
   b_tn = effect("Tamil Nadu", "b"), se_tn = effect("Tamil Nadu", "se"),
   mde_tn = effect("Tamil Nadu", "mde"),
   b_other = effect("Other states", "b"), se_other = effect("Other states", "se"),

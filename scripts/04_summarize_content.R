@@ -69,7 +69,7 @@ save_table(
 # Table: phone calls, RA2 and RA4 filings only ----
 ## The denominator is RA2 and RA4 filings, because RA1 and RA3 could not receive calls.
 phone_base <- filed |> dplyr::filter(phone_filer == 1L)
-stopifnot(nrow(phone_base) == 501)
+stopifnot(nrow(phone_base) == 500)
 
 call_row <- function(applications, label) {
   p0 <- applications |> dplyr::filter(legal == 0)

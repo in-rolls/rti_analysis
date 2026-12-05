@@ -1,0 +1,16 @@
+item,value
+raw_freeze,raw_snapshots/2026-12-02
+as_of,2026-12-02
+data/raw_manifest.csv,36b7ce0382b945bad0b51beb27c5e8fa
+data/hand/match_fixes.csv,e92bb36ea7ea3b6b3c57b3c6c0550397
+data/hand/event_kinds.csv,bd28d1513a49103efeb110ced0870b18
+data/hand/status_page_reads.csv,4a4ca8f90f2047fb4849c5bfb5c47ef7
+data/hand/misfiled_replies.csv,447589b9d5b5ee54e8e1c9b88fc7b39c
+data/upstream.csv,f43dba554f9a2b958f0a2703fad00585
+data/derived/events.csv,4627f8666da0e08d368fa2a1d95b1ba3
+data/derived/status_pages.csv,b300a5bbdcbdab7a641606bea6f7ec4f
+data/derived/status.csv,94f767ef456848eb341b9ecce517cd06
+data/derived/email_audit.csv,14f0811a83c0f869db1ae979859f4f4f
+data/derived/ra_filings.csv,b8af5e754bce082346424d368b916816
+data/derived/tn_frame_tiers.csv,38788bc9c71d8636e8a17f12ae101808
+data/derived/frame_sizes.csv,fa3ee49e4fd312b770ada64afa76ef55
