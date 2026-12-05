@@ -187,3 +187,12 @@ testthat::test_that("refusal reasons are complete and tied to the Act", {
   ## Every row of the Act has a source and a checksum
   testthat::expect_true(all(nzchar(statute$source_url) & nzchar(statute$source_sha256)))
 })
+
+testthat::test_that("the Mandya letter counts only for its application and the second MH-005 transfer is retained", {
+  ids <- c("KA-026", "MH-064", "KA-044")
+  testthat::expect_equal(applications$n_reply_pdfs[match(ids, applications$app_id)], c(1, 7, 4))
+  events <- read.csv(file.path(root, "data", "derived", "events.csv"), colClasses = "character")
+  second <- events[events$msg_id == "1a176f5e3e0b3a18", ]
+  testthat::expect_equal(second$app_id, "MH-005")
+  testthat::expect_equal(second$kind, "transferred")
+})

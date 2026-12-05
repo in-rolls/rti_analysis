@@ -26,7 +26,17 @@ normalize_path <- function(path) {
 list_originals <- function(raw_root, folder) {
   files <- list.files(file.path(raw_root, folder), recursive = TRUE, full.names = TRUE)
   rel <- stringr::str_remove(files, stringr::fixed(paste0(raw_root, "/")))
-  dplyr::tibble(folder = folder, path = rel, path_md5 = hash_path(rel), bytes = file.size(files))
+  key_path <- rel
+  if (folder == "rti responses") {
+    # Drive for desktop can supply a .pdf suffix that the web download omits.
+    check <- which(!endsWith(tolower(rel), ".pdf"))
+    is_pdf <- vapply(files[check], function(f) identical(readBin(f, "raw", 5L), charToRaw("%PDF-")), logical(1))
+    pdf <- check[is_pdf]
+    key_path[pdf] <- paste0(rel[pdf], ".pdf")
+  }
+  keys <- hash_path(key_path)
+  if (anyDuplicated(keys)) stop("Two files have the same normalized path in ", folder)
+  dplyr::tibble(folder = folder, path = rel, path_md5 = keys, bytes = file.size(files))
 }
 
 ## The files in a folder that the manifest pins, and a stop if any pinned file has gone
@@ -378,7 +388,7 @@ match_office_and_date <- function(blob, info, stop_words = match_stop_words, res
 ## script still needs the byte-for-byte rebuild check.
 stamp_inputs <- c(
   "data/raw_manifest.csv", "data/hand/match_fixes.csv", "data/hand/event_kinds.csv",
-  "data/hand/status_page_reads.csv", "data/upstream.csv"
+  "data/hand/status_page_reads.csv", "data/hand/misfiled_replies.csv", "data/upstream.csv"
 )
 stamp_outputs <- paste0("data/derived/", c(
   "events.csv", "status_pages.csv", "status.csv", "email_audit.csv", "ra_filings.csv", "tn_frame_tiers.csv",

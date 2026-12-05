@@ -49,7 +49,7 @@ The analysis and input preparation use R throughout. There is no Python dependen
 
 **From the original inputs:** the originals hold personal data, so they stay in the shared Drive folder rather than in git. You also need `poppler` and `tesseract`.
 
-The originals are complete. On 2 December 2026 `make verify-raw` found every one of the 1,473 files pinned for the 29 October freeze, with matching checksums, so none of the 131 receipt or response paths an earlier listing could not locate is missing. The 2 December freeze pins 2,148 files, including the assistants' portal status pages, and verifies the same way. It was re-pinned on 3 December, after 112 reply documents were moved into state and assistant folders on Drive; their contents are unchanged. `make verify-raw` must pass before `make rebuild`. See the [audit record](docs/paper_audit.md).
+The originals are complete. On 2 December 2026 `make verify-raw` found every one of the 1,473 files pinned for the 29 October freeze, with matching checksums, so none of the 131 receipt or response paths an earlier listing could not locate is missing. The 2 December freeze pins 2,148 files, including the assistants' portal status pages, and verifies the same way. It was re-pinned on 3 December, to account for differences in how Drive clients name 112 reply documents. Their locations and contents were unchanged. `make verify-raw` must pass before `make rebuild`. See the [audit record](docs/paper_audit.md).
 
 ```sh
 export RTI_RAW="/path/to/shared/drive/rti"

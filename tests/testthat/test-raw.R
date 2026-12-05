@@ -213,3 +213,17 @@ testthat::test_that("a path key does not depend on how a client writes a Drive t
     hash_path("rti responses/Response_KA-026_2.pdf"), hash_path("rti responses/Response_KA-026.pdf")
   ))
 })
+
+testthat::test_that("a downloaded PDF without its suffix matches the desktop pin", {
+  root <- tempfile()
+  folder <- "rti responses"
+  dir.create(file.path(root, folder), recursive = TRUE)
+  stem <- file.path(folder, "Response_KA-067_2_14_10_2027_Letter dated 13.10.2026")
+  writeBin(charToRaw("%PDF-1.4"), file.path(root, stem))
+  writeLines("a note", file.path(root, folder, "note"))
+  files <- list_originals(root, folder)
+  testthat::expect_equal(files$path_md5[files$path == stem], hash_path(paste0(stem, ".pdf")))
+  testthat::expect_true(hash_path(file.path(folder, "note")) %in% files$path_md5)
+  file.copy(file.path(root, stem), file.path(root, paste0(stem, ".pdf")))
+  testthat::expect_error(list_originals(root, folder), "same normalized path")
+})
