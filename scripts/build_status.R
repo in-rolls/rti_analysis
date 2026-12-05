@@ -69,17 +69,33 @@ fee_amount <- events |>
   dplyr::transmute(app_id, fee_amount_inr)
 
 # Documents in the archive ----
-loose_id <- "\\b(TN|KA|TG|DL|MH)\\b[^0-9]{0,24}?(\\d{3,4})\\b"
-id_from_name <- function(path) {
-  model <- stringr::str_match(stringr::str_replace_all(stringr::str_to_upper(basename(path)), "_", "-"), loose_id)
-  dplyr::if_else(is.na(model[, 1]), NA_character_, sprintf("%s-%03d", model[, 2], as.integer(model[, 3])))
-}
 count_docs <- function(folder, name) {
-  find_pinned_originals(raw_root, folder, manifest) |>
+  docs <- find_pinned_originals(raw_root, folder, manifest) |>
     dplyr::mutate(app_id = id_from_name(path)) |>
-    dplyr::filter(!is.na(app_id)) |>
-    dplyr::count(app_id, name = name)
+    dplyr::filter(!is.na(app_id))
+  if (folder == "rti responses") {
+    misfiled <- readr::read_csv(here::here("data", "hand", "misfiled_replies.csv"), show_col_types = FALSE)
+    docs <- dplyr::anti_join(docs, misfiled, by = c("app_id", "md5"))
+  }
+  dplyr::count(docs, app_id, name = name)
 }
+
+# Portal status pages ----
+## An action shown on a status page counts like the matching portal email. A page saying the fee
+## was never paid, with no action on any page, means the application never reached an officer.
+status_pages <- readr::read_csv(here::here("data", "derived", "status_pages.csv"),
+  col_types = readr::cols(action_date = "D", .default = "c"), show_col_types = FALSE
+)
+page_first <- function(kinds, name) {
+  status_pages |>
+    dplyr::filter(status %in% kinds, !is.na(action_date)) |>
+    dplyr::group_by(app_id) |>
+    dplyr::summarise(!!name := min(action_date), .groups = "drop")
+}
+office_action <- c("disposed", "returned", "rejected", "transferred", "fee_demand")
+fee_unpaid <- status_pages |>
+  dplyr::group_by(app_id) |>
+  dplyr::summarise(fee_unpaid = any(status == "fee_unpaid") & !any(status %in% office_action), .groups = "drop")
 
 # One row per application ----
 status <- assignments |>
@@ -108,14 +124,30 @@ status <- assignments |>
   dplyr::left_join(count_docs("rti responses", "n_reply_pdfs"), by = "app_id") |>
   dplyr::left_join(count_docs("Filed_RTI", "n_receipts"), by = "app_id") |>
   dplyr::left_join(count_docs("RTI Status", "n_status_pages"), by = "app_id") |>
+  dplyr::left_join(page_first("disposed", "page_disposed_on"), by = "app_id") |>
+  dplyr::left_join(page_first("returned", "page_returned_on"), by = "app_id") |>
+  dplyr::left_join(page_first("rejected", "page_rejected_on"), by = "app_id") |>
+  dplyr::left_join(page_first("transferred", "page_transfer_on"), by = "app_id") |>
+  dplyr::left_join(page_first("fee_demand", "page_fee_on"), by = "app_id") |>
+  dplyr::left_join(fee_unpaid, by = "app_id") |>
+  dplyr::mutate(
+    disposed_on = pmin(disposed_on, page_disposed_on, na.rm = TRUE),
+    returned_on = pmin(returned_on, page_returned_on, na.rm = TRUE),
+    rejected_on = pmin(rejected_on, page_rejected_on, na.rm = TRUE),
+    first_transfer_on = pmin(first_transfer_on, page_transfer_on, na.rm = TRUE),
+    first_fee_on = pmin(first_fee_on, page_fee_on, na.rm = TRUE),
+    page_response = pmin(page_disposed_on, page_returned_on, page_rejected_on, na.rm = TRUE),
+    fee_unpaid = dplyr::coalesce(fee_unpaid, FALSE)
+  ) |>
+  dplyr::select(-page_disposed_on, -page_returned_on, -page_rejected_on, -page_transfer_on, -page_fee_on) |>
   dplyr::mutate(
     ## Filed means a real registration number on the sheet, a portal acknowledgment, or a portal
     ## decision on the application (a portal cannot dispose of, return or reject an application it
-    ## never registered). A note typed into the number cell does not count.
-    filed = as.integer(
-      dplyr::coalesce(reg_cell == "number", FALSE) | !is.na(ack_date) |
-        !is.na(disposed_on) | !is.na(returned_on) | !is.na(rejected_on)
-    ),
+    ## never registered). A note typed into the number cell does not count, nor does a submission
+    ## whose fee was never paid, since the portal never sends it to an officer.
+    registered = dplyr::coalesce(reg_cell == "number", FALSE) | !is.na(ack_date) |
+      !is.na(disposed_on) | !is.na(returned_on) | !is.na(rejected_on),
+    filed = as.integer(registered & !fee_unpaid),
     filing_date = dplyr::if_else(filed == 1L, dplyr::coalesce(ack_date, sheet_filing_date), as.Date(NA)),
     filing_date_source = dplyr::case_when(
       filed == 0L ~ "",
@@ -123,8 +155,8 @@ status <- assignments |>
       !is.na(sheet_filing_date) ~ "RA sheet",
       TRUE ~ "missing"
     ),
-    first_response = pmin(first_email_response, sheet_response_date, na.rm = TRUE),
-    first_response_strict = pmin(first_email_response_strict, sheet_response_date, na.rm = TRUE),
+    first_response = pmin(first_email_response, sheet_response_date, page_response, na.rm = TRUE),
+    first_response_strict = pmin(first_email_response_strict, sheet_response_date, page_response, na.rm = TRUE),
     n_reply_pdfs = dplyr::coalesce(n_reply_pdfs, 0L),
     n_receipts = dplyr::coalesce(n_receipts, 0L),
     n_status_pages = dplyr::coalesce(n_status_pages, 0L)

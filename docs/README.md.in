@@ -14,10 +14,10 @@ This is the analysis and paper repository. [in-rolls/rti](https://github.com/in-
 
 @@results_table@@
 
-Any response is any office action, including a transfer or fee demand. Reply excludes transfers. Information supplied is a reply coded full or partial, a lower bound while some replies have not been downloaded.
+Any response is any office action, including a transfer or fee demand. Reply excludes transfers. Information supplied is a reply coded full or partial by any office, including one the application was transferred to.
 
 - **Response varies widely by state**, from @@any_tn@@% in Tamil Nadu (@@any_tn_w@@% after weighting the results to match the proportions of headquarters and subordinate offices on the portal; this does not account for which departments were filed first) to @@any_dl@@% in Delhi and @@any_ka@@% in Karnataka. States differ in portals and in the kinds of offices sampled, so these gaps are not causal.
-- **Telangana's @@any_tg@@% is a lower bound.** Its portal sends no status emails, and the portal status pages the assistants have saved since are pinned but not yet coded, so it cannot yet be read as silence.
+- **Telangana's @@any_tg@@% is silence, not missing records.** Its portal sends no status emails, so the assistants saved each application's status page. Of the @@tg_pages@@ Telangana applications with a page, @@tg_deemed@@ show only the portal's automatic "deemed refusal", stamped 31 days after filing with no action by the office. @@tg_unpaid@@ show the application fee was never paid, so the portal never sent them to an officer; they are not counted as filed.
 - **Few replies answer everything.** Of @@n_coded@@ coded replies, @@n_informed@@ supply some information and @@n_full@@ answer both the register request and the Section 25 return. Two coders agree on whether information was supplied in @@agree_info@@% of replies, but only @@agree_disp@@% on the full disposition.
 - **The legal letter shows no detectable effect yet.** The effect on any response by day 30 is @@b_tn@@ points (SE @@se_tn@@) in Tamil Nadu and @@b_other@@ (SE @@se_other@@) in other states, or @@b_extg@@ (SE @@se_extg@@) in Karnataka, Delhi and Maharashtra. The smallest effects we could detect are about @@mde_tn@@, @@mde_other@@ and @@mde_extg@@ points, so a null says little yet. This is an interim, unregistered look while filing continues.
 
@@ -40,7 +40,7 @@ The analysis and input preparation use R throughout. There is no Python dependen
 
 **From the original inputs:** the originals hold personal data, so they stay in the shared Drive folder rather than in git. You also need `poppler` and `tesseract`.
 
-The originals are complete. On 2 December 2026 `make verify-raw` found every one of the 1,473 files pinned for the 29 October freeze, with matching checksums, so none of the 131 receipt or response paths an earlier listing could not locate is missing. The 2 December freeze pins 2,106 files, including the assistants' portal status pages, and verifies the same way. `make verify-raw` must pass before `make rebuild`. See the [audit record](docs/paper_audit.md).
+The originals are complete. On 2 December 2026 `make verify-raw` found every one of the 1,473 files pinned for the 29 October freeze, with matching checksums, so none of the 131 receipt or response paths an earlier listing could not locate is missing. The 2 December freeze pins 2,148 files, including the assistants' portal status pages, and verifies the same way. It was re-pinned on 3 December, to account for differences in how Drive clients name 112 reply documents. Their locations and contents were unchanged. `make verify-raw` must pass before `make rebuild`. See the [audit record](docs/paper_audit.md).
 
 ```sh
 export RTI_RAW="/path/to/shared/drive/rti"

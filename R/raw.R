@@ -6,13 +6,37 @@ original_folders <- c(
 
 ## Paths can hold inbox and filer names, so the manifest in git stores a hash of each path
 hash_path <- function(path) {
-  vapply(path, digest::digest, "", algo = "md5", serialize = FALSE, USE.NAMES = FALSE)
+  vapply(normalize_path(path), digest::digest, "", algo = "md5", serialize = FALSE, USE.NAMES = FALSE)
+}
+
+## Drive titles can hold "/", spaces or brackets, which each client writes differently on disk:
+## Google Drive for desktop turns "Response_DL-006_14/10/2026" into "Response_DL-006_14 10 2026.pdf",
+## a web download into "Response_DL-006_14_10_2026.pdf". The key is computed from a form every
+## client agrees on: lower case, any run of other characters becomes "_" within each folder or file
+## name, and no "_" next to a dot or at either end of a name.
+normalize_path <- function(path) {
+  vapply(strsplit(tolower(path), "/", fixed = TRUE), function(parts) {
+    parts <- gsub("[^a-z0-9.-]+", "_", parts)
+    parts <- gsub("_*\\._*", ".", parts)
+    parts <- gsub("^_+|_+$", "", parts)
+    paste(parts, collapse = "/")
+  }, "", USE.NAMES = FALSE)
 }
 
 list_originals <- function(raw_root, folder) {
   files <- list.files(file.path(raw_root, folder), recursive = TRUE, full.names = TRUE)
   rel <- stringr::str_remove(files, stringr::fixed(paste0(raw_root, "/")))
-  dplyr::tibble(folder = folder, path = rel, path_md5 = hash_path(rel), bytes = file.size(files))
+  key_path <- rel
+  if (folder == "rti responses") {
+    # Drive for desktop can supply a .pdf suffix that the web download omits.
+    check <- which(!endsWith(tolower(rel), ".pdf"))
+    is_pdf <- vapply(files[check], function(f) identical(readBin(f, "raw", 5L), charToRaw("%PDF-")), logical(1))
+    pdf <- check[is_pdf]
+    key_path[pdf] <- paste0(rel[pdf], ".pdf")
+  }
+  keys <- hash_path(key_path)
+  if (anyDuplicated(keys)) stop("Two files have the same normalized path in ", folder)
+  dplyr::tibble(folder = folder, path = rel, path_md5 = keys, bytes = file.size(files))
 }
 
 ## The files in a folder that the manifest pins, and a stop if any pinned file has gone
@@ -355,4 +379,124 @@ match_office_and_date <- function(blob, info, stop_words = match_stop_words, res
   clear <- length(scored) == 1 || scored[[2]]$score < best$score - 0.25
   ok <- clear && ((best$date_hit && best$overlap >= 0.5) || best$overlap >= 0.99)
   if (ok) best$aid else ""
+}
+
+# Build stamp ----
+## make rebuild records which snapshot it read and what it wrote, so the analysis can refuse derived
+## files that came from another snapshot or were edited by hand. Code is not stamped, only data: a
+## restyled stage script should not demand a rebuild that needs Drive. A logic change to a stage
+## script still needs the byte-for-byte rebuild check.
+stamp_inputs <- c(
+  "data/raw_manifest.csv", "data/hand/match_fixes.csv", "data/hand/event_kinds.csv",
+  "data/hand/status_page_reads.csv", "data/hand/misfiled_replies.csv", "data/upstream.csv"
+)
+stamp_outputs <- paste0("data/derived/", c(
+  "events.csv", "status_pages.csv", "status.csv", "email_audit.csv", "ra_filings.csv", "tn_frame_tiers.csv",
+  "frame_sizes.csv"
+))
+stamp_path <- "data/derived/build_stamp.csv"
+
+compute_build_stamp <- function(root, freeze, data_date) {
+  files <- c(stamp_inputs, stamp_outputs)
+  dplyr::tibble(
+    item = c("raw_freeze", "as_of", files),
+    value = c(freeze, format(data_date), unname(tools::md5sum(file.path(root, files))))
+  )
+}
+
+write_build_stamp <- function(root, freeze, data_date) {
+  readr::write_csv(compute_build_stamp(root, freeze, data_date), file.path(root, stamp_path))
+}
+
+check_build_stamp <- function(root, freeze, data_date) {
+  if (!file.exists(file.path(root, stamp_path))) stop(stamp_path, " is missing; run make rebuild")
+  stamped <- readr::read_csv(file.path(root, stamp_path), col_types = "cc")
+  now <- compute_build_stamp(root, freeze, data_date)
+  both <- dplyr::full_join(stamped, now, by = "item", suffix = c("_built", "_now"))
+  bad <- both |> dplyr::filter(is.na(value_built) | is.na(value_now) | value_built != value_now)
+  if (nrow(bad) > 0) {
+    stop(
+      "Derived data do not match the declared snapshot; run make rebuild.\n",
+      paste0("  ", bad$item, ": built from ", bad$value_built, ", now ", bad$value_now, collapse = "\n"),
+      call. = FALSE
+    )
+  }
+  invisible(TRUE)
+}
+
+# Application ids in file names ----
+## Two digits are allowed: one status page is saved as TG-93.png
+loose_id <- "\\b(TN|KA|TG|DL|MH)\\b[^0-9]{0,24}?(\\d{2,4})\\b"
+id_from_name <- function(path) {
+  model <- stringr::str_match(stringr::str_replace_all(stringr::str_to_upper(basename(path)), "_", "-"), loose_id)
+  dplyr::if_else(is.na(model[, 1]), NA_character_, sprintf("%s-%03d", model[, 2], as.integer(model[, 3])))
+}
+
+# Portal status pages ----
+## Two templates. The NIC portals (Delhi, Karnataka, Maharashtra, Tamil Nadu) print
+## "REQUEST <STATUS> as on dd/mm/yyyy" and, once disposed of, the office's remark after "Reply :-".
+## Telangana's portal prints "Filed On" and "Last Updated" stamps and a colored status badge.
+## Layouts split the label across columns ("TRANSFERRED TO OTHER PUBLIC Status AUTHORITY") or put a
+## "Date of Action" label before the date, so the date is the first "as on" within 80 characters.
+nic_status_re <- paste0(
+  "(?:REQUEST\\s+(?:PHYSICALLY\\s+|APPLICATION\\s+)?(RECEIVED|FORWARDED TO [A-Z]+|DISPOSED OF|RETURNED|REJECTED|",
+  "TRANSFERRED)|(ADDITIONAL PAYMENT REQUIRED))",
+  ".{0,80}?as on\\s+(\\d{2}/\\d{2}/\\d{4})"
+)
+tg_stamp_re <- "(\\d{2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \\d{4}), (\\d{1,2}:\\d{2})"
+
+parse_status_page <- function(text) {
+  flat <- stringr::str_squish(text)
+  out <- list(status = "unread", action_date = as.Date(NA), filed_on = as.Date(NA), remark = "", read_by = "")
+  nic <- stringr::str_match(flat, stringr::regex(nic_status_re, ignore_case = TRUE))
+  if (!is.na(nic[1, 1])) {
+    label <- stringr::str_to_lower(dplyr::coalesce(nic[1, 2], nic[1, 3]))
+    out$status <- dplyr::case_when(
+      stringr::str_starts(label, "additional payment") ~ "fee_demand",
+      stringr::str_starts(label, "forwarded") ~ "forwarded",
+      stringr::str_starts(label, "disposed") ~ "disposed",
+      stringr::str_starts(label, "returned") ~ "returned",
+      stringr::str_starts(label, "transferred") ~ "transferred",
+      TRUE ~ label
+    )
+    out$action_date <- as.Date(nic[1, 4], "%d/%m/%Y")
+    ## The remark ends where the portal's contact block begins; any address or number left in it is
+    ## redacted, as for quotes in the refusal file
+    remark_re <- "(?:Reply|Remarks) :-\\s*(.+?)\\s*(?:Nodal (?:Officer|Contact)|Contact Details|Print RTI|$)"
+    remark <- stringr::str_match(flat, remark_re)[1, 2] |>
+      stringr::str_replace_all("[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+", "[redacted]") |>
+      stringr::str_replace_all("\\b\\d[\\d -]{8,}\\d\\b", "[redacted]")
+    out$remark <- dplyr::coalesce(remark, "")
+    out$read_by <- "template"
+    return(out)
+  }
+  unpaid_re <- stringr::regex("fee has not been paid|Pending Fee|Payment Not Completed", ignore_case = TRUE)
+  if (stringr::str_detect(flat, unpaid_re)) {
+    out$status <- "fee_unpaid"
+    out$read_by <- "template"
+    return(out)
+  }
+  ## OCR can read the two stamps in either order: filing is the earlier, the update the later
+  stamps <- stringr::str_match_all(flat, tg_stamp_re)[[1]]
+  stamps <- stamps[order(as.POSIXct(paste(stamps[, 2], stamps[, 3]), format = "%d %b %Y %H:%M", tz = "UTC")), ,
+    drop = FALSE
+  ]
+  if (nrow(stamps) >= 1) out$filed_on <- as.Date(stamps[1, 2], "%d %b %Y")
+  if (stringr::str_detect(flat, stringr::regex("Deemed Refusal", ignore_case = TRUE))) {
+    out$status <- "deemed_refusal"
+    out$read_by <- "template"
+  } else if (nrow(stamps) >= 2) {
+    ## The portal stamps its automatic deemed refusal at 23:00 on day 31. Any other update time is
+    ## an action by someone, so the page needs reading by eye.
+    last <- nrow(stamps)
+    updated <- as.Date(stamps[last, 2], "%d %b %Y")
+    if (stamps[last, 3] == "23:00" && as.integer(updated - out$filed_on) == 31) {
+      out$status <- "deemed_refusal"
+      out$read_by <- "deemed refusal stamp"
+    }
+  }
+  if (out$status == "deemed_refusal" && nrow(stamps) >= 2) {
+    out$action_date <- as.Date(stamps[nrow(stamps), 2], "%d %b %Y")
+  }
+  out
 }
