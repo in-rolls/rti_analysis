@@ -26,7 +26,7 @@ page_text <- function(path) {
 }
 
 pages <- find_pinned_originals(raw_root, "RTI Status", manifest) |>
-  dplyr::mutate(app_id = id_from_name(path), page = basename(path)) |>
+  dplyr::mutate(app_id = id_from_name(path), page = portable_name(basename(path))) |>
   dplyr::filter(!is.na(app_id))
 
 read <- purrr::map(file.path(raw_root, pages$path), \(path) parse_status_page(page_text(path)))

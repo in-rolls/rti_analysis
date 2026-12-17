@@ -214,6 +214,15 @@ testthat::test_that("a path key does not depend on how a client writes a Drive t
   ))
 })
 
+testthat::test_that("a status page name does not depend on how a client writes a Drive title", {
+  testthat::expect_identical(
+    portable_name("Status_DL-035_17 11 2026.pdf"), portable_name("Status_DL-035_17_11_2026.pdf")
+  )
+  testthat::expect_identical(portable_name("Status_DL-035_17_11_2026.pdf"), "Status_DL-035_17_11_2026.pdf")
+  ## Names that are already portable keep their case
+  testthat::expect_identical(portable_name("Status_TG-162.png"), "Status_TG-162.png")
+})
+
 testthat::test_that("a downloaded PDF without its suffix matches the desktop pin", {
   root <- tempfile()
   folder <- "rti responses"
