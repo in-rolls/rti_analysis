@@ -16,11 +16,16 @@ hash_path <- function(path) {
 ## name, and no "_" next to a dot or at either end of a name.
 normalize_path <- function(path) {
   vapply(strsplit(tolower(path), "/", fixed = TRUE), function(parts) {
-    parts <- gsub("[^a-z0-9.-]+", "_", parts)
-    parts <- gsub("_*\\._*", ".", parts)
-    parts <- gsub("^_+|_+$", "", parts)
-    paste(parts, collapse = "/")
+    paste(portable_name(parts), collapse = "/")
   }, "", USE.NAMES = FALSE)
+}
+
+## The same rule for one file name, keeping its case, so a name written into derived data is the
+## same whichever client synced the files
+portable_name <- function(name) {
+  name <- gsub("[^A-Za-z0-9.-]+", "_", name)
+  name <- gsub("_*\\._*", ".", name)
+  gsub("^_+|_+$", "", name)
 }
 
 list_originals <- function(raw_root, folder) {
