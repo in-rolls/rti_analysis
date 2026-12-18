@@ -92,24 +92,27 @@ n_past30 <- length(past30_ids)
 n_silent <- sum(rti$past30 == 1L & rti$outcome == "No response")
 n_ref_past30 <- sum(unique(refusals$app_id) %in% past30_ids)
 denied_ids <- rti$app_id[rti$coded == 1L & rti$disposition %in% "denied"]
-denied_no_ground <- setdiff(denied_ids, reasons$app_id)
+## A row of another kind (clarification, not_a_refusal) is no ground for a denial
+denied_no_ground <- setdiff(denied_ids, refusals$app_id)
 if (length(denied_no_ground) > 0) {
   message(
-    "Coded as denied but no ground in refusal_reasons.csv: ",
+    "Coded as denied but no refusal ground in refusal_reasons.csv: ",
     paste(sort(denied_no_ground), collapse = ", ")
   )
 }
 
 pct <- function(k, n) sprintf("%.0f", 100 * k / n)
 body <- c(
-  format_table_panel("Applications past day 30", 4),
+  format_table_panel("Applications past day 30 (\\% of them)", 4),
   format_table_row("All past day 30", "", format_count(n_past30), "100"),
   format_table_row(
     "No office action yet (nonresponse, incl. deemed refusal)", "",
     format_count(n_silent), pct(n_silent, n_past30)
   ),
   format_table_row("Refused some or all of the request", "", format_count(n_ref_past30), pct(n_ref_past30, n_past30)),
-  format_table_panel("Reason given, among refusing applications (a refusal can give more than one)", 4),
+  format_table_panel(
+    sprintf("Reason given (\\%% of the %d refusing applications; a refusal can give several)", n_ref_apps), 4
+  ),
   purrr::pmap_chr(reason_counts, function(reason_codes, grounds, apps) {
     format_table_row(
       reason_labels[[reason_codes]], format_count(grounds), format_count(apps), pct(apps, n_ref_apps)
@@ -146,11 +149,10 @@ save_table(
       "came. A reply answered by several offices can give several grounds; the last two columns ",
       "count each application once. Excludes %d returns that only ask for clarification. Grounds were ",
       "extracted verbatim and checked blind against the documents; see docs/coding.md. ",
-      "Percentages in the first panel are of applications past day 30; below it, of the %d refusing ",
-      "applications. %d applications coded as denied have no extracted ground yet."
+      "%d applications coded as denied have no refusal ground yet."
     ),
     n_ref_grounds, n_ref_apps, dplyr::n_distinct(reasons$app_id[reasons$kind == "clarification"]),
-    n_ref_apps, length(denied_no_ground)
+    length(denied_no_ground)
   ),
   "lrrr",
   format_table_row("", "Grounds", "Applications", "\\% of column base"),
