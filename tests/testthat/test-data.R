@@ -196,3 +196,22 @@ testthat::test_that("the Mandya letter counts only for its application and the s
   testthat::expect_equal(second$app_id, "MH-005")
   testthat::expect_equal(second$kind, "transferred")
 })
+
+testthat::test_that("every refusal ground records whether a section was cited", {
+  reasons <- read.csv(
+    file.path(root, "data", "hand", "refusal_reasons.csv"),
+    colClasses = "character", na.strings = ""
+  )
+  blank <- reasons$app_id[reasons$kind == "refusal" & is.na(reasons$sections_cited)]
+  ## Known gaps as of the 2 December 2026 coding: fill these, then empty this list
+  testthat::expect_setequal(blank, c("DL-002", "KA-021", "TN-636"))
+})
+
+testthat::test_that("every application coded as denied has an extracted ground", {
+  reasons <- read.csv(file.path(root, "data", "hand", "refusal_reasons.csv"), colClasses = "character")
+  denied <- applications$app_id[applications$coded == 1 & applications$disposition %in% "denied"]
+  grounds <- reasons$app_id[reasons$kind == "refusal"]
+  ## Known gaps as of the 2 December 2026 coding: DL-021 has no row, and DL-020 and KA-006 have only
+  ## a not_a_refusal row. Extract or reconcile these, then empty this list
+  testthat::expect_setequal(setdiff(denied, grounds), c("KA-006", "DL-020", "DL-021"))
+})
