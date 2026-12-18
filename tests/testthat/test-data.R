@@ -210,6 +210,8 @@ testthat::test_that("every refusal ground records whether a section was cited", 
 testthat::test_that("every application coded as denied has an extracted ground", {
   reasons <- read.csv(file.path(root, "data", "hand", "refusal_reasons.csv"), colClasses = "character")
   denied <- applications$app_id[applications$coded == 1 & applications$disposition %in% "denied"]
-  ## Known gaps as of the 2 December 2026 coding: extract these grounds, then empty this list
-  testthat::expect_setequal(setdiff(denied, reasons$app_id), c("KA-006", "DL-020", "DL-021"))
+  grounds <- reasons$app_id[reasons$kind == "refusal"]
+  ## Known gaps as of the 2 December 2026 coding: DL-021 has no row, and DL-020 and KA-006 have only
+  ## a not_a_refusal row. Extract or reconcile these, then empty this list
+  testthat::expect_setequal(setdiff(denied, grounds), c("KA-006", "DL-020", "DL-021"))
 })
