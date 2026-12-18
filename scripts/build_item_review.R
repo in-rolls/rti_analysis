@@ -33,13 +33,16 @@ dir.create(img_dir, recursive = TRUE, showWarnings = FALSE)
 
 ## One JPEG per cited page, scaled to a readable width and embedded, so the HTML is a single file
 page_image <- function(md5, page) {
+  ## validate_items() already refuses other forms; checked again because both reach the shell
+  stopifnot(grepl("^[0-9a-f]{32}$", md5), grepl("^[0-9]+$", page))
+  page <- as.character(as.integer(page))
   src <- links$full[match(md5, links$md5)]
   jpg <- file.path(img_dir, sprintf("%s_p%s.jpg", md5, page))
   if (!file.exists(jpg)) {
     stem <- sub("\\.jpg$", "", jpg)
     if (grepl("\\.pdf$", tolower(src))) {
       system2("pdftoppm", c(
-        "-jpeg", "-jpegopt", "quality=70", "-scale-to", "1400", "-singlefile", "-f", page, "-l", page,
+        "-jpeg", "-jpegopt", "quality=70", "-scale-to", "1400", "-singlefile", "-f", shQuote(page), "-l", shQuote(page),
         shQuote(src), shQuote(stem)
       ))
     } else {

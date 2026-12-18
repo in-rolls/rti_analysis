@@ -80,6 +80,13 @@ validate_items <- function(tabs, applications, manifest) {
   add(bad_values(ln$role, source_roles), "links: unknown role")
   add(bad_values(rp$office_role, reply_roles), "replies: unknown office role")
   add(it$element == "register" & is.na(it$form), "items: a register row has no form")
+  ## Pages and checksums reach file names and a shell command in build_item_review.R
+  add(!is.na(it$page) & !grepl("^[0-9]+$", it$page), "items: page is not a single page number")
+  add(!is.na(it$source_md5) & !grepl("^[0-9a-f]{32}$", it$source_md5), "items: source_md5 is not a checksum")
+  add(
+    !grepl("^[0-9a-f]{32}$", ln$md5) | !grepl("^[0-9a-f]{32}$", ln$path_md5),
+    "links: md5 or path_md5 is not a checksum"
+  )
   add(it$element %in% usable_elements & is.na(it$usable), "items: a measure row has no usable value")
   add(!it$element %in% usable_elements & !is.na(it$usable), "items: usable given on a row that is not a measure")
   add(

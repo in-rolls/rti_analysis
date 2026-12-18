@@ -8,14 +8,17 @@ toy_items <- function() {
     form = dplyr::if_else(item_elements == "register", "C", NA_character_), coverage = NA_character_,
     usable = dplyr::if_else(item_elements %in% usable_elements, "stated", NA_character_),
     return_year = dplyr::if_else(item_elements == "sec25", "2025-26", NA_character_),
-    source_md5 = "m1", page = "1", coded_by = "test",
+    source_md5 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", page = "1", coded_by = "test",
     checked_by = NA_character_
   )
-  links <- dplyr::tibble(md5 = "m1", path_md5 = "p1", app_id = "XX-001", reply_id = "XX-001-R1", role = "letter")
+  links <- dplyr::tibble(
+    md5 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", path_md5 = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    app_id = "XX-001", reply_id = "XX-001-R1", role = "letter"
+  )
   list(requests = requests, replies = replies, links = links, items = items)
 }
 toy_apps <- dplyr::tibble(app_id = "XX-001", filed = 1L, template_version = "v3")
-toy_manifest <- dplyr::tibble(md5 = "m1", path_md5 = "p1")
+toy_manifest <- dplyr::tibble(md5 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", path_md5 = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb")
 
 testthat::test_that("the toy item tables pass every check", {
   testthat::expect_identical(validate_items(toy_items(), toy_apps, toy_manifest), character())
@@ -38,9 +41,13 @@ testthat::test_that("each item check fails when its input is broken", {
   t$items$page[4] <- NA
   expect_problem(t, "cites no source and page")
   t <- toy_items()
-  t$items$source_md5[4] <- "m2"
+  t$items$page[4] <- "1; touch x"
+  expect_problem(t, "not a single page number")
+  t <- toy_items()
+  t$items$source_md5[4] <- "cccccccccccccccccccccccccccccccc"
   expect_problem(t, "not linked to its reply")
-  expect_problem(toy_items(), "not pinned in the manifest", manifest = dplyr::tibble(md5 = "m9", path_md5 = "p1"))
+  other_file <- dplyr::tibble(md5 = "dddddddddddddddddddddddddddddddd", path_md5 = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb")
+  expect_problem(toy_items(), "not pinned in the manifest", manifest = other_file)
   t <- toy_items()
   t$requests$asked[t$requests$element == "by_month"] <- "not_asked"
   expect_problem(t, "did not ask for is coded")
