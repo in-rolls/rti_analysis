@@ -1,5 +1,6 @@
 # Table: item-level coding of the worked examples ----
-## Issue #8. The item tables cover only the worked examples so far, so this table is not in the paper.
+## Issue #8. The item tables cover only the worked examples and four recovered replies so far,
+## so this table is not in the paper.
 tabs_items <- read_item_tables()
 manifest <- readr::read_csv(here::here("data", "raw_manifest.csv"), col_types = "cccc")
 problems <- validate_items(tabs_items, rti, manifest)
@@ -51,7 +52,7 @@ body <- purrr::pmap_chr(examples, \(...) {
 
 save_table(
   "tab_items_examples",
-  "What each worked example supplied, coded item by item",
+  "What each coded application supplied, item by item",
   paste0(
     "One row per application, combining all its office replies. Form is the most detailed register ",
     "form any reply gave (A entries, B counts, C totals). Received and 30 days: the number can be read or ",

@@ -46,7 +46,7 @@ The one-row-per-application coding files keep the branch detail only in notes. T
 
 ## What each reply supplied, item by item
 
-Issue #8 asks, for each office reply, what came back for each thing the letter asked for, with the page that shows it. Four tables in `data/hand/` hold this. So far they cover 10 worked examples, coded to settle the rules before the rest are coded.
+Issue #8 asks, for each office reply, what came back for each thing the letter asked for, with the page that shows it. Four tables in `data/hand/` hold this. So far they cover 10 worked examples, coded to settle the rules before the rest are coded, and 4 replies recovered from the frozen originals (KA-060, TN-961, MH-024, MH-045) that had no coded document.
 
 ### What the letter asked for
 
@@ -62,7 +62,7 @@ The letter arm adds only a time-limit paragraph, so the requested items depend o
 ### The four tables
 
 - **`replies.csv`:** one row per office reply, meaning one letter or portal remark and its enclosures. An application can have several, from branches or from the office it was transferred to. It records the office and its role (`original`, `branch` or `transferee`), the date, the medium, the enclosures the letter claims and the ones found, and `enclosure_missing`.
-- **`source_links.csv`:** one row per document × reply. It holds the file's checksum (`md5`), its manifest key (`path_md5`) and its role (`letter`, `enclosure`, `status_page`, `email_body` or `duplicate`). It also records the pages and the basis for the link, meaning how we know the document belongs to this application. A file filed under another application's ID is linked here, with the reading that shows where it belongs.
+- **`source_links.csv`:** one row per document × reply. It holds the file's checksum (`md5`), its manifest key (`path_md5`) and its role (`letter`, `enclosure`, `status_page`, `email_body` or `duplicate`). It also records the pages and the basis for the link, meaning how we know the document belongs to this application. A file filed under another application's ID is linked here, with the reading that shows where it belongs. A file inside a pinned zip is cited by its own checksum and the zip's manifest key, and is listed in `data/hand/archive_members.csv`. An email body is cited by the pinned mail batch that holds the message.
 - **`reply_items.csv`:** one row per reply × element. It records:
   - what came back (`status`);
   - for the register row, the form, the period, the offices covered and `coverage`;

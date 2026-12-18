@@ -21,8 +21,31 @@ links <- tabs_items$links |>
 if (anyNA(links$path)) {
   stop("Linked files not found under RTI_RAW: ", paste(links$md5[is.na(links$path)], collapse = ", "))
 }
+## A file inside a pinned archive is extracted once, by member name, and checked against its own checksum
+member_dir <- file.path(here::here("data", "private", "item_review"), "members")
+extract_member <- function(md5, archive) {
+  m <- tabs_items$members[tabs_items$members$md5 == md5, ][1, ]
+  out <- file.path(member_dir, paste0(md5, ".", tools::file_ext(m$member)))
+  if (!file.exists(out)) {
+    dir.create(member_dir, recursive = TRUE, showWarnings = FALSE)
+    writeBin(unzip_member(archive, m$member), out)
+  }
+  stopifnot(unname(tools::md5sum(out)) == md5)
+  out
+}
+unzip_member <- function(archive, member) {
+  con <- unz(archive, member, open = "rb")
+  on.exit(close(con))
+  readBin(con, "raw", n = 1e9)
+}
 links <- links |>
   dplyr::mutate(full = file.path(raw_root, path), name = basename(path)) |>
+  dplyr::mutate(
+    is_member = md5 %in% tabs_items$members$md5,
+    member = tabs_items$members$member[match(md5, tabs_items$members$md5)],
+    name = dplyr::if_else(is_member, paste0(name, " : ", member), name),
+    full = purrr::map2_chr(md5, full, \(m, f) if (m %in% tabs_items$members$md5) extract_member(m, f) else f)
+  ) |>
   dplyr::group_by(app_id) |>
   dplyr::mutate(file_no = match(md5, unique(md5))) |>
   dplyr::ungroup()
@@ -37,6 +60,9 @@ page_image <- function(md5, page) {
   stopifnot(grepl("^[0-9a-f]{32}$", md5), grepl("^[0-9]+$", page))
   page <- as.character(as.integer(page))
   src <- links$full[match(md5, links$md5)]
+  if (grepl("\\.jsonl$", src)) {
+    return("<p><em>Cited from an email body in the pinned mail batch; there is no page to draw.</em></p>")
+  }
   jpg <- file.path(img_dir, sprintf("%s_p%s.jpg", md5, page))
   if (!file.exists(jpg)) {
     stem <- sub("\\.jpg$", "", jpg)

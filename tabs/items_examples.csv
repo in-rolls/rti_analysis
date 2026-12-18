@@ -1,11 +1,15 @@
 app_id,template_version,n_replies,register_form,received,disposed_30,return_status,return_year,disposition_items,disposition_strict,disposition,n_checked,n_rows
 TN-027,wave1-rti-information-v1,1,none,FALSE,FALSE,enclosure_missing,NA,none_sent,none_sent,denied,0,19
 TN-395,wave1-rti-information-v1,1,none,FALSE,FALSE,silent,NA,none_sent,none_sent,denied,0,19
+TN-961,wave1-rti-information-v1,1,none,FALSE,FALSE,payment_offered,NA,none_sent,none_sent,NA,0,19
 TG-162,v3,1,B,TRUE,TRUE,supplied,2025-26,full,partial,full,0,19
 KA-019,v3,1,A,TRUE,TRUE,supplied,2025-26,full,full,full,0,19
+KA-060,v3,1,B,TRUE,TRUE,part_year,NA,partial,partial,NA,0,19
 DL-005,v3,1,none,FALSE,FALSE,refused,NA,none_sent,none_sent,denied,0,19
 DL-009,v3,13,A,TRUE,TRUE,supplied,2025-26,full,full,full,0,247
 DL-013,v3,1,C,TRUE,FALSE,refused,NA,partial,partial,partial,0,19
 DL-014,v3,1,B,TRUE,TRUE,silent,NA,partial,partial,partial,0,19
 MH-005,v4_mh150,3,C,TRUE,TRUE,not_held,NA,full,partial,partial,0,57
+MH-024,v4_mh150,1,none,FALSE,FALSE,enclosure_missing,NA,none_sent,none_sent,NA,0,19
+MH-045,v6_mh150,1,A,TRUE,TRUE,silent,NA,partial,partial,NA,0,19
 MH-049,v6_mh150,1,A,TRUE,FALSE,supplied,2025,partial,partial,full,0,19

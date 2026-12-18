@@ -48,6 +48,16 @@ testthat::test_that("each item check fails when its input is broken", {
   expect_problem(t, "not linked to its reply")
   other_file <- dplyr::tibble(md5 = "dddddddddddddddddddddddddddddddd", path_md5 = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb")
   expect_problem(toy_items(), "not pinned in the manifest", manifest = other_file)
+  ## A file inside a pinned archive is pinned through the archive, under the archive's key
+  zip_pin <- dplyr::tibble(md5 = "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", path_md5 = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb")
+  t <- toy_items()
+  t$members <- dplyr::tibble(
+    archive_md5 = zip_pin$md5, member = "x/a.pdf", md5 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", bytes = "1"
+  )
+  testthat::expect_identical(validate_items(t, toy_apps, zip_pin), character())
+  t$members$archive_md5 <- "ffffffffffffffffffffffffffffffff"
+  expect_problem(t, "archive not pinned", manifest = zip_pin)
+  expect_problem(t, "not pinned in the manifest", manifest = zip_pin)
   t <- toy_items()
   t$requests$asked[t$requests$element == "by_month"] <- "not_asked"
   expect_problem(t, "did not ask for is coded")
@@ -106,6 +116,26 @@ testthat::test_that("joining the item summary keeps one row per application", {
   s <- summarize_items(toy_items())
   testthat::expect_identical(nrow(join_items(toy_apps, s)), 1L)
   testthat::expect_error(join_items(toy_apps, dplyr::bind_rows(s, s)), "twice")
+})
+
+testthat::test_that("archive members match the pinned archives when the originals are here", {
+  members <- read_hand("archive_members.csv", root)
+  testthat::expect_false(any(duplicated(paste(members$archive_md5, members$member))))
+  raw_root <- path.expand(Sys.getenv("RTI_RAW"))
+  testthat::skip_if(!nzchar(raw_root) || !dir.exists(raw_root), "originals are not on this machine")
+  manifest <- read.csv(file.path(root, "data", "raw_manifest.csv"), colClasses = "character")
+  archives <- find_pinned_originals(raw_root, "email_tracker/attachments", manifest) |>
+    dplyr::filter(md5 %in% members$archive_md5)
+  testthat::expect_setequal(archives$md5, unique(members$archive_md5))
+  for (i in seq_len(nrow(archives))) {
+    inside <- utils::unzip(file.path(raw_root, archives$path[i]), list = TRUE)
+    inside <- inside[inside$Length > 0, ]
+    mine <- members[members$archive_md5 == archives$md5[i], ]
+    testthat::expect_setequal(inside$Name, mine$member)
+    tmp <- withr::local_tempdir()
+    utils::unzip(file.path(raw_root, archives$path[i]), exdir = tmp)
+    testthat::expect_equal(unname(tools::md5sum(file.path(tmp, mine$member))), mine$md5)
+  }
 })
 
 testthat::test_that("the committed item tables are consistent with the analysis and the manifest", {

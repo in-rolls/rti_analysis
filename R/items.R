@@ -36,7 +36,8 @@ read_item_tables <- function(root = here::here()) {
     requests = read_hand("requests.csv", root),
     replies = read_hand("replies.csv", root),
     links = read_hand("source_links.csv", root),
-    items = read_hand("reply_items.csv", root)
+    items = read_hand("reply_items.csv", root),
+    members = read_hand("archive_members.csv", root)
   )
 }
 
@@ -106,8 +107,15 @@ validate_items <- function(tabs, applications, manifest) {
   add(cited & (is.na(it$source_md5) | is.na(it$page)), "items: a row with content cites no source and page")
   key <- paste(it$reply_id, it$source_md5)
   add(cited & !key %in% paste(ln$reply_id, ln$md5), "items: cited source not linked to its reply")
-  add(!ln$md5 %in% manifest$md5, "links: file not pinned in the manifest")
-  add(!ln$path_md5 %in% manifest$path_md5, "links: manifest key not pinned")
+  ## A linked file is pinned itself, or is a member of a pinned archive (cited by the archive's key)
+  members <- tabs$members %||% dplyr::tibble(archive_md5 = character(), md5 = character())
+  in_archive <- dplyr::inner_join(
+    dplyr::select(members, md5, archive_md5), dplyr::select(manifest, archive_md5 = md5, path_md5),
+    by = "archive_md5"
+  )
+  pinned <- c(paste(manifest$md5, manifest$path_md5), paste(in_archive$md5, in_archive$path_md5))
+  add(!paste(ln$md5, ln$path_md5) %in% pinned, "links: file not pinned in the manifest")
+  add(!members$archive_md5 %in% manifest$md5, "members: archive not pinned in the manifest")
   add(!ln$reply_id %in% rp$reply_id, "links: reply_id not in replies")
 
   ## Completeness: each reply has a row for every element, and not_asked matches the letter
