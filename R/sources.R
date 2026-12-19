@@ -11,8 +11,10 @@ fetch_pinned <- function(pin, dest_dir) {
   dest
 }
 
-find_upstream_file <- function(name, root = here::here()) {
-  pins <- utils::read.csv(file.path(root, "data", "upstream.csv"), colClasses = "character")
+## Letter templates are pinned in their own file: data/upstream.csv is a build-stamp input, and the
+## letters do not feed the rebuild
+find_upstream_file <- function(name, root = here::here(), pins_file = "upstream.csv") {
+  pins <- utils::read.csv(file.path(root, "data", pins_file), colClasses = "character")
   pin <- pins[pins$name == name, ]
   if (nrow(pin) != 1) stop("No upstream pin named ", name)
   ## Each commit gets its own folder, because several pinned files share a base name

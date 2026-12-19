@@ -60,6 +60,9 @@ This keeps the chain connected from frame to sample to analysis. On 30 October 2
 | `data/hand/manual_corrections.csv` | Corrections and flags, each with its source |
 | `data/hand/phone_calls.csv` | Office calls from RA notes |
 | `data/hand/refusal_reasons.csv` | One row per refusal ground: sections cited, reason codes, the office's words verbatim with a translation, file and page, appeal particulars. Extracted, then checked blind against the documents; not yet checked by a person. See `docs/coding.md` |
+| `data/hand/requests.csv` | What each letter version asked for, element by element, quoting the letter. The quotes are checked against both arms' templates, pinned in `data/letters.csv` |
+| `data/hand/replies.csv`, `source_links.csv`, `reply_items.csv` | Item-level reply coding: one row per office reply, per document linked to a reply, and per reply × requested element, with page citations. So far only the worked examples for issue #8 and four recovered replies. See `docs/coding.md` |
+| `data/hand/archive_members.csv` | Each file inside a pinned zip archive: the archive's checksum, the member's name and its own checksum and size. KA-060's office emailed its reply as a zip; the zip is pinned, and its members are cited through it |
 | `raw_snapshots/2026-12-02/overrides.csv` (Drive) | 45 manual matches (25 at the 29 October freeze); its notes hold contact details, so it stays out of git |
 
 ## A one-off check against the email tracker
