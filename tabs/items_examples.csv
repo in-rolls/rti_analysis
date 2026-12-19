@@ -59,6 +59,7 @@ KA-033,v3,1,B,TRUE,TRUE,part_year,NA,partial,partial,partial,0,19
 KA-034,v3,1,A,TRUE,TRUE,enclosure_missing,NA,partial,partial,partial,0,19
 KA-035,v3,1,A,TRUE,TRUE,not_held,NA,full,full,partial,0,19
 KA-040,v3,1,none,FALSE,FALSE,referred_elsewhere,NA,none_sent,none_sent,returned,0,19
+KA-043,v3,1,C,TRUE,TRUE,supplied,2025-26,full,full,full,0,19
 KA-044,v3,1,A,TRUE,TRUE,supplied,2025-26,full,full,full,0,19
 KA-046,v3,1,A,TRUE,TRUE,not_held,NA,full,full,full,0,19
 KA-047,v3,1,A,TRUE,TRUE,silent,NA,partial,partial,partial,0,19
@@ -72,10 +73,16 @@ KA-059,v3,1,B,TRUE,TRUE,silent,NA,partial,partial,partial,0,19
 KA-060,v3,1,B,TRUE,TRUE,part_year,NA,partial,partial,NA,0,19
 KA-064,v3,1,none,FALSE,FALSE,refused,NA,none_sent,none_sent,returned,0,19
 KA-067,v3,1,A,TRUE,TRUE,supplied,2025-26,full,full,full,0,19
+KA-074,v3,1,B,TRUE,TRUE,part_year,NA,partial,partial,full,0,19
+KA-077,v3,1,A,TRUE,TRUE,silent,NA,partial,partial,partial,0,19
+KA-081,v3,1,none,FALSE,FALSE,referred_elsewhere,NA,none_sent,none_sent,returned,0,19
+KA-084,v3,1,none,FALSE,FALSE,referred_elsewhere,NA,none_sent,none_sent,returned,0,19
 KA-088,v3,1,C,TRUE,TRUE,supplied,2025-26,partial,partial,partial,0,19
+KA-093,v3,1,A,TRUE,TRUE,silent,NA,partial,partial,partial,0,19
 KA-102,v3,1,B,TRUE,TRUE,silent,NA,partial,partial,partial,0,19
 KA-115,v3,1,none,FALSE,FALSE,refused,NA,none_sent,none_sent,returned,0,19
 KA-117,v3,1,none,FALSE,FALSE,inspection_offered,NA,none_sent,none_sent,denied,0,19
+KA-154,v3,2,none,FALSE,FALSE,supplied,2024-25,partial,partial,partial,0,38
 KA-177,v3,1,none,FALSE,FALSE,supplied,2025-26,partial,partial,partial,0,19
 DL-002,v3,1,none,FALSE,FALSE,silent,NA,none_sent,none_sent,denied,0,19
 DL-005,v3,1,none,FALSE,FALSE,refused,NA,none_sent,none_sent,denied,0,19
