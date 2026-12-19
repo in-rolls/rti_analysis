@@ -43,9 +43,12 @@ KA-033,v3,1,B,TRUE,TRUE,part_year,NA,partial,partial,partial,0,19
 KA-034,v3,1,A,TRUE,TRUE,enclosure_missing,NA,partial,partial,partial,0,19
 KA-035,v3,1,A,TRUE,TRUE,not_held,NA,full,full,partial,0,19
 KA-040,v3,1,none,FALSE,FALSE,referred_elsewhere,NA,none_sent,none_sent,returned,0,19
+KA-044,v3,1,A,TRUE,TRUE,supplied,2025-26,full,full,full,0,19
 KA-046,v3,1,A,TRUE,TRUE,not_held,NA,full,full,full,0,19
 KA-047,v3,1,A,TRUE,TRUE,silent,NA,partial,partial,partial,0,19
+KA-048,v3,1,A,TRUE,TRUE,part_year,NA,partial,partial,full,0,19
 KA-051,v3,1,none,FALSE,FALSE,supplied,2025-26,partial,partial,partial,0,19
+KA-053,v3,1,none,FALSE,FALSE,part_year,NA,partial,partial,partial,0,19
 KA-055,v3,1,none,FALSE,FALSE,referred_elsewhere,NA,none_sent,none_sent,returned,0,19
 KA-057,v3,1,A,TRUE,TRUE,refused,NA,partial,partial,partial,0,19
 KA-058,v3,2,C,TRUE,TRUE,silent,NA,partial,partial,partial,0,38
