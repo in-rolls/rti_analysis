@@ -1,5 +1,9 @@
 app_id,template_version,n_replies,register_form,received,disposed_30,return_status,return_year,disposition_items,disposition_strict,disposition,n_checked,n_rows
 TN-027,wave1-rti-information-v1,1,none,FALSE,FALSE,enclosure_missing,NA,none_sent,none_sent,denied,0,19
+TN-057,wave1-rti-information-v1,1,A,TRUE,TRUE,not_held,NA,full,full,full,0,19
+TN-232,wave1-rti-information-v1,1,none,FALSE,FALSE,payment_offered,NA,none_sent,none_sent,denied,0,19
+TN-233,wave1-rti-information-v1,1,none,FALSE,FALSE,refused,NA,none_sent,none_sent,denied,0,19
+TN-281,wave1-rti-information-v1,1,none,FALSE,FALSE,refused,NA,none_sent,none_sent,denied,0,19
 TN-285,wave1-rti-information-v1,1,A,TRUE,FALSE,silent,NA,partial,partial,partial,0,19
 TN-308,wave1-rti-information-v1,1,none,FALSE,FALSE,referred_elsewhere,NA,none_sent,none_sent,denied,0,19
 TN-339,wave1-rti-information-v1,1,A,TRUE,TRUE,supplied,2025,full,full,full,0,19
@@ -42,3 +46,4 @@ MH-024,v4_mh150,1,none,FALSE,FALSE,enclosure_missing,NA,none_sent,none_sent,NA,0
 MH-040,v6_mh150,1,none,FALSE,FALSE,supplied,2025,partial,partial,partial,0,19
 MH-045,v6_mh150,1,A,TRUE,TRUE,silent,NA,partial,partial,NA,0,19
 MH-049,v6_mh150,1,A,TRUE,FALSE,supplied,2025,partial,partial,full,0,19
+MH-064,v6_mh150,2,A,TRUE,TRUE,part_year,NA,partial,partial,full,0,38
