@@ -8,7 +8,8 @@ levels_hand <- readr::read_csv(here::here("data", "hand", "office_level.csv"), c
 filed <- dplyr::filter(rti, filed == 1L) |>
   dplyr::mutate(kind = kind_of(function_name), replied = !is.na(date_reply))
 
-main <- assoc_sample(caseload, replies, rti, levels_hand)
+cic <- readr::read_csv(here::here("data", "derived", "cic_quarterly_returns.csv"), col_types = chr)
+main <- assoc_sample(caseload, replies, rti, levels_hand, cic = cic)
 outside_tn <- dplyr::filter(main, state != "TN")
 uncoded <- outside_tn$app_id[is.na(outside_tn$level)]
 if (length(uncoded) > 0) stop("Office level not coded: ", paste(uncoded, collapse = ", "))
@@ -42,8 +43,12 @@ body1 <- c(
 save_table(
   "tab_asc_funnel", "Which offices reported a caseload figure",
   paste(
-    "Filed applications. Replied: any reply from the office. In sample: the sampled office's own received figure",
-    "for August 2025 to July 2026. Branch and transferee figures are excluded.",
+    "Filed applications. Replied: any reply. In sample: the sampled office's own received figure for August 2025",
+    sprintf(
+      "to July 2026, or for 12 months starting within two months of it (%d offices, one from its linked returns).",
+      sum(main$offset)
+    ),
+    "Branch and transferee figures are excluded.",
     sprintf(
       "Offices in the sample replied faster: %.0f\\%% within 30 days, against %.0f\\%% of other filed offices.",
       100 * mean(filed$reply_30[filed$included], na.rm = TRUE),
@@ -86,7 +91,7 @@ fits <- list(
   "No top 5" = ppml(f_main, model_data[-top5, ]),
   "Stated" = ppml(f_main, dplyr::filter(model_data, measure == "stated or summed")),
   "Measure" = ppml(received ~ kind + state_level + state + measure, model_data),
-  "9+ months" = ppml(f_main, dplyr::filter(model_data, days_covered >= 274)),
+  "Exact window" = ppml(f_main, dplyr::filter(model_data, !offset, days_covered >= 274)),
   "Weighted" = ppml(f_main, model_data, weights = model_data$ipw),
   "Tamil Nadu" = ppml(f_nostate, dplyr::filter(model_data, state == "TN")),
   "Other states" = ppml(f_main, dplyr::filter(model_data, state != "TN"))
@@ -117,10 +122,11 @@ save_table(
     "Poisson pseudo-ML of applications received, state effects, HC2 95\\% intervals;",
     "ratios relative to social services and to district-or-below offices.",
     "Log OLS: exp of coefficients on log(1+received). Drops in turn: 5 largest offices;",
-    "figures counted from entries; windows under 9 months. Weighted: inverse of inclusion among offices that replied.",
+    "figures counted from entries; offset and under-9-month windows.",
+    "Weighted: inverse of inclusion among offices that replied.",
     "Telangana's one office is left out."
   ),
-  paste0("l", strrep("c", length(fits))),
+  paste0(">{\\raggedright\\arraybackslash}p{3.3cm}", strrep("c", length(fits))),
   paste0("& ", paste(names(fits), collapse = " & "), " \\\\"),
   body3,
   size = "\\footnotesize"

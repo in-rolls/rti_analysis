@@ -29,13 +29,46 @@ window_days <- function(start, end) {
   pmax(as.numeric(end - start) + 1, 0)
 }
 
+## A twelve-month figure that starts within two months of our window counts, flagged as offset
+offset_window <- function(start, end) {
+  start <- as.Date(start)
+  len <- as.numeric(as.Date(end) - start) + 1
+  !is.na(len) & abs(as.numeric(start - window_start)) <= 62 & len >= 330 & len <= 400
+}
+
+## An office whose only figures are the quarterly returns it linked to: July to June, the
+## four quarters nearest our window (financial year 2025-26 Q2 to 2026-27 Q1)
+returns_rows <- function(cic, have) {
+  quarters <- c("2025-26 2", "2025-26 3", "2025-26 4", "2026-27 1")
+  cic |>
+    dplyr::filter(is.na(duplicate_of), paste(fy, quarter) %in% quarters, !app_id %in% have) |>
+    dplyr::group_by(app_id) |>
+    dplyr::filter(dplyr::n_distinct(paste(fy, quarter)) == 4) |>
+    dplyr::summarise(
+      received = sum(as.numeric(received) + as.numeric(received_transfer)),
+      rejected = sum(as.numeric(rejected)), transferred = sum(as.numeric(transferred)), .groups = "drop"
+    ) |>
+    dplyr::mutate(
+      reply_id = paste0(app_id, "-R1"), form = "C", period_start = "2025-07-01", period_end = "2026-06-30",
+      received_how = "summed", disposed_30 = NA_real_, disposed_total = NA_real_, note = "summed from linked returns",
+      in_period_only = "no", source = "linked returns"
+    )
+}
+
 ## One row per sampled office: the original office's own figure for our window
-assoc_sample <- function(caseload, replies, rti, levels, roles = "original") {
+assoc_sample <- function(caseload, replies, rti, levels, cic = NULL, roles = "original") {
   num <- c("received", "disposed_total", "disposed_30", "rejected", "transferred")
   d <- caseload |>
+    dplyr::filter(
+      !is.na(received),
+      in_period_only == "yes" | (in_period_only == "no" & offset_window(period_start, period_end))
+    ) |>
+    dplyr::mutate(dplyr::across(dplyr::all_of(num), \(x) suppressWarnings(as.numeric(x))), source = "reply")
+  if (!is.null(cic)) d <- dplyr::bind_rows(d, returns_rows(cic, d$app_id))
+  d <- d |>
     dplyr::left_join(dplyr::select(replies, reply_id, office_role), by = "reply_id") |>
-    dplyr::filter(office_role %in% roles, in_period_only == "yes", !is.na(received)) |>
-    dplyr::mutate(dplyr::across(dplyr::all_of(num), \(x) suppressWarnings(as.numeric(x))))
+    dplyr::filter(office_role %in% roles) |>
+    dplyr::mutate(offset = in_period_only != "yes")
   ## "Rejections not distinguished" was coded 0: it is not given
   undistinguished <- grepl("not distinguish|not separate", d$note, ignore.case = TRUE) & d$rejected %in% 0
   d$rejected[undistinguished] <- NA

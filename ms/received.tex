@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{fontspec,booktabs,threeparttable,graphicx,placeins,adjustbox,longtable}
+\usepackage{fontspec,booktabs,threeparttable,graphicx,placeins,adjustbox,longtable,array}
 \usepackage[font=small,labelfont=bf]{caption}
 \graphicspath{{../figs/}}
 \input{../tabs/macros.tex}
@@ -26,11 +26,14 @@
 Only offices that replied and sent their own figures are here, and they answered us faster than the rest.}
 \input{../tabs/tab_asc_funnel}
 \input{../tabs/tab_asc_cells}
-\input{../tabs/tab_asc_volume}
-\input{../tabs/tab_asc_influence}
+\FloatBarrier
 \input{../figs/fig_asc_volume}
 \FloatBarrier
+\input{../tabs/tab_asc_volume}
+\FloatBarrier
+\input{../tabs/tab_asc_influence}
 \input{../tabs/tab_asc_handling}
+\FloatBarrier
 \input{../tabs/tab_asc_speed}
 \input{../tabs/tab_asc_letter}
 \FloatBarrier
