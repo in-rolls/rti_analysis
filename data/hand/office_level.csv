@@ -1,0 +1,60 @@
+app_id,level,basis,coded_by
+DL-006,state,"state board",claude-opus-5-5 2026-12-20
+DL-009,state,"directorate headquarters",claude-opus-5-5 2026-12-20
+DL-013,local,"single hospital",claude-opus-5-5 2026-12-20
+DL-016,district,"district court",claude-opus-5-5 2026-12-20
+DL-017,district,"district court",claude-opus-5-5 2026-12-20
+DL-018,district,"district court",claude-opus-5-5 2026-12-20
+DL-019,district,"district court",claude-opus-5-5 2026-12-20
+DL-022,district,"district court",claude-opus-5-5 2026-12-20
+DL-027,state,"directorate",claude-opus-5-5 2026-12-20
+DL-032,state,"department headquarters (chief engineer)",claude-opus-5-5 2026-12-20
+DL-037,local,"single hospital",claude-opus-5-5 2026-12-20
+DL-038,local,"single hospital",claude-opus-5-5 2026-12-20
+DL-041,local,"single hospital",claude-opus-5-5 2026-12-20
+KA-003,district,"district office of a department",claude-opus-5-5 2026-12-20
+KA-008,district,"district office of a department",claude-opus-5-5 2026-12-20
+KA-009,district,"district office of a department",claude-opus-5-5 2026-12-20
+KA-019,state,"head office of a state corporation",claude-opus-5-5 2026-12-20
+KA-020,district,"circle office of a state company",claude-opus-5-5 2026-12-20
+KA-024,district,"district office of a department",claude-opus-5-5 2026-12-20
+KA-026,district,"district office of a department",claude-opus-5-5 2026-12-20
+KA-029,district,"district office of a department",claude-opus-5-5 2026-12-20
+KA-030,district,"district commission",claude-opus-5-5 2026-12-20
+KA-031,district,"district commission",claude-opus-5-5 2026-12-20
+KA-032,district,"district commission",claude-opus-5-5 2026-12-20
+KA-033,district,"district commission",claude-opus-5-5 2026-12-20
+KA-034,district,"district commission",claude-opus-5-5 2026-12-20
+KA-035,district,"district commission",claude-opus-5-5 2026-12-20
+KA-041,district,"district institute",claude-opus-5-5 2026-12-20
+KA-043,district,"district institute",claude-opus-5-5 2026-12-20
+KA-044,district,"district institute",claude-opus-5-5 2026-12-20
+KA-046,district,"district treasury",claude-opus-5-5 2026-12-20
+KA-047,district,"district treasury",claude-opus-5-5 2026-12-20
+KA-048,district,"district treasury",claude-opus-5-5 2026-12-20
+KA-058,district,"district office of a department",claude-opus-5-5 2026-12-20
+KA-059,district,"district office of a department",claude-opus-5-5 2026-12-20
+KA-060,district,"district office of a department",claude-opus-5-5 2026-12-20
+KA-067,state,"state-wide centre of the High Court",claude-opus-5-5 2026-12-20
+KA-073,district,"district industries centre",claude-opus-5-5 2026-12-20
+KA-074,district,"district industries centre",claude-opus-5-5 2026-12-20
+KA-077,district,"district industries centre",claude-opus-5-5 2026-12-20
+KA-088,district,"divisional office of a state board",claude-opus-5-5 2026-12-20
+KA-090,district,"regional bench of a state commission",claude-opus-5-5 2026-12-20
+KA-093,district,"regional office of a state board",claude-opus-5-5 2026-12-20
+KA-102,district,"district office of a department",claude-opus-5-5 2026-12-20
+KA-109,district,"district office of a department",claude-opus-5-5 2026-12-20
+KA-137,local,"taluk panchayat",claude-opus-5-5 2026-12-20
+KA-140,local,"taluk panchayat",claude-opus-5-5 2026-12-20
+KA-153,local,"taluk office (tahsildar)",claude-opus-5-5 2026-12-20
+KA-161,district,"district office of a department",claude-opus-5-5 2026-12-20
+MH-008,district,"regional office of a directorate",claude-opus-5-5 2026-12-20
+MH-013,district,"regional office of a directorate",claude-opus-5-5 2026-12-20
+MH-014,district,"regional office of a directorate",claude-opus-5-5 2026-12-20
+MH-016,state,"head office of a state agency",claude-opus-5-5 2026-12-20
+MH-022,district,"regional bench of a state commission",claude-opus-5-5 2026-12-20
+MH-033,district,"district council",claude-opus-5-5 2026-12-20
+MH-042,district,"regional office of a directorate",claude-opus-5-5 2026-12-20
+MH-045,district,"district office of a department",claude-opus-5-5 2026-12-20
+MH-049,district,"divisional office",claude-opus-5-5 2026-12-20
+TG-162,local,"sub-registrar office",claude-opus-5-5 2026-12-20

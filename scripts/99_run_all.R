@@ -16,7 +16,8 @@ stages <- c(
   "05_estimate_effects.R",
   "06_estimate_correlates.R",
   "07_audit_data.R",
-  "08_write_paper_values.R"
+  "08_write_paper_values.R",
+  "12_caseload_associations.R" # last: its own draws must not move the paper's
 )
 for (stage in stages) {
   message("Running ", stage)

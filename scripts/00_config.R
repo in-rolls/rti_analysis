@@ -30,6 +30,6 @@ samples <- list(
   "Excl. Telangana" = \(applications) dplyr::filter(applications, !state %in% c("TN", "TG"))
 )
 
-for (module in c("coding", "analysis", "sources", "paper", "raw", "items")) {
+for (module in c("coding", "analysis", "sources", "paper", "raw", "items", "associations")) {
   source(here::here("R", paste0(module, ".R")))
 }

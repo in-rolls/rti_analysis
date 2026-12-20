@@ -1,0 +1,21 @@
+\begin{table}[!htbp]
+\centering
+\caption{Reporters' volume by letter}
+\label{tab:tab_asc_letter}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\begin{tabular}{lrrr}
+\toprule
+& Offices & Median received & Mean log(1+received) \\
+\midrule
+Plain letter & 58 & 20 & 3.05 \\
+Legal-salience letter & 32 & 21 & 3.00 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Caseload was fixed before we wrote, so the letter cannot change it; a gap would mean it changed which offices reported. Difference in mean log(1+received), legal minus plain: -0.05; randomisation p = 0.90 (2,000 draws, letter permuted within blocks among filed applications). Low power.
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
