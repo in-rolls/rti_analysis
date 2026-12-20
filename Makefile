@@ -17,7 +17,7 @@ analysis:
 	Rscript scripts/99_run_all.R
 
 manuscript:
-	cd ms && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex exhibits.tex
+	cd ms && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex exhibits.tex received.tex
 
 paper: analysis
 	$(MAKE) manuscript
@@ -47,5 +47,5 @@ ci-docker:
 		rocker/verse:4.6.0 bash -c "tlmgr install latexmk fontspec booktabs threeparttable placeins caption natbib xurl setspace adjustbox && make restore check"
 
 clean:
-	cd ms && latexmk -C main.tex exhibits.tex
+	cd ms && latexmk -C main.tex exhibits.tex received.tex
 	rm -f Rplots.pdf data/derived/analysis.rds

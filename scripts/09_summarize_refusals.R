@@ -22,15 +22,6 @@ stopifnot(
 refusals <- dplyr::filter(reasons, kind == "refusal") |>
   dplyr::left_join(dplyr::select(rti, app_id, state), by = "app_id")
 
-escape_tex <- function(x) {
-  x <- gsub("\\", "\\textbackslash{}", x, fixed = TRUE)
-  x <- gsub("([&%$#_{}])", "\\\\\\1", x)
-  x <- gsub("~", "\\textasciitilde{}", x, fixed = TRUE)
-  x <- gsub("^", "\\textasciicircum{}", x, fixed = TRUE)
-  x <- gsub("[“”]", "\"", x)
-  x <- gsub("[‘’]", "'", x)
-  gsub("—", "---", x)
-}
 
 # Table: reasons given ----
 reason_labels <- c(

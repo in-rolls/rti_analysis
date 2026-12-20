@@ -177,6 +177,18 @@ A field missing from Format A entries does not make a reply partial, because the
 
 `data/reference/rti_act_sections.csv` gives the text of each cited sub-clause from the official source, with the source address, retrieval date and checksum. Section 8(1)(j) has two versions: the original and the text as amended by s.44(3) of the Digital Personal Data Protection Act 2023. Each is marked with the date it took effect, and a letter is read against the version in force on its date. The paper describes what offices cited. It makes no finding that any refusal was lawful or unlawful.
 
+## Office caseload figures
+
+`data/hand/office_caseload.csv` has one row for every reply that sent register content (Format A, B or C): the numbers the office gave about its own RTI caseload. `data/hand/register_entries.csv` holds the entries transcribed from Format A registers, with dates and outcomes only. `data/hand/caseload_adjudication.csv` records each settled disagreement. The full extraction brief is in `docs/caseload_brief.md`.
+
+- **Measures:** received, disposed, disposed within 30 days, rejected, transferred, and pending. For each, `_how` records how the figure was got: `stated` (printed by the office), `summed` (monthly or category figures added up), `counted` (Format A entries counted), `zero_stated` (a printed 0 or nil), or `not_given`.
+- **Period:** our window is 1 August 2025 to 31 July 2026. If the figures cannot be cut to it, they are kept for the period they cover, with `in_period_only = no`. With quarterly figures, the quarters that best match the window are used. A Format A period runs from the first entry listed to the last.
+- **Office:** the office's own row is preferred to district or department totals. A Section 25 return is used only when the reply gives no other figures. Returns linked instead of attached are in `data/derived/cic_quarterly_returns.csv`.
+- **Office totals beat counts.** Where the office prints a total, that total is used, and the count of legible entries goes in the note. A count from a register with undated or illegible rows is a lower bound.
+- **Opening balances:** offices often count applications carried in from before the window within disposed, so disposed (even disposed within 30 days) can exceed received. `adds_up` is recomputed as received = disposed + rejected + transferred + pending, so a carried-in balance shows as `no`.
+- **Rejections:** a partial rejection that the office lists in its rejection column counts as rejected. Some offices also count rejections within disposed; each row's note says which.
+- **Coding:** a first model pass covers every reply. A blind second pass covers 91 of the 144, and the two passes' disagreements on figures and periods (147 fields) were settled at the page by an adjudicator. For the rest of the Format A registers, the first pass counted entries page by page instead of transcribing them (`entries` = `none` or `partial`). `confidence = low` marks registers too faint to recount. The RAs check these rows next.
+
 ## Checks against misreading
 
 1. **Every refusal passage is re-read against its document** by a verifier that did not see the extraction. It confirms the quote word for word, checks the translation, and codes the kind, sections and reasons blind. Differences are settled from the document.

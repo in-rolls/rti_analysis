@@ -15,7 +15,7 @@ testthat::test_that("every exhibit has a note within the length limit", {
 
 testthat::test_that("every figure was written", {
   figures <- sub("\\.tex$", ".pdf", list.files(project_file("figs"), "\\.tex$", full.names = TRUE))
-  testthat::expect_length(figures, 6L)
+  testthat::expect_length(figures, 7L)
   testthat::expect_true(all(file.exists(figures)))
 })
 
