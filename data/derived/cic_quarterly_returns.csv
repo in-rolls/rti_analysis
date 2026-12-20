@@ -1,0 +1,23 @@
+file,page,fy,quarter,opening,received_transfer,received,transferred,rejected,replied,read_by,note,app_id,duplicate_of
+DL-027/rti_status.pdf,1,2025-26,1,2,6,3,2,0,8,claude-opus-5-5 2026-12-20,scanned form read by eye,DL-027,NA
+DL-027/rti_status.pdf,3,2025-26,2,1,7,4,4,0,6,claude-opus-5-5 2026-12-20,scanned form read by eye,DL-027,NA
+DL-027/rti_status.pdf,5,2025-26,3,2,2,3,2,0,5,claude-opus-5-5 2026-12-20,scanned form read by eye,DL-027,NA
+DL-027/rti_status.pdf,7,2025-26,4,0,2,4,3,0,1,claude-opus-5-5 2026-12-20,scanned form read by eye,DL-027,NA
+DL-039/quarterly_returns/QuarterlyReturnsJuly-Sept22.pdf,1,2022-23,2,0,0,12,0,0,11,scripts/read_cic_returns.R,text layer,DL-039,NA
+DL-039/quarterly_returns/QuarterlyReturnsOct-Dec22.pdf,1,2022-23,3,1,7,12,0,0,11,scripts/read_cic_returns.R,text layer,DL-039,NA
+DL-039/quarterly_returns/QuarterlyReturnsJan-March23.pdf,1,2022-23,4,2,6,0,0,0,7,scripts/read_cic_returns.R,text layer,DL-039,NA
+DL-039/quarterly_returns/QuarterlyReturnsApril-June22.pdf,1,2023-24,1,1,3,3,1,0,6,scripts/read_cic_returns.R,text layer,DL-039,DL-039/quarterly_returns/QuarterlyReturnsApril-June23.pdf
+DL-039/quarterly_returns/QuarterlyReturnsApril-June23.pdf,1,2023-24,1,1,3,3,1,0,6,scripts/read_cic_returns.R,text layer,DL-039,NA
+DL-039/quarterly_returns/Quarterly_Returns__July-Sept_23_.pdf,1,2023-24,2,0,5,1,0,0,6,scripts/read_cic_returns.R,text layer,DL-039,NA
+DL-039/quarterly_returns/Quarterly_Returns__Oct-Dec_23_.pdf,1,2023-24,3,0,3,2,0,0,5,scripts/read_cic_returns.R,text layer,DL-039,NA
+DL-039/quarterly_returns/QuarterlyReturnJan-March24.pdf,1,2023-24,4,0,3,0,0,0,1,scripts/read_cic_returns.R,text layer,DL-039,NA
+DL-039/quarterly_returns/QuarteerlyReturnsApril-June24.pdf,1,2024-25,1,2,1,0,0,0,3,scripts/read_cic_returns.R,text layer,DL-039,NA
+DL-039/quarterly_returns/Quarterly-Returns-Jul-Sep_24.pdf,1,2024-25,2,0,2,0,0,0,2,scripts/read_cic_returns.R,text layer,DL-039,NA
+DL-039/quarterly_returns/Quarterly_Returns_Oct-Dec_24.pdf,1,2024-25,3,0,6,1,0,0,6,scripts/read_cic_returns.R,text layer,DL-039,NA
+DL-039/quarterly_returns/Quarterly_Returns__Jan-March_25_.pdf,1,2024-25,4,1,1,2,0,0,4,scripts/read_cic_returns.R,text layer,DL-039,NA
+DL-039/quarterly_returns/QuarterlyReturnsApril-June25.pdf,1,2025-26,1,0,4,3,0,0,7,scripts/read_cic_returns.R,text layer,DL-039,NA
+DL-039/quarterly_returns/QuarterlyReturnsJuly-Sept25.pdf,1,2025-26,2,0,9,0,0,0,8,scripts/read_cic_returns.R,text layer,DL-039,NA
+DL-039/quarterly_returns/QuarterlyReturnsOct-Dec-25.pdf,1,2025-26,3,1,0,0,0,0,1,scripts/read_cic_returns.R,text layer,DL-039,NA
+DL-039/quarterly_returns/QuarterlyReturnsJan-Mar-26.pdf,1,2025-26,4,0,0,2,0,0,1,scripts/read_cic_returns.R,text layer,DL-039,NA
+DL-039/quarterly_returns/QuarterlyReturnsAprilJune26.pdf,1,2026-27,1,1,0,3,0,0,3,claude-opus-5-5 2026-12-20,scanned form read by eye,DL-039,NA
+DL-039/quarterly_returns/QuarterlyReturnsJulSep26.pdf,1,2026-27,2,1,8,1,0,0,4,claude-opus-5-5 2026-12-20,scanned form read by eye; transfer-in count checked at 200 dpi,DL-039,NA

@@ -1,0 +1,11 @@
+test_that("CIC quarterly returns are complete counts tied to linked documents", {
+  returns <- readr::read_csv(here::here("data", "derived", "cic_quarterly_returns.csv"), show_col_types = FALSE)
+  linked <- readr::read_csv(here::here("data", "hand", "linked_documents.csv"), col_types = readr::cols(.default = "c"))
+  measures <- c("opening", "received_transfer", "received", "transferred", "rejected", "replied")
+  expect_true(all(returns$file %in% linked$file))
+  expect_true(all(vapply(returns[measures], \(x) all(!is.na(x) & x >= 0), logical(1))))
+  expect_true(all(returns$quarter %in% 1:4))
+  unique_forms <- dplyr::filter(returns, is.na(duplicate_of))
+  expect_false(anyDuplicated(unique_forms[c("app_id", "fy", "quarter")]) > 0)
+  expect_equal(nrow(dplyr::filter(unique_forms, app_id == "DL-027", fy == "2025-26")), 4L)
+})

@@ -8,6 +8,7 @@ rebuild:
 
 fetch-linked:
 	Rscript scripts/fetch_linked.R
+	Rscript scripts/read_cic_returns.R
 
 verify-raw:
 	Rscript scripts/verify_raw.R
