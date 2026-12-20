@@ -8,4 +8,5 @@ test_that("linked documents are pinned and tied to a reply letter", {
   expect_true(all(grepl("^[0-9a-f]{32}$", fetched$md5)))
   expect_true(all(paste(linked$reply_id, linked$letter_md5) %in% paste(links$reply_id, links$md5)))
   expect_false(any(grepl("^rti responses", linked$file)))
+  expect_false(any(grepl("(^/|\\.\\.)", linked$file)))
 })
