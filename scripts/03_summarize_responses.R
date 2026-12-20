@@ -279,7 +279,7 @@ fig_km_state <- ggplot2::ggplot(km_state, ggplot2::aes(day, cum, color = group, 
   ggplot2::geom_step(linewidth = 0.8) +
   ggplot2::scale_color_manual(values = state_colors) +
   ggplot2::scale_linetype_manual(values = state_lines) +
-  ggplot2::scale_x_continuous(breaks = seq(0, 60, 10), limits = c(0, NA)) +
+  ggplot2::scale_x_continuous(breaks = function(lim) seq(0, lim[2], by = 15), limits = c(0, NA)) +
   ggplot2::scale_y_continuous(limits = c(0, NA), expand = ggplot2::expansion(mult = c(0, 0.04))) +
   ggplot2::labs(x = "Days since filing", y = "Cumulative share responding (%)") +
   theme_rti()
@@ -322,7 +322,7 @@ fig_km_letter <- ggplot2::ggplot(km_letter, ggplot2::aes(day, cum, color = group
   ggplot2::scale_color_manual(values = arm_colors) +
   ggplot2::scale_fill_manual(values = arm_colors) +
   ggplot2::scale_linetype_manual(values = arm_lines) +
-  ggplot2::scale_x_continuous(breaks = seq(0, 60, 20)) +
+  ggplot2::scale_x_continuous(breaks = function(lim) seq(0, lim[2], by = 30)) +
   ggplot2::scale_y_continuous(limits = c(0, NA), expand = ggplot2::expansion(mult = c(0, 0.04))) +
   ggplot2::labs(x = "Days since filing", y = "Cumulative share responding (%)") +
   theme_rti()
