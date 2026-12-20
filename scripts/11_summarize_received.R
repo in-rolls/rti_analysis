@@ -364,21 +364,25 @@ save_table(
 )
 
 # Screenshots of original pages, redacted (figs/shot_*.pdf, built by scripts/build_screenshots.R) ----
-shots <- readr::read_csv(here::here("data", "hand", "screenshots.csv"), col_types = readr::cols(.default = "c"))
+shown <- c("A_KA019", "B_DL014", "C_TN052", "R_DL005", "S_KA019", "Q_DL039")
+shots <- readr::read_csv(here::here("data", "hand", "screenshots.csv"), col_types = readr::cols(.default = "c")) |>
+  dplyr::filter(shot %in% shown) |>
+  dplyr::arrange(match(shot, shown))
 shot_tex <- purrr::pmap_chr(shots, function(shot, kind, reply_id, source, page, caption, ...) {
   where <- if (source == "linked") "linked document" else sprintf("reply %s, page %s", reply_id, page)
   paste(
-    "\\begin{figure}[!htbp]\\centering",
+    "\\begin{figure}[!htbp]\\centering\\small",
     sprintf("\\caption*{\\textbf{%s.} %s (%s)}", escape_tex(kind), escape_tex(caption), where),
-    sprintf("\\includegraphics[width=0.92\\textwidth,height=0.42\\textheight,keepaspectratio]{shot_%s.pdf}", shot),
+    sprintf("\\includegraphics[width=0.85\\textwidth,height=0.33\\textheight,keepaspectratio]{shot_%s.pdf}", shot),
     "\\end{figure}",
     sep = "\n"
   )
 })
 writeLines(c(
-  "\\section*{Original pages, redacted}",
+  "\\section*{Appendix: what the replies look like}",
   paste(
-    "\\noindent{\\footnotesize One page of each kind. Black boxes cover names, addresses, registration and file",
+    "\\noindent{\\footnotesize Six pages, to show the range of what came back.",
+    "Black boxes cover names, addresses, registration and file",
     "numbers and officials' names and signatures; they are set in the image pixels, so nothing lies under them.",
     "Crops and boxes are in data/hand/screenshots.csv; scripts/build\\_screenshots.R rebuilds the images from the",
     "pinned originals.}"
