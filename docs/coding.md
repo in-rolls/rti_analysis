@@ -108,6 +108,9 @@ Rules settled on the worked examples:
 - **Counts by quarter** or by month are Format B. A single figure for the period is Format C.
 - **When an office sends an accepted fallback form,** the elements of the more detailed forms are `fallback_used`, not `silent`. For example, the fields after Format C totals, or the breakdowns after Format A entries. When it sends nothing for the register, they take the status of the register row.
 - **A Section 25 return counts as supplied** when it is the annual return or the returns for all four quarters of one year, with `return_year` set. A partial year, or quarterly sheets that are not the returns, is `supplied` with `return_year` blank, and the summary does not count it as the return.
+- **"Not maintained in the form sought"** is `refused`, not `not_held`, because the letter accepted the register in whatever form the office keeps it. It matches `refusal_reasons.csv`, which counts it as a refusal (`not_held_in_form`). Elements covered by an accepted form the office did send are `fallback_used`. `not_held` is kept for an office that says the record itself does not exist.
+- **A portal remark that only reports or repeats a letter we have** (for example "information sent by post") is not a separate reply. The status page is linked to that letter's reply as `status_page`. A remark that adds something, such as a fee demand or information of its own, stays its own portal reply.
+- **A figure given only for a wider unit** (a whole department, when we wrote to one office in it) is `supplied` with `usable = no` for that measure.
 - **A transferee's reply** covers the transferee's own register. It is `coverage = full` when it covers that office and the whole period, and the summary records the office in `offices_covered`.
 
 ### Full and partial, derived from the items

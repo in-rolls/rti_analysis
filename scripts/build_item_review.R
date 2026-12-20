@@ -155,7 +155,7 @@ html <- c(
   "<h1>Item-level reply coding: worked examples</h1>",
   sprintf(
     paste0(
-      "<p>Data date %s. Rows are model-coded unless 'Checked by' names a person. Grey rows say the reply ",
+      "<p>Data date %s. Rows are model-coded unless 'Checked by' names a person. Gray rows say the reply ",
       "had nothing for that element. Each cited page is drawn below its table from the pinned original.</p>"
     ),
     format(as_of)
