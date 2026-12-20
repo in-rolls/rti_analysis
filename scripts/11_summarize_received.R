@@ -112,12 +112,12 @@ save_table(
 
 # Table 3: examples of each kind of answer ----
 example_ids <- c(
-  "Application-level register (A)" = "KA-019-R1", "Monthly counts (B)" = "DL-014-R1",
-  "Period totals (C)" = "DL-040-R1", "Description only" = "DL-013-R1",
-  "Inspection offered" = "TN-395-R1", "Refused (s.7(9), s.2(f))" = "TN-052-R1",
+  "Application-level register (A)" = "KA-019-R1", "Counts by quarter (B)" = "DL-014-R1",
+  "Period totals (C)" = "TN-052-R1", "Description only" = "DL-021-R1",
+  "Inspection offered" = "DL-024-R1", "Refused (s.11)" = "DL-005-R1", "Not held" = "TN-027-R1",
   "Link to the data" = "DL-039-R1", "Return supplied" = "KA-019-R1"
 )
-example_element <- c(rep("register", 7), "sec25")
+example_element <- c(rep("register", 8), "sec25")
 examples <- purrr::map2_dfr(example_ids, example_element, function(id, e) {
   row <- dplyr::filter(items, reply_id == id, element == e)
   if (nrow(row) == 0) stop("Example missing: ", id, " ", e)
@@ -327,3 +327,61 @@ writeLines(c(
     "Pages: pages of the cited file (data/hand/office\\_caseload.csv). Model-coded, not yet checked by a person.}"
   )
 ), file.path(paths$tables, "tab_rcv_appendix.tex"))
+
+# Table 7: what the links held and what we took from them ----
+cic_all <- readr::read_csv(here::here("data", "derived", "cic_quarterly_returns.csv"), show_col_types = FALSE)
+link_rows <- tibble::tribble(
+  ~app_id, ~office, ~asked, ~link,
+  "DL-027", "Directorate of Economics and Statistics", "Section 25 return", "Directorate's site: one PDF",
+  "DL-039", "Shaheed Rajguru College", "All three items", "College's RTI-Report page: quarterly returns",
+  "DL-040", "Shaheed Sukhdev College of Business Studies", "Register and return", "College's site: one register PDF"
+)
+body7 <- purrr::pmap_chr(link_rows, function(app_id, office, asked, link) {
+  got <- linked[linked$app_id == app_id & linked$status == "fetched", ]
+  forms <- cic_all[cic_all$app_id == app_id & is.na(cic_all$duplicate_of), ]
+  forms <- dplyr::arrange(forms, fy, quarter)
+  took <- if (nrow(forms) == 0) "Nothing yet" else sprintf(
+    "Block I of %d quarterly forms, %s Q%d to %s Q%d (Table 6)", nrow(forms),
+    forms$fy[1], forms$quarter[1], forms$fy[nrow(forms)], forms$quarter[nrow(forms)]
+  )
+  format_table_row(
+    sprintf("%s (%s)", app_id, office), asked, link,
+    if (nrow(got) == 0) "Not downloaded: site does not answer from outside India" else
+      sprintf("%d file%s, %d pages read", nrow(got), if (nrow(got) > 1) "s" else "", nrow(forms)),
+    took
+  )
+})
+save_table(
+  "tab_rcv_links", "Replies that gave a web link in place of the record",
+  paste(
+    "Asked: the items of our letter the reply answered with a link. Files are fetched by scripts/fetch\\_linked.R",
+    "from the addresses in data/hand/linked\\_documents.csv and pinned by checksum.",
+    "Linked content is shown apart from what the replies themselves supplied (Tables 1 and 2)."
+  ),
+  "p{3.2cm}p{2cm}p{3cm}p{3cm}p{3.6cm}",
+  format_table_row("Reply", "Asked", "Link to", "What we got", "What we took from it"), body7,
+  size = "\\footnotesize"
+)
+
+# Screenshots of original pages, redacted (figs/shot_*.pdf, built by scripts/build_screenshots.R) ----
+shots <- readr::read_csv(here::here("data", "hand", "screenshots.csv"), col_types = readr::cols(.default = "c"))
+shot_tex <- purrr::pmap_chr(shots, function(shot, kind, reply_id, source, page, caption, ...) {
+  where <- if (source == "linked") "linked document" else sprintf("reply %s, page %s", reply_id, page)
+  paste(
+    "\\begin{figure}[!htbp]\\centering",
+    sprintf("\\caption*{\\textbf{%s.} %s (%s)}", escape_tex(kind), escape_tex(caption), where),
+    sprintf("\\includegraphics[width=0.92\\textwidth,height=0.42\\textheight,keepaspectratio]{shot_%s.pdf}", shot),
+    "\\end{figure}",
+    sep = "\n"
+  )
+})
+writeLines(c(
+  "\\section*{Original pages, redacted}",
+  paste(
+    "\\noindent{\\footnotesize One page of each kind. Black boxes cover names, addresses, registration and file",
+    "numbers and officials' names and signatures; they are set in the image pixels, so nothing lies under them.",
+    "Crops and boxes are in data/hand/screenshots.csv; scripts/build\\_screenshots.R rebuilds the images from the",
+    "pinned originals.}"
+  ),
+  shot_tex
+), file.path(paths$tables, "rcv_shots.tex"))

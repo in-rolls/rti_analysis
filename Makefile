@@ -1,4 +1,4 @@
-.PHONY: restore rebuild fetch-linked verify-raw analysis manuscript paper format lint test privacy hooks check ci-docker clean
+.PHONY: restore rebuild fetch-linked screenshots verify-raw analysis manuscript paper format lint test privacy hooks check ci-docker clean
 
 restore:
 	Rscript --vanilla -e 'if (!requireNamespace("renv", quietly = TRUE)) install.packages("renv", repos = "https://cloud.r-project.org"); renv::load(project = getwd()); renv::restore(prompt = FALSE)'
@@ -9,6 +9,9 @@ rebuild:
 fetch-linked:
 	Rscript scripts/fetch_linked.R
 	Rscript scripts/read_cic_returns.R
+
+screenshots:
+	Rscript scripts/build_screenshots.R
 
 verify-raw:
 	Rscript scripts/verify_raw.R
