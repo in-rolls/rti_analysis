@@ -1,5 +1,5 @@
-raw_freeze <- "raw_snapshots/2026-12-02"
-as_of <- as.Date("2026-12-02")
+raw_freeze <- "raw_snapshots/2026-12-19"
+as_of <- as.Date("2026-12-19")
 horizons <- c(7, 14, 21, 30, 35, 45)
 seed <- 20261030
 ri_draws <- 2000

@@ -6,8 +6,8 @@ testthat::test_that("the manifest pins every original, and matches them when the
   testthat::expect_false(any(duplicated(manifest$path_md5)))
   folders <- c("email_tracker/raw", "email_tracker/attachments", "rti responses", "Filed_RTI", "RTI Status")
   testthat::expect_true(all(folders %in% manifest$folder))
-  ## 2,148 at the 2 December freeze, plus DL-035's Action History page (docs/data.md)
-  testthat::expect_equal(nrow(manifest), 2149L)
+  ## 2,481 at the 19 December freeze (docs/data.md)
+  testthat::expect_equal(nrow(manifest), 2481L)
   raw_root <- path.expand(Sys.getenv("RTI_RAW"))
   testthat::skip_if(!nzchar(raw_root) || !dir.exists(raw_root), "originals are not on this machine")
   source(file.path(root, "R", "raw.R"), local = TRUE)
@@ -191,7 +191,7 @@ testthat::test_that("refusal reasons are complete and tied to the Act", {
 
 testthat::test_that("the Mandya letter counts only for its application and the second MH-005 transfer is retained", {
   ids <- c("KA-026", "MH-064", "KA-044")
-  testthat::expect_equal(applications$n_reply_pdfs[match(ids, applications$app_id)], c(1, 7, 4))
+  testthat::expect_equal(applications$n_reply_pdfs[match(ids, applications$app_id)], c(1, 10, 4))
   events <- read.csv(file.path(root, "data", "derived", "events.csv"), colClasses = "character")
   second <- events[events$msg_id == "1a176f5e3e0b3a18", ]
   testthat::expect_equal(second$app_id, "MH-005")
