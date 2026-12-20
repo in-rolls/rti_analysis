@@ -138,6 +138,17 @@ An audit against a full download of the Drive folder on 3 December found the arc
 - **Status page names.** The page name written into `data/derived/status_pages.csv` is the file name in the portable form used for path keys, keeping its case, so both Drive clients write the same derived file. None of the 319 pages pinned on 2 December changes name.
 - **TN-926's route.** Portal pages saved on 3 December show Transport sending the application to Home on 21 October, then Home and Transport passing it back and forth four more times on 17 and 24 November, each under a new number. None shows the Collector. TNSTC Coimbatore's letter says the petition came from the District Collector's office on 23 October, so its reply stays TN-926's reply, and the note in `data/hand/later_replies.csv` says the Collector step rests on that letter. No day-30 count changes: the reply came on day 35.
 
+## The 19 December 2026 freeze
+
+The data date moved from 2 December to 19 December 2026. The matching rules did not change.
+
+- **RA sheets** come from the hourly Drive mirror's copy of 19 December, 09:07. Their tabs and counting rules are the same as on 2 December. Postal filings, which began in December, are left out: this freeze covers online filings only.
+- **Pins.** `write_manifest.R` was rerun on 20 December and pins 2,481 files. Every file pinned on 2 December is still pinned with the same checksum, except the 2 December RA sheet copies, which this freeze replaces. No pinned file was saved on Drive after the sheet copy. Emails after the data date are dropped by `parse_emails.R` as before.
+- **Filed applications** stay at 990; no online filing was added between the freezes.
+- **Five status pages read by eye** (`data/hand/status_page_reads.csv`). Three Telangana pages show "No record found" for the number entered. Two Tamil Nadu pages ask the applicant to upload the letter again because the office could not open the attachment. Neither counts as a response.
+- **Replies.** A third coding round (see `docs/design.md`) coded 30 replies to 27 applications, saved between the freezes. 22 applications have their first coded reply. Transferee replies for TN-663, TN-944, MH-018 and MH-029 are in `data/hand/later_replies.csv`. KA-153's branch letter of 25 October is now its first reply. Five more files are not replies: forwarding-only pages (TN-162, MH-039, MH-059) and receipt-only pages (TN-644, TN-1020).
+- **What moved.** Outside Telangana, any response by day 30 goes from 25.5% to 27.1% and information supplied from 12.5% to 13.2%. Coded applications go from 215 to 237, and full replies from 38 to 42.
+
 ## A new data date
 
 1. Update `raw_freeze` and `as_of` in `scripts/00_config.R`.

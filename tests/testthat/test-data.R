@@ -117,9 +117,9 @@ testthat::test_that("hand corrections and adjudicated coding are applied", {
   testthat::expect_equal(applications$coded_response_date[applications$app_id == "KA-137"], as.Date("2026-10-13"))
   ## No dated letter, but still a reply with a date
   testthat::expect_equal(applications$coded_response_date[applications$app_id == "MH-022"], as.Date("2026-10-23"))
-  testthat::expect_equal(sum(applications$coded), 215L)
+  testthat::expect_equal(sum(applications$coded), 237L)
   ## Full requires the Section 25 return to be answered as well
-  testthat::expect_equal(sum(applications$disposition == "full", na.rm = TRUE), 38L)
+  testthat::expect_equal(sum(applications$disposition == "full", na.rm = TRUE), 42L)
 })
 
 testthat::test_that("every coded reply obeys the written coding rules", {

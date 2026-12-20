@@ -4,7 +4,7 @@ This file holds the rules for coding reply documents and refusal reasons, and th
 
 ## Who coded and how
 
-Both coding rounds, on 29 October and 2 December 2026, used the same model for every role, each in a separate context:
+All three coding rounds, on 29 October, 2 December and 20 December 2026, used the same model for every role, each in a separate context:
 - a first pass;
 - a blind second pass;
 - an adjudicator who saw the two codes only as A and B;
