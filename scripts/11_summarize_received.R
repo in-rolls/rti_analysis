@@ -293,7 +293,8 @@ save_table(
   ),
   "llrrrrrr",
   format_table_row("Office", "Quarter", "Opening", "In by transfer", "Received", "Transferred", "Rejected", "Replied"),
-  body6, size = "\\footnotesize"
+  body6,
+  size = "\\footnotesize"
 )
 
 # Appendix: the register office by office (longtable) ----
@@ -330,6 +331,8 @@ writeLines(c(
 
 # Table 7: what the links held and what we took from them ----
 cic_all <- readr::read_csv(here::here("data", "derived", "cic_quarterly_returns.csv"), show_col_types = FALSE)
+register_counts <- readr::read_csv(here::here("data", "hand", "linked_register_counts.csv"), col_types = chr) |>
+  dplyr::arrange(fy, quarter)
 link_rows <- tibble::tribble(
   ~app_id, ~office, ~asked, ~link,
   "DL-027", "Directorate of Economics and Statistics", "Section 25 return", "Directorate's site: one PDF",
@@ -340,14 +343,29 @@ body7 <- purrr::pmap_chr(link_rows, function(app_id, office, asked, link) {
   got <- linked[linked$app_id == app_id & linked$status == "fetched", ]
   forms <- cic_all[cic_all$app_id == app_id & is.na(cic_all$duplicate_of), ]
   forms <- dplyr::arrange(forms, fy, quarter)
-  took <- if (nrow(forms) == 0) "Nothing yet" else sprintf(
-    "Block I of %d quarterly forms, %s Q%d to %s Q%d (Table 6)", nrow(forms),
-    forms$fy[1], forms$quarter[1], forms$fy[nrow(forms)], forms$quarter[nrow(forms)]
-  )
+  reg <- register_counts[register_counts$app_id == app_id, ]
+  took <- if (nrow(reg) > 0) {
+    sprintf(
+      "Entries by quarter, %s Q%s to Q%s: %s (counted by hand; checks the letter's own figure)",
+      reg$fy[1], reg$quarter[1], reg$quarter[nrow(reg)], paste(reg$entries, collapse = ", ")
+    )
+  } else if (nrow(forms) == 0) {
+    "Nothing yet"
+  } else {
+    sprintf(
+      "Block I of %d quarterly forms, %s Q%d to %s Q%d (Table 6)", nrow(forms),
+      forms$fy[1], forms$quarter[1], forms$fy[nrow(forms)], forms$quarter[nrow(forms)]
+    )
+  }
   format_table_row(
     sprintf("%s (%s)", app_id, office), asked, link,
-    if (nrow(got) == 0) "Not downloaded: site does not answer from outside India" else
-      sprintf("%d file%s, %d pages read", nrow(got), if (nrow(got) > 1) "s" else "", nrow(forms)),
+    if (nrow(got) == 0) {
+      "Not downloaded: site does not answer from outside India"
+    } else if (nrow(forms) > 0) {
+      sprintf("%d file%s, %d pages read", nrow(got), if (nrow(got) > 1) "s" else "", nrow(forms))
+    } else {
+      sprintf("%d file%s: a register (downloaded by an RA in India)", nrow(got), if (nrow(got) > 1) "s" else "")
+    },
     took
   )
 })

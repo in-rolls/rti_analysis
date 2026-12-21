@@ -165,7 +165,10 @@ fig_kind <- main |>
     state = factor(state_labels[state], state_labels[state_order])
   ) |>
   ggplot2::ggplot(ggplot2::aes(received + 1, kind)) +
-  ggplot2::geom_jitter(ggplot2::aes(colour = state, shape = level), height = 0.18, width = 0, size = 1.8, alpha = 0.8) +
+  ggplot2::geom_point(
+    ggplot2::aes(colour = state, shape = level),
+    position = ggplot2::position_jitter(width = 0, height = 0.18, seed = seed), size = 1.8, alpha = 0.8
+  ) +
   ggplot2::stat_summary(fun = stats::median, geom = "point", shape = 124, size = 6) +
   ggplot2::scale_x_log10(labels = scales::label_comma()) +
   ggplot2::labs(
