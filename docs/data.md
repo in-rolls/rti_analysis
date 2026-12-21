@@ -129,6 +129,12 @@ An audit against a full download of the Drive folder on 3 December found the arc
 - **What an email is.** `data/hand/event_kinds.csv` records emails whose content contradicts their template: KA-061's portal "returned" notice was the closure of a s.6(3) transfer, MH-005's office email of 24 October delivered the transfer letter, and the letter emailed on 26 October forwarded the same MH-005 application again under a new reference (confirmed by the RA).
 - **Replies from other offices.** `data/hand/later_replies.csv` holds replies from the office an application was transferred to (MH-005, TN-926). The application's reply and information dates are the earliest from any office.
 
+## After the audit (17 December 2026)
+
+- **DL-035's fee demand.** The RA saved the portal's Action History on 3 December, after the freeze. It shows the fee was demanded on 17 November, day 22, before the data date. That one page was added to `data/raw_manifest.csv` by hand, not by `scripts/write_manifest.R`, so files that arrived after the freeze stay unpinned. The template reader cannot read this layout, so the date is recorded by eye in `data/hand/status_page_reads.csv`. Delhi applications with any response by day 30 go from 29 to 30 of 44, and outside Telangana from 25.4% to 25.5%. DL-035 got the legal letter, so the letter's estimated effect on any response outside Telangana moves from 4.3 to 5.6 points (SE 6.8).
+- **Status page names.** The page name written into `data/derived/status_pages.csv` is the file name in the portable form used for path keys, keeping its case, so both Drive clients write the same derived file. None of the 319 pages pinned on 2 December changes name.
+- **TN-926's route.** Portal pages saved on 3 December show Transport sending the application to Home on 21 October, then Home and Transport passing it back and forth four more times on 17 and 24 November, each under a new number. None shows the Collector. TNSTC Coimbatore's letter says the petition came from the District Collector's office on 23 October, so its reply stays TN-926's reply, and the note in `data/hand/later_replies.csv` says the Collector step rests on that letter. No day-30 count changes: the reply came on day 35.
+
 ## A new data date
 
 1. Update `raw_freeze` and `as_of` in `scripts/00_config.R`.
