@@ -437,6 +437,19 @@ id_from_name <- function(path) {
   dplyr::if_else(is.na(model[, 1]), NA_character_, sprintf("%s-%03d", model[, 2], as.integer(model[, 3])))
 }
 
+match_documents <- function(documents, folder, issued_ids) {
+  documents$app_id <- id_from_name(documents$path)
+  matched <- documents$app_id %in% issued_ids
+  message(folder, ": matched ", sum(matched), " of ", nrow(documents), " documents")
+  if (any(!matched)) {
+    problem <- paste(sum(!matched), "of", nrow(documents), "documents in", folder, "lack a valid application ID")
+    # Some legacy receipts have only an office name. They cannot establish office action.
+    if (folder != "Filed_RTI") stop(problem)
+    warning(problem, immediate. = TRUE)
+  }
+  documents[matched, , drop = FALSE]
+}
+
 # Portal status pages ----
 ## Two templates. The NIC portals (Delhi, Karnataka, Maharashtra, Tamil Nadu) print
 ## "REQUEST <STATUS> as on dd/mm/yyyy" and, once disposed of, the office's remark after "Reply :-".

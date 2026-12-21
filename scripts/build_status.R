@@ -71,8 +71,7 @@ fee_amount <- events |>
 # Documents in the archive ----
 count_docs <- function(folder, name) {
   docs <- find_pinned_originals(raw_root, folder, manifest) |>
-    dplyr::mutate(app_id = id_from_name(path)) |>
-    dplyr::filter(!is.na(app_id))
+    match_documents(folder, assignments$app_id)
   if (folder == "rti responses") {
     misfiled <- readr::read_csv(here::here("data", "hand", "misfiled_replies.csv"), show_col_types = FALSE)
     docs <- dplyr::anti_join(docs, misfiled, by = c("app_id", "md5"))
