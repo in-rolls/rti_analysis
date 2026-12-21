@@ -519,16 +519,33 @@ parse_status_page <- function(text) {
   out
 }
 
-read_status_document <- function(path) {
-  extract_text <- function(command, args) {
-    lines <- system2(command, args, stdout = TRUE, stderr = FALSE)
-    if (!is.null(attr(lines, "status"))) stop(command, " failed while reading a status document")
-    paste(lines, collapse = "\n")
-  }
+run_text_command <- function(command, args) {
+  lines <- system2(command, args, stdout = TRUE, stderr = FALSE)
+  if (!is.null(attr(lines, "status"))) stop(command, " failed during text extraction")
+  paste(lines, collapse = "\n")
+}
 
+read_pdf_text <- function(path) {
+  run_text_command("pdftotext", c("-layout", shQuote(path), "-"))
+}
+
+ocr_pdf <- function(path, dpi, read_image) {
+  image_dir <- tempfile("ocr-")
+  dir.create(image_dir, mode = "0700")
+  on.exit(unlink(image_dir, recursive = TRUE), add = TRUE)
+  prefix <- file.path(image_dir, "page")
+  args <- c("-r", as.character(dpi), "-png", shQuote(path), shQuote(prefix))
+  exit_code <- system2("pdftoppm", args, stderr = FALSE)
+  images <- list.files(image_dir, pattern = "[.]png$", full.names = TRUE)
+  if (exit_code != 0 || !length(images)) stop("Could not render PDF")
+
+  purrr::map_chr(images, read_image)
+}
+
+read_status_document <- function(path) {
   # Sparse-text mode picks up isolated portal badges and timestamps.
   read_image <- function(image_path) {
-    extract_text("tesseract", c(shQuote(image_path), "stdout", "--dpi", "300", "--psm", "11"))
+    run_text_command("tesseract", c(shQuote(image_path), "stdout", "--dpi", "300", "--psm", "11"))
   }
 
   if (tolower(tools::file_ext(path)) != "pdf") {
@@ -536,19 +553,37 @@ read_status_document <- function(path) {
   }
 
   # A searchable header can accompany a scanned decision. Length alone tells us little.
-  text <- extract_text("pdftotext", c("-layout", shQuote(path), "-"))
-  result <- parse_status_page(text)
+  result <- parse_status_page(read_pdf_text(path))
   if (result$status != "unread") return(result)
-
-  image_dir <- tempfile("status-")
-  dir.create(image_dir, mode = "0700")
-  on.exit(unlink(image_dir, recursive = TRUE), add = TRUE)
-  prefix <- file.path(image_dir, "page")
-  args <- c("-r", "200", "-png", shQuote(path), shQuote(prefix))
-  exit_code <- system2("pdftoppm", args)
-  images <- list.files(image_dir, pattern = "[.]png$", full.names = TRUE)
-  if (exit_code != 0 || !length(images)) stop("Could not render status PDF")
-
-  page_text <- purrr::map_chr(images, read_image)
+  page_text <- ocr_pdf(path, 200, read_image)
   parse_status_page(paste(page_text, collapse = "\n"))
+}
+
+extract_attachment_text <- function(path) {
+  text <- read_pdf_text(path)
+  # Poppler separates pages with form feeds. A searchable cover can precede a scanned register.
+  pages <- strsplit(text, "\f", fixed = TRUE)[[1]]
+  needs_ocr <- nchar(stringr::str_remove_all(pages, "\\s")) < 50
+  if (length(pages) && !any(needs_ocr)) return(text)
+
+  scanned <- ocr_pdf(path, 150, function(image_path) {
+    run_text_command("tesseract", c(shQuote(image_path), "stdout", "-l", "eng"))
+  })
+  if (length(pages) != length(scanned)) stop("PDF text and image page counts differ")
+  pages[needs_ocr] <- scanned[needs_ocr]
+  paste(pages, collapse = "\n")
+}
+
+read_attachment_text <- function(path, cache_dir) {
+  if (tolower(tools::file_ext(path)) != "pdf") return("")
+  # The original Drive-ID cache can contain only the first three pages.
+  cache_path <- file.path(cache_dir, paste0("full-", unname(tools::md5sum(path)), ".rds"))
+  if (file.exists(cache_path)) return(readRDS(cache_path))
+
+  text <- extract_attachment_text(path)
+  temp_path <- tempfile(tmpdir = cache_dir)
+  on.exit(unlink(temp_path), add = TRUE)
+  saveRDS(text, temp_path)
+  if (!file.rename(temp_path, cache_path)) stop("Could not save attachment text")
+  text
 }

@@ -1,6 +1,5 @@
 source("scripts/00_config.R")
 
-
 raw_root <- path.expand(Sys.getenv("RTI_RAW"))
 if (!nzchar(raw_root) || !dir.exists(raw_root)) stop("Set RTI_RAW to the shared Drive rti/ folder.")
 freeze_dir <- file.path(raw_root, raw_freeze)
@@ -19,43 +18,19 @@ private_stop <- normalize_name(paste(readLines(file.path(freeze_dir, "stop_terms
 stop_words <- c(match_stop_words, stringr::str_split(private_stop, " ")[[1]])
 
 # Attachment text ----
-## pdftotext first, English OCR when the text layer is empty. Cached in data/private/.
-text_cache <- here::here("data", "private", "attachment_text")
-dir.create(text_cache, recursive = TRUE, showWarnings = FALSE)
-attachment_files <- list.files(
-  file.path(raw_root, "email_tracker", "attachments"),
-  recursive = TRUE, full.names = TRUE
-)
+cache_dir <- here::here("data", "private", "attachment_text")
+dir.create(cache_dir, recursive = TRUE, showWarnings = FALSE)
+manifest <- readr::read_csv(here::here("data", "raw_manifest.csv"), show_col_types = FALSE)
+attachments <- find_pinned_originals(raw_root, "email_tracker/attachments", manifest)
+attachment_paths <- file.path(raw_root, attachments$path)
+if (!identical(unname(tools::md5sum(attachment_paths)), attachments$md5)) {
+  stop("Email attachments differ from the frozen manifest")
+}
 
-attachment_text <- function(a) {
-  cache <- file.path(text_cache, paste0(a$drive_id, ".txt"))
-  if (file.exists(cache)) {
-    return(paste(readLines(cache, warn = FALSE), collapse = "\n"))
-  }
-  path <- attachment_files[basename(attachment_files) == dplyr::coalesce(a$saved_as, "\001")]
-  if (length(path) == 0) {
-    return("")
-  }
-  path <- path[1]
-  text <- ""
-  if (stringr::str_detect(path, stringr::regex("\\.pdf$", ignore_case = TRUE))) {
-    pdf_args <- c("-layout", shQuote(path), "-")
-    text <- paste(system2("pdftotext", pdf_args, stdout = TRUE, stderr = FALSE), collapse = "\n")
-    if (nchar(stringr::str_remove_all(text, "\\s")) < 50 && nzchar(Sys.which("tesseract"))) {
-      tmp <- tempfile("ocr")
-      dir.create(tmp)
-      system2("pdftoppm", c("-r", "150", "-l", "3", "-png", shQuote(path), file.path(tmp, "p")),
-        stdout = FALSE, stderr = FALSE
-      )
-      pages <- sort(list.files(tmp, "p.*\\.png$", full.names = TRUE))
-      text <- paste(unlist(purrr::map(pages, function(p) {
-        system2("tesseract", c(shQuote(p), "stdout", "-l", "eng"), stdout = TRUE, stderr = FALSE)
-      })), collapse = "\n")
-      unlink(tmp, recursive = TRUE)
-    }
-  }
-  writeLines(text, cache)
-  text
+read_attachment <- function(attachment) {
+  paths <- attachment_paths[basename(attachment_paths) %in% attachment$saved_as]
+  if (length(paths) != 1L) stop("Expected one pinned file per email attachment, found ", length(paths))
+  read_attachment_text(paths, cache_dir)
 }
 
 # Indexes ----
@@ -198,9 +173,8 @@ for (i in which(emails$kind == "filing_ack" & nzchar(links$app_id))) {
 
 for (i in which(emails$kind %in% c("pio_email", "sent_by_us") & !nzchar(links$app_id))) {
   f <- emails$fields[[i]]
-  atts <- emails$attachments[[i]]
-  texts <- vapply(atts, attachment_text, "")
-  regs <- c(unlist(f$reg_nos), unlist(purrr::map(texts, extract_registration_numbers)))
+  attachment_texts <- purrr::map_chr(emails$attachments[[i]], read_attachment)
+  regs <- c(unlist(f$reg_nos), unlist(purrr::map(attachment_texts, extract_registration_numbers)))
   hits <- vapply(as.character(regs), get_reg, "")
   hits <- hits[nzchar(hits)]
   if (length(hits) > 0) {
@@ -213,7 +187,7 @@ for (i in which(emails$kind %in% c("pio_email", "sent_by_us") & !nzchar(links$ap
     next
   }
   blob <- paste(
-    c(emails$sender_name[i], stringr::str_extract(emails$sender[i], "^[^@]*"), emails$subject[i], texts),
+    c(emails$sender_name[i], stringr::str_extract(emails$sender[i], "^[^@]*"), emails$subject[i], attachment_texts),
     collapse = " "
   )
   guess <- match_office_and_date(blob, filed_info, stop_words, restrict = cands)
