@@ -108,3 +108,16 @@ testthat::test_that("state response rates match events dated within 30 days of f
     }
   }
 })
+
+testthat::test_that("the citation panel counts mixed citations and letters preceding a later answer", {
+  content <- readLines(project_file("tabs", "tab_content.tex"))
+  counts <- function(label) {
+    row <- content[startsWith(content, paste0("\\quad ", label, " &"))]
+    as.integer(strsplit(row, " & ", fixed = TRUE)[[1]][2:4])
+  }
+
+  # DL-009 also cites 7(9). MH-005 supplied information after citing 6(3).
+  testthat::expect_equal(counts("Transfer, s.6(3)"), c(0, 7, 7))
+  testthat::expect_equal(counts("Sections 2(f) or 7(9)"), c(12, 8, 20))
+  testthat::expect_equal(counts("None cited"), c(46, 127, 173))
+})

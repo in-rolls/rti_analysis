@@ -23,7 +23,7 @@ Model agreement is not accuracy. Two passes of one model can share the same erro
   - **Reading them.** The pages in `RTI Status/` are read by `scripts/read_status_pages.R`; a page it cannot classify is read by eye and recorded in `data/hand/status_page_reads.csv` with what it shows. A page saying the application fee was never paid means the application is not counted as filed.
 - **Emails that are not what their template says** are recorded in `data/hand/event_kinds.csv`, with the reading that settles it: a transfer letter sent as an office email is a transfer, and a letter about another filing is not an event for the application.
 - **Replies from another office** after the coded reply, such as the office an application was transferred to, go in `data/hand/later_replies.csv`, one row per reply, with the same fields.
-- **Clauses** count as cited only when the office relies on them, not when a letter mentions one to say it does not apply.
+- **Clauses** count as cited only when the office relies on them, not when a letter mentions one to say it does not apply. The content table counts each application once per provision group across all coded replies, including transfer letters. An application can appear in multiple groups. “None cited” means no coded document cites any provision. The analysis file keeps the clause for the reply used to classify the outcome.
 - **Devanagari clause letters** follow the Hindi text of the Act: (क) a, (ख) b, (ग) c, (घ) d, (ङ) e, (च) f, (छ) g, (ज) h, (झ) i, (ञ) j. Some Marathi letters use अ ब क ड for a b c d. Where the reading is uncertain, the printed form is kept in the notes and the row is marked for the human check.
 
 ## Several offices answering one application

@@ -1,7 +1,16 @@
 source("scripts/00_config.R")
 set.seed(seed)
 
-source("scripts/01_prepare_data.R", local = new.env(parent = globalenv()))
+prepared <- new.env(parent = globalenv())
+source("scripts/01_prepare_data.R", local = prepared)
+
+# A later answer can replace a transfer as the outcome without erasing its citation.
+reply_clauses <- dplyr::bind_rows(
+  dplyr::select(prepared$coded_clean, app_id, clause_cited),
+  dplyr::select(prepared$later, app_id, clause_cited)
+)
+rm(prepared)
+
 rti <- readr::read_rds(here::here("data", "derived", "analysis.rds"))
 filed <- dplyr::filter(rti, filed == 1L)
 eligible <- dplyr::filter(rti, past30 == 1L)

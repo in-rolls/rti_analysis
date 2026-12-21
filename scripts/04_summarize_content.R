@@ -4,20 +4,31 @@ n_tn <- sum(replies$tn)
 n_other <- sum(!replies$tn)
 n_all <- nrow(replies)
 
-count_row <- function(label, cond) {
-  a <- sum(cond & replies$tn)
-  b <- sum(cond & !replies$tn)
+count_row <- function(label, matches) {
+  tamil_nadu <- sum(matches & replies$tn)
+  other_states <- sum(matches & !replies$tn)
+  total <- tamil_nadu + other_states
+
   format_table_row(
-    paste0("\\quad ", label), format_count(a), format_count(b), format_count(a + b),
-    format_count(as.integer(round(100 * (a + b) / n_all)))
+    paste0("\\quad ", label), format_count(tamil_nadu), format_count(other_states),
+    format_count(total), format_count(round(100 * total / n_all))
   )
 }
 
-value_rows <- function(var, map) {
-  purrr::imap_chr(map, \(lab, val) count_row(lab, replies[[var]] == val))
+value_rows <- function(column, labels) {
+  values <- replies[[column]]
+  if (!all(values %in% names(labels))) stop("Unrecognized reply code in ", column)
+  purrr::imap_chr(labels, \(label, code) count_row(label, values == code))
 }
 
-clause <- replies$clause_cited
+stopifnot(setequal(reply_clauses$app_id, replies$app_id), !anyNA(reply_clauses$clause_cited))
+citations <- reply_clauses |>
+  tidyr::separate_longer_delim(clause_cited, delim = stringr::regex("[,;]")) |>
+  dplyr::mutate(clause_cited = stringr::str_trim(clause_cited)) |>
+  dplyr::filter(clause_cited != "none")
+
+cites <- function(matches) replies$app_id %in% citations$app_id[matches]
+clause <- citations$clause_cited
 fees <- replies |> dplyr::filter(!is.na(fee_inr))
 
 body <- c(
@@ -39,11 +50,11 @@ body <- c(
   )),
   format_table_panel("How it arrived", 5),
   value_rows("medium", c(post = "Post", portal = "Portal", email = "Email")),
-  format_table_panel("Provisions cited", 5),
-  count_row("Exemption, s.8", stringr::str_detect(clause, "^8")),
-  count_row("Sections 2(f) or 7(9)", stringr::str_detect(clause, "2\\(f\\)|7\\(9\\)")),
-  count_row("Transfer, s.6(3)", clause == "6(3)"),
-  count_row("None", clause == "none")
+  format_table_panel("Selected provisions cited (categories can overlap)", 5),
+  count_row("Exemption, s.8", cites(stringr::str_detect(clause, "^8(\\(|$)"))),
+  count_row("Sections 2(f) or 7(9)", cites(clause %in% c("2(f)", "7(9)"))),
+  count_row("Transfer, s.6(3)", cites(clause == "6(3)")),
+  count_row("None cited", !replies$app_id %in% citations$app_id)
 )
 
 save_table(
@@ -51,8 +62,8 @@ save_table(
   "What the coded replies contain",
   sprintf(
     paste0(
-      "All %d coded applications. Content includes later replies. Delivery refers to the first document. ",
-      "Fees appeared in %d replies (median Rs %s, maximum Rs %s)."
+      "Each of %d applications counts once per row. Citations include all coded documents. ",
+      "Delivery and fees refer to the initial record. %d gave amounts (median Rs %s, maximum Rs %s)."
     ),
     n_all, nrow(fees), format_count(as.integer(round(median(fees$fee_inr)))),
     format_count(as.integer(round(max(fees$fee_inr))))
