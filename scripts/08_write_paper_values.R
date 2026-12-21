@@ -34,11 +34,18 @@ tg_pages <- readr::read_csv(here::here("data", "derived", "status_pages.csv"), s
   dplyr::group_by(app_id) |>
   dplyr::summarise(status = paste(sort(unique(status)), collapse = "+"), .groups = "drop")
 
+tg_filings <- filed |>
+  dplyr::filter(state == "TG") |>
+  dplyr::left_join(tg_pages, by = "app_id")
+
 fill <- c(
+  tg_filed = format_count(nrow(tg_filings)),
+  tg_covered = format_count(sum(!is.na(tg_filings$status))),
+  tg_missing = format_count(sum(is.na(tg_filings$status))),
+  tg_deemed = format_count(sum(tg_filings$status == "deemed_refusal", na.rm = TRUE)),
   n_pairs = format_count(coding_agreement$n_pairs[[1]]),
   n_coded = format_count(n_coded), n_full = format_count(n_full), n_informed = format_count(n_informed),
   agree_info = agree_rate("information"), agree_disp = agree_rate("disposition"),
-  tg_pages = format_count(nrow(tg_pages)), tg_deemed = format_count(sum(tg_pages$status == "deemed_refusal")),
   tg_unpaid = format_count(sum(tg_pages$status == "fee_unpaid")),
   as_of = format(as_of, "%d %B %Y"), n_drawn = format_count(nrow(rti)), n_filed = format_count(sum(rti$filed)),
   n_past30 = format_count(sum(rti$past30)), results_table = paste(results_table, collapse = "\n"),

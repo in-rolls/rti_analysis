@@ -56,9 +56,10 @@ save_table(
   "tab_response_state",
   "Response within 30 days of filing, by state (\\%)",
   paste0(
-    "Applications filed at least 30 days earlier. Response includes transfers and fees; ",
-    "reply excludes transfers. Information: full or partial reply. Missing replies, ",
-    "especially in Telangana, understate outcomes. $^a$Weighted to match office-level ",
+    "Each application had at least 30 days of follow-up. Responses include transfers and fee demands. ",
+    "Replies exclude transfers. Information includes full and partial answers. ",
+    "Portal replies can go unobserved when status pages are missing. ",
+    "$^a$Weighted to match office-level ",
     "shares in the portal list; no adjustment for departments or filing dates. ",
     "95\\% intervals: Wilson for unadjusted rates, normal for adjusted rates."
   ),
@@ -292,9 +293,8 @@ save_figure_note(
     paste0(
       "Kaplan-Meier estimates of time to any response (any office action, ",
       "including a transfer or fee demand), all %s dated filings, censored at ",
-      "%s; curves stop when fewer than 10 applications remain at risk. Dotted ",
-      "line: the 30-day limit in s.7(1). Telangana is a lower bound because its ",
-      "portal sends no status emails."
+      "%s. Curves stop when fewer than 10 applications remain at risk. ",
+      "The dotted line marks day 30. Automatic deemed refusals in Telangana do not count as responses."
     ),
     format_count(sum(!is.na(filed$km_time))), format(as_of, "%d %B")
   )
@@ -394,8 +394,7 @@ save_figure_note(
   sprintf(paste0(
     "Applications past day 30, status as of %s, whenever the reply came. N in ",
     "parentheses. Segments of 8\\%% or more are labeled. ",
-    "Telangana is a lower bound because ",
-    "its portal sends no status emails."
+    "No response means no recorded office action. Some portal replies may be missing."
   ), format(as_of, "%d %B"))
 )
 

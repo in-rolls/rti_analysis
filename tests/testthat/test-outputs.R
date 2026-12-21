@@ -80,3 +80,17 @@ testthat::test_that("the filing table compares legal shares within the same Tami
     testthat::expect_equal(values, expected)
   }
 })
+
+testthat::test_that("Telangana portal coverage excludes unpaid attempts and counts each filing once", {
+  filings <- subset(applications, state == "TG" & filed == 1)
+  macros <- readLines(project_file("tabs", "macros.tex"))
+  counts <- c(
+    tgfiled = nrow(filings),
+    tgcovered = sum(filings$n_status_pages > 0),
+    tgmissing = sum(filings$n_status_pages == 0)
+  )
+  for (key in names(counts)) {
+    command <- sprintf("\\newcommand{\\rti%s}{%d}", key, counts[[key]])
+    testthat::expect_true(command %in% macros)
+  }
+})

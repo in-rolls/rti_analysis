@@ -60,7 +60,7 @@ Standard errors are robust. Each office appears once in the sample, so this is t
 
 - **Filing varies by tier.** In the December 2 data, Tamil Nadu filings cover 38 of the 40 sampled departments. At the department level, 14 of 24 filings used the plain letter and 10 used the legal letter. The legal share was 41.7% among these filings and 32.5% among all department-level draws. The model compares letters within each department and tier.
 - **Filers are bundled.** RA2 and RA4 are one person, and RA1 and RA3 another. Phone reachability cannot be separated from the filer's name and postal address.
-- **Telangana's rate is read from status pages.** Its portal sends filing acknowledgments only. The RAs' saved status pages show the portal's automatic deemed refusal for almost every application, so the low rate is silence, not missing records. Applications whose fee was never paid are not counted as filed.
+- **Telangana has incomplete portal coverage.** The collected inboxes contain filing acknowledgments but no status notices. We count documented office actions and exclude automatic deemed refusals. Without a saved status page we can miss a reply posted only on the portal. Unpaid attempts are excluded from filings.
 - **Reply coding was done by Claude:** the first pass, the second coding and the adjudication, each in a separate context. It has not yet been checked by a person.
 - **Maharashtra's letter is shorter**, because its portal caps requests at 150 words. The robustness table excludes it.
 
