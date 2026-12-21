@@ -53,8 +53,16 @@ testthat::test_that("outcomes are nested and dated in order", {
   testthat::expect_true(all(e$reply_30 <= e$any_30))
   testthat::expect_true(all(e$info_30 <= e$reply_30))
   testthat::expect_true(all(e$any_strict_30 <= e$any_30))
-  ## The bound has to be able to bite: some first responses rest on a low-confidence match
-  testthat::expect_lt(sum(e$any_strict_30), sum(e$any_30))
+  testthat::expect_identical(is.na(applications$any_strict_30), is.na(applications$any_30))
+})
+
+testthat::test_that("excluding weak email links retains other actions through day 30", {
+  # TN-926 was transferred on day 2. KA-077 was returned on day 30.
+  backed <- c("TN-926", "KA-077", "TG-232", "KA-024", "KA-041", "MH-005")
+  testthat::expect_equal(applications$any_strict_30[match(backed, applications$app_id)], rep(100, length(backed)))
+  # TN-961 has only a low-confidence email match.
+  lost <- which(applications$any_30 == 100 & applications$any_strict_30 == 0)
+  testthat::expect_equal(applications$app_id[lost], "TN-961")
 })
 
 testthat::test_that("transfers are not replies, and replies after a transfer count", {

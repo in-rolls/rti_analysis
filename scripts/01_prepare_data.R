@@ -83,6 +83,7 @@ applications <- status |>
     filing_date = to_date(filing_date),
     ack_date = to_date(ack_date),
     date_notice = to_date(first_response),
+    date_notice_strict = to_date(first_response_strict),
     first_response_kind, first_response_method, first_response_confidence,
     date_transfer = to_date(first_transfer_on),
     transferred_on = to_date(transferred_on),
@@ -106,7 +107,10 @@ added_notices <- corrections |>
 
 applications <- applications |>
   dplyr::left_join(added_notices, by = "app_id") |>
-  dplyr::mutate(date_notice = pmin(date_notice, added, na.rm = TRUE)) |>
+  dplyr::mutate(
+    date_notice = pmin(date_notice, added, na.rm = TRUE),
+    date_notice_strict = pmin(date_notice_strict, added, na.rm = TRUE)
+  ) |>
   dplyr::select(-added)
 
 # Coded replies ----
@@ -205,12 +209,21 @@ for (h in horizons) {
   }
 }
 
-## Bound for the robustness table: treat a first response that rests only on a low-confidence email
-## match as no response, even where a reply document is on file
+# An undated document inherits date_notice in the main outcome. Using date_doc here
+# would let an excluded email supply that date again.
 rti <- rti |>
-  dplyr::mutate(any_strict_30 = dplyr::if_else(
-    dplyr::coalesce(first_response_confidence == "low", FALSE) & !is.na(any_30), 0, any_30
-  ))
+  dplyr::mutate(
+    first_action_strict = pmin(
+      date_notice_strict, date_transfer, date_fee, coded_response_date, date_later_reply,
+      na.rm = TRUE
+    ),
+    any_strict_30 = dplyr::case_when(
+      past30 == 0L ~ NA_real_,
+      first_action_strict <= filing_date + 30 ~ 100,
+      TRUE ~ 0
+    )
+  ) |>
+  dplyr::select(-date_notice_strict, -first_action_strict)
 
 # Survival time ----
 ## Time to first response, right-censored at the data date. A same-day reply gets half a day.

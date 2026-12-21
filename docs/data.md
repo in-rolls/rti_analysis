@@ -151,6 +151,14 @@ The audit at `70b7f4d` varied one matching rule at a time while keeping reviewed
 - **Office names.** Increasing the required score lead from 0.25 to 0.35 dropped four links (KA-041, KA-077, TN-926, DL-042). Raising minimum word overlap from 50% to 60% moved KA-077 to TN-456. The letter names Kolar and cites the October 4 filing date, supporting KA-077. We kept the thresholds unchanged.
 - **One correction.** Social welfare in the sender information suggested DL-042, but the November 27 letter came from SARTHI in Pune and cited MH-036's September 30 filing. Codex recorded the match in `match_fixes.csv`. DL-042 has a separate October postal reply. Both applications keep their original response dates.
 
+### Sensitivity to low-confidence email matches
+
+The day-30 check excludes low-confidence email links while holding the coded documents and other evidence fixed. The previous rule treated an application as unanswered whenever its first response email had a weak match, even if the office had already acted. For example, TN-926 was transferred on day 2. An uncertain email link on day 37 cannot undo that transfer.
+
+The revised check uses `first_response_strict` from the status table, adds portal replies recorded by the assistants, and counts dated transfers, fee demands, coded documents, and later replies through day 30. An undated document cannot borrow its date from an excluded email. This checks sensitivity to email matching alone. It does not independently validate the document coding.
+
+In the December 2 snapshot the change restores TN-926, TG-232, KA-024, KA-041, KA-077, and MH-005. Only TN-961 loses its day-30 response when low-confidence email links are excluded.
+
 ## A new data date
 
 1. Update `raw_freeze` and `as_of` in `scripts/00_config.R`.

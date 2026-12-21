@@ -120,7 +120,7 @@ robust_rows <- c(
   robust_row("By day 35", \(s) fit_lpm(s(filed_dated), "any_35", base_fe)),
   robust_row("By day 45", \(s) fit_lpm(s(filed_dated), "any_45", base_fe)),
   robust_row("By day 14, all exposed that long", \(s) fit_lpm(s(filed_dated), "any_14", base_fe)),
-  robust_row("Low-confidence matches as no response", \(s) {
+  robust_row("Excluding low-confidence email links", \(s) {
     fit_lpm(s(eligible), "any_strict_30", base_fe)
   }),
   robust_row("Adding RA fixed effects", \(s) {
@@ -162,8 +162,8 @@ header <- paste(
 save_table("tab_robust",
   "Legal-salience letter: alternative specifications",
   paste0(
-    "All rows: any response (any office action, including a transfer or fee ",
-    "demand), legal letter as in Table~\\ref{tab:tab_main}, block fixed ",
+    "All rows use any office action, including a transfer or fee ",
+    "demand. The email check retains other dated evidence. Legal letter as in Table~\\ref{tab:tab_main}, block fixed ",
     "effects, robust SEs. Later cutoffs and the day-14 row use applications ",
     "exposed that long. Filer-group rows are exploratory. The Cox model is our ",
     "addition, not in the design document; its SE is on the hazard-ratio scale."
