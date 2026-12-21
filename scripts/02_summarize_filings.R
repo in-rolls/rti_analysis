@@ -2,13 +2,22 @@ frame_sizes <- readr::read_csv(here::here("data", "derived", "frame_sizes.csv"),
 
 # Table: sample and filing by state ----
 sample_row <- function(applications, label, frame = NA) {
-  fd <- applications |> dplyr::filter(filed == 1L, !is.na(filing_date))
-  e <- applications |> dplyr::filter(past30 == 1L)
+  filing_dates <- applications |>
+    dplyr::filter(filed == 1L, !is.na(filing_date)) |>
+    dplyr::pull(filing_date)
+  filing_window <- if (length(filing_dates)) {
+    paste(format(range(filing_dates), "%d %b"), collapse = " to ")
+  } else {
+    ""
+  }
+
   format_table_row(
     label, format_count(frame), format_count(nrow(applications)),
     paste0(format_count(sum(applications$legal == 0)), " / ", format_count(sum(applications$legal == 1))),
-    format_count(sum(applications$filed)), format_estimate(100 * mean(applications$filed)), format_count(nrow(e)),
-    sprintf("%s to %s", format(min(fd$filing_date), "%d %b"), format(max(fd$filing_date), "%d %b"))
+    format_count(sum(applications$filed)),
+    format_estimate(100 * mean(applications$filed)),
+    format_count(sum(applications$past30)),
+    filing_window
   )
 }
 
@@ -34,56 +43,50 @@ save_table(
     format(as_of, "%d %B %Y"), format(as_of - 30, "%d %B")
   ),
   "lrrrrrrl",
-  paste0(format_table_row(
+  format_table_row(
     "State", "Frame", "Drawn", "Plain / legal", "Filed", "Filed (\\%)",
     "Past day 30", "Filing window"
-  )),
+  ),
   body
 )
 
 # Table: does the letter predict filing or reaching day 30? ----
-## Within randomization blocks. Singletons drop out with the block fixed effect.
+filing_p_value <- function(applications, outcome) {
+  # In Delhi every selected application was filed in both arms.
+  if (dplyr::n_distinct(applications[[outcome]]) == 1L) return("")
+  format_p_value(fit_lpm(applications, outcome, fe = "block")$p)
+}
+
 balance_row <- function(applications, label) {
-  est <- function(y) {
-    ## Delhi is fully filed in both arms, so there is nothing to test there
-    if (dplyr::n_distinct(applications[[y]]) == 1) {
-      return(list(b = NA_real_, p = NA_real_))
-    }
-    model <- fixest::feols(as.formula(paste0(y, " ~ legal | block")),
-      data = dplyr::mutate(applications, filed = 100 * filed, past30 = 100 * past30),
-      vcov = "hetero", fixef.rm = "singleton"
-    )
-    list(b = coef(model)[["legal"]], p = fixest::pvalue(model)[["legal"]])
-  }
-  fl <- est("filed")
-  pa <- est("past30")
+  plain <- dplyr::filter(applications, legal == 0L)
+  legal_letter <- dplyr::filter(applications, legal == 1L)
+
   format_table_row(
     label, format_count(nrow(applications)),
-    format_estimate(100 * mean(applications$filed[applications$legal == 0])),
-    format_estimate(100 * mean(applications$filed[applications$legal == 1])), format_p_value(fl$p),
-    format_estimate(100 * mean(applications$past30[applications$legal == 0])),
-    format_estimate(100 * mean(applications$past30[applications$legal == 1])), format_p_value(pa$p)
+    format_estimate(100 * mean(plain$filed)),
+    format_estimate(100 * mean(legal_letter$filed)),
+    filing_p_value(applications, "filed"),
+    format_estimate(100 * mean(plain$past30)),
+    format_estimate(100 * mean(legal_letter$past30)),
+    filing_p_value(applications, "past30")
   )
 }
 
-tn_tier <- eligible |>
+tier_rows <- rti |>
   dplyr::filter(tn) |>
-  dplyr::count(tier, legal) |>
-  tidyr::pivot_wider(names_from = legal, values_from = n, values_fill = 0, names_prefix = "arm") |>
   dplyr::mutate(tier = factor(tier, levels = c("Department", "Head of Department", "Sub Office"))) |>
-  dplyr::arrange(tier)
-
-tn_drawn <- rti |>
-  dplyr::filter(tn) |>
-  dplyr::group_by(tier) |>
-  dplyr::summarise(share = 100 * mean(legal), .groups = "drop")
-
-tier_rows <- tn_tier |>
-  dplyr::left_join(tn_drawn, by = "tier") |>
-  purrr::pmap_chr(\(tier, arm0, arm1, share) {
+  dplyr::summarise(
+    plain = sum(past30 == 1L & legal == 0L),
+    legal_count = sum(past30 == 1L & legal == 1L),
+    drawn_share = mean(legal),
+    .by = tier
+  ) |>
+  dplyr::arrange(tier) |>
+  purrr::pmap_chr(\(tier, plain, legal_count, drawn_share) {
+    total <- plain + legal_count
     format_table_row(
-      as.character(tier), format_count(arm0 + arm1), format_count(arm0), format_count(arm1), "",
-      format_estimate(100 * arm1 / (arm0 + arm1)), format_estimate(share), ""
+      as.character(tier), format_count(total), format_count(plain), format_count(legal_count), "",
+      format_estimate(100 * legal_count / total), format_estimate(100 * drawn_share), ""
     )
   })
 
@@ -107,10 +110,11 @@ save_table(
   "Does the letter predict who is filed and who has reached day 30?",
   sprintf(
     paste0(
-      "Past day 30: filed by %s. Panel A: $p$-values on the letter in a linear ",
-      "probability model with randomization-block fixed effects and robust SEs. ",
-      "Panel B: counts, with the legal share among them and among all drawn in ",
-      "that tier. All 7 department-tier filings past day 30 got the legal letter."
+      "Applications filed by %s had at least 30 days of follow-up. ",
+      "Panel A shows raw percentages by letter. The $p$-values compare letters within ",
+      "randomization blocks using robust standard errors. A blank means the outcome is constant. ",
+      "Panel B compares the legal letter share among filings with 30 days of follow-up ",
+      "and among all applications drawn in each tier."
     ),
     format(as_of - 30, "%d %B")
   ),
@@ -123,16 +127,16 @@ cum_filings <- filed |>
   dplyr::count(state_name, filing_date) |>
   dplyr::group_by(state_name) |>
   dplyr::arrange(filing_date) |>
-  dplyr::mutate(cum = cumsum(n)) |>
+  dplyr::mutate(cumulative_filings = cumsum(n)) |>
   dplyr::ungroup()
 
-fig_filings <- ggplot2::ggplot(cum_filings, ggplot2::aes(filing_date, cum,
+fig_filings <- ggplot2::ggplot(cum_filings, ggplot2::aes(filing_date, cumulative_filings,
   color = state_name,
   linetype = state_name
 )) +
   ggplot2::geom_vline(xintercept = as_of - 30, color = ink_2, linewidth = 0.3, linetype = "dotted") +
   ggplot2::annotate("text",
-    x = as_of - 31, y = 500, label = "Filed before this line:\npast day 30", hjust = 1, vjust = 1,
+    x = as_of - 31, y = 335, label = "Cutoff for 30 days\nof follow-up", hjust = 1, vjust = 1,
     size = 2.9, color = ink_2, family = "sans", lineheight = 0.95
   ) +
   ggplot2::geom_step(linewidth = 0.8) +
@@ -147,8 +151,8 @@ save_figure_note(
   "fig_filings",
   "Cumulative filings by state",
   sprintf(paste0(
-    "One line per state; %s applications have a filing date, from the portal ",
+    "For %s applications, the filing date comes from the portal ",
     "acknowledgment where one exists, otherwise the RA sheet. Applications ",
-    "filed before the dotted line have passed the 30-day limit in s.7(1)."
+    "filed on or before the dotted line have at least 30 days of follow-up."
   ), format_count(nrow(dplyr::filter(filed, !is.na(filing_date)))))
 )

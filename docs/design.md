@@ -58,7 +58,7 @@ Standard errors are robust. Each office appears once in the sample, so this is t
 
 ## Things that shape the comparisons
 
-- **Filing order is not random.** Tamil Nadu's applications past day 30 are RA1 and RA2's first batch, from 11 of 40 departments, and all 7 department-tier filings among them got the legal letter. Raw comparisons by letter are confounded with tier, which the block fixed effects remove.
+- **Filing varies by tier.** In the December 2 data, Tamil Nadu filings cover 38 of the 40 sampled departments. At the department level, 14 of 24 filings used the plain letter and 10 used the legal letter. The legal share was 41.7% among these filings and 32.5% among all department-level draws. The model compares letters within each department and tier.
 - **Filers are bundled.** RA2 and RA4 are one person, and RA1 and RA3 another. Phone reachability cannot be separated from the filer's name and postal address.
 - **Telangana's rate is read from status pages.** Its portal sends filing acknowledgments only. The RAs' saved status pages show the portal's automatic deemed refusal for almost every application, so the low rate is silence, not missing records. Applications whose fee was never paid are not counted as filed.
 - **Reply coding was done by Claude:** the first pass, the second coding and the adjudication, each in a separate context. It has not yet been checked by a person.

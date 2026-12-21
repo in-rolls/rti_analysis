@@ -64,3 +64,19 @@ testthat::test_that("macro names are valid and collisions stop generation", {
   ))
   testthat::expect_error(write_macros(c(a_b = "1", ab = "2"), path))
 })
+
+testthat::test_that("the filing table compares legal shares within the same Tamil Nadu tier", {
+  rows <- readLines(project_file("tabs", "tab_balance.tex"))
+  tamil_nadu <- subset(applications, state == "TN")
+  for (tier_name in unique(tamil_nadu$tier)) {
+    drawn <- subset(tamil_nadu, tier == tier_name)
+    mature <- subset(drawn, filed == 1 & filing_date <= as_of - 30)
+    row <- rows[startsWith(rows, paste0(tier_name, " &"))]
+    values <- scan(text = gsub("[^0-9.]+", " ", row), quiet = TRUE)
+    expected <- c(
+      nrow(mature), sum(mature$legal == 0), sum(mature$legal == 1),
+      round(100 * mean(mature$legal), 1), round(100 * mean(drawn$legal), 1)
+    )
+    testthat::expect_equal(values, expected)
+  }
+})
