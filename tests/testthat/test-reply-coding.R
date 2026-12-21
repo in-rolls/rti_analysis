@@ -32,3 +32,19 @@ testthat::test_that("later reply content and the cited section come from the sam
   testthat::expect_true(is.na(denial$date_later_info))
   testthat::expect_equal(denial$later_clause, "2(f)")
 })
+
+testthat::test_that("the coding table uses paired records for agreement and final outcomes for counts", {
+  ids <- function(file) read.csv(file.path(root, "data", "hand", file))$app_id
+  paired <- intersect(ids("responses_coded.csv"), ids("second_coding.csv"))
+  agreement <- read.csv(file.path(root, "tabs", "coding_agreement.csv"))
+  testthat::expect_identical(unique(agreement$n_pairs), length(paired))
+
+  lines <- readLines(file.path(root, "tabs", "tab_coding.tex"))
+  applications <- read_analysis()
+  for (code in c("partial", "transferred")) {
+    label <- if (code == "partial") "Partial information" else "Transferred"
+    row <- lines[startsWith(lines, paste0(label, " &"))]
+    counts <- stringr::str_extract_all(row, "[0-9]+")[[1]]
+    testthat::expect_equal(as.integer(counts[2]), sum(applications$disposition == code, na.rm = TRUE))
+  }
+})

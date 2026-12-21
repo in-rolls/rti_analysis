@@ -393,8 +393,8 @@ save_figure_note(
   "What has come back so far, by state",
   sprintf(paste0(
     "Applications past day 30, status as of %s, whenever the reply came. N in ",
-    "parentheses; segments of 8\\%% or more are labeled. Reply documents double-coded blind, ",
-    "with disagreements adjudicated. Telangana is a lower bound because ",
+    "parentheses. Segments of 8\\%% or more are labeled. ",
+    "Telangana is a lower bound because ",
     "its portal sends no status emails."
   ), format(as_of, "%d %B"))
 )

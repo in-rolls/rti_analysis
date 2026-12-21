@@ -16,13 +16,10 @@ save_table(
   "tab_audit",
   "What the original inputs cover",
   paste0(
-    "Filed: a real registration number on the RA sheet or a portal ",
-    "acknowledgment. Notice, no PDF: ",
-    "the portal says disposed, returned or rejected, but the reply has not ",
-    "been downloaded. No status ",
-    "notices reached the inboxes from Telangana, Delhi or Maharashtra, so ",
-    "replies left only on those ",
-    "portals are not observed."
+    "Filing evidence includes registration numbers, acknowledgments and portal decisions. ",
+    "Unpaid attempts are excluded. Notice without a PDF means an email or status page ",
+    "records disposal, return or rejection but we have no reply PDF. A notice alone ",
+    "does not establish whether the office supplied information."
   ),
   "lrrrrrr",
   format_table_row("State", "Drawn", "Filed", "Portal ack.", "Receipt", "Reply PDF", "Notice, no PDF"),
@@ -33,17 +30,14 @@ save_table(
   )
 )
 
-# Table: two coders ----
+# Agreement across coding passes ----
 first_pass <- readr::read_csv(here::here("data", "hand", "responses_coded.csv"),
   col_types = readr::cols(.default = "c"), show_col_types = FALSE, na = ""
 )
 second <- readr::read_csv(here::here("data", "hand", "second_coding.csv"),
   col_types = readr::cols(.default = "c"), show_col_types = FALSE, na = ""
 )
-adjudicated <- readr::read_csv(here::here("data", "hand", "coding_adjudicated.csv"),
-  col_types = readr::cols(.default = "c"), show_col_types = FALSE, na = ""
-)
-pairs <- first_pass |> dplyr::inner_join(second, by = "app_id", suffix = c("_a", "_b"))
+pairs <- dplyr::inner_join(first_pass, second, by = "app_id", suffix = c("_a", "_b"), relationship = "one-to-one")
 informed <- c("full", "partial")
 
 agreement_row <- function(label, a, b) {
@@ -55,22 +49,12 @@ agreement_row <- function(label, a, b) {
   )
 }
 
-final_disposition <- first_pass |>
-  dplyr::select(app_id, disposition) |>
-  dplyr::bind_rows(second |> dplyr::filter(!app_id %in% first_pass$app_id) |> dplyr::select(app_id, disposition))
-for (i in which(adjudicated$field == "disposition")) {
-  final_disposition$disposition[final_disposition$app_id == adjudicated$app_id[i]] <-
-    adjudicated$value[i]
-}
-not_replies <- readr::read_csv(here::here("data", "hand", "manual_corrections.csv"),
-  col_types = readr::cols(.default = "c"), show_col_types = FALSE
-) |>
-  dplyr::filter(action == "not_a_reply") |>
-  dplyr::pull(app_id)
-final_disposition <- final_disposition |> dplyr::filter(!app_id %in% not_replies)
+# Use the same application outcomes as the content table, including replies after a transfer.
+final_replies <- dplyr::filter(rti, coded == 1L)
 
 readr::write_csv(
   dplyr::tibble(
+    n_pairs = nrow(pairs),
     measure = c("information", "disposition"),
     agree = c(
       100 * mean((pairs$disposition_a %in% informed) == (pairs$disposition_b %in% informed)),
@@ -87,13 +71,12 @@ disposition_labels <- c(
 
 save_table(
   "tab_coding",
-  "Reply coding: agreement between two independent coders",
+  "Agreement between two coding passes and final application outcomes",
   paste0(
-    "Panel A: the second coder could not see the first codes. Panel B: disagreements went to an ",
-    "adjudicator who could not tell the coders apart. Full now requires ",
-    "the Section 25 return to be ",
-    "answered as well, which is stricter than the first pass. Reply coding ",
-    "cannot be rerun, only audited."
+    "Panel A compares records in both Claude passes before corrections. ",
+    "The second pass was blind to the first. The passes share a model. ",
+    "Panel B compares the original first pass with final application counts after review, ",
+    "exclusions and replies from other offices. The two columns can cover different applications."
   ),
   "lrrr",
   format_table_row("", "N", "Agree (\\%)", "Kappa"),
@@ -108,12 +91,12 @@ save_table(
     agreement_row("Section 25 return", pairs$q3_sec25_a, pairs$q3_sec25_b),
     agreement_row("Reply date", pairs$response_date_a, pairs$response_date_b),
     "\\midrule",
-    format_table_row("", "", "First pass", "Adjudicated"),
+    format_table_row("", "", "First pass", "Final"),
     format_table_panel("Panel B. Disposition counts", 4),
     purrr::imap_chr(disposition_labels, \(label, code) {
       format_table_row(
         label, "", format_count(sum(first_pass$disposition == code)),
-        format_count(sum(final_disposition$disposition == code))
+        format_count(sum(final_replies$disposition == code))
       )
     })
   )

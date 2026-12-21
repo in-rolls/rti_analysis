@@ -35,6 +35,7 @@ tg_pages <- readr::read_csv(here::here("data", "derived", "status_pages.csv"), s
   dplyr::summarise(status = paste(sort(unique(status)), collapse = "+"), .groups = "drop")
 
 fill <- c(
+  n_pairs = format_count(coding_agreement$n_pairs[[1]]),
   n_coded = format_count(n_coded), n_full = format_count(n_full), n_informed = format_count(n_informed),
   agree_info = agree_rate("information"), agree_disp = agree_rate("disposition"),
   tg_pages = format_count(nrow(tg_pages)), tg_deemed = format_count(sum(tg_pages$status == "deemed_refusal")),

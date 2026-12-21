@@ -51,9 +51,8 @@ save_table(
   "What the coded replies contain",
   sprintf(
     paste0(
-      "All %d coded replies, whenever they came. Double-coded blind, with ",
-      "disagreements adjudicated. Fees were quoted in %d replies (median Rs %s, maximum Rs ",
-      "%s)."
+      "All %d coded applications. Content includes later replies. Delivery refers to the first document. ",
+      "Fees appeared in %d replies (median Rs %s, maximum Rs %s)."
     ),
     n_all, nrow(fees), format_count(as.integer(round(median(fees$fee_inr)))),
     format_count(as.integer(round(max(fees$fee_inr))))

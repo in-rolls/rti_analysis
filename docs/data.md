@@ -8,7 +8,7 @@ RA sheets (frozen)       ├─ scripts/rebuild_raw.R ──> data/derived/ ─�
 overrides, hand fixes    │                                  │
 frames, assignment lists ┘                                  ├─ scripts/99_run_all.R ──> tables, figures
                                                             │
-reply PDFs ── read by two coders and an adjudicator ──> data/hand/ ─┘
+reply PDFs and status pages ── coding and review ─ ──> data/hand/ ─┘
 ```
 
 Everything reruns from the originals except what is made by judgment: the reply coding and the small files listed below. Those were made by model agents unless a row or file says otherwise (see `AGENTS.md`); no row has yet been checked by a person. They can be audited against the originals or redone, but not recomputed.

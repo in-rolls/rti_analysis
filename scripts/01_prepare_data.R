@@ -11,8 +11,7 @@ corrections <- read_character_csv("hand", "manual_corrections.csv")
 calls <- read_character_csv("hand", "phone_calls.csv")
 
 # Reply coding: first pass, second coding, adjudication ----
-## Two coders read each reply independently. Where they disagreed, an adjudicator who could not tell
-## them apart settled the field from the documents. See docs/design.md for the rules.
+## Some records have only one pass. Keep those records and apply the documented decisions.
 second <- read_character_csv("hand", "second_coding.csv")
 adjudicated <- read_character_csv("hand", "coding_adjudicated.csv")
 
