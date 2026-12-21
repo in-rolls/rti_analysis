@@ -1,56 +1,71 @@
 # Table: response at day 30 by state ----
 tn_frame <- readr::read_csv(here::here("data", "derived", "tn_frame_tiers.csv"), show_col_types = FALSE)
 
-state_row <- function(applications, label) {
-  k <- sum(applications$any_30 == 100)
-  n <- nrow(applications)
-  ci <- compute_wilson_interval(k, n)
-  format_table_row(
-    label, format_count(n), format_estimate(mean(applications$any_30)), format_interval(
-      ci$lo,
-      ci$hi
-    ), format_estimate(mean(applications$reply_30)),
-    format_estimate(mean(applications$info_30))
+response_rates <- function(applications, label) {
+  interval <- compute_wilson_interval(sum(applications$any_30 == 100), nrow(applications))
+  dplyr::tibble(
+    sample = label,
+    n = nrow(applications),
+    any = mean(applications$any_30),
+    reply = mean(applications$reply_30),
+    info = mean(applications$info_30),
+    lower = interval$lo,
+    upper = interval$hi
   )
 }
 
-## Tamil Nadu weighted to its frame: tier rates times tier shares, because sub-offices are
-## 97.9% of the frame but 80% of those past day 30.
-tn_weighted <- eligible |>
+# Use the portal's tier shares because the sample oversamples higher offices.
+tier_rates <- eligible |>
   dplyr::filter(tn) |>
-  dplyr::group_by(tier) |>
   dplyr::summarise(
-    n = dplyr::n(), any = mean(any_30), reply = mean(reply_30), info = mean(info_30),
-    .groups = "drop"
+    n = dplyr::n(),
+    response = mean(any_30),
+    reply = mean(reply_30),
+    info = mean(info_30),
+    .by = tier
   ) |>
-  dplyr::left_join(tn_frame, by = "tier") |>
-  dplyr::mutate(w = frame_n / sum(frame_n))
+  dplyr::inner_join(tn_frame, by = "tier", relationship = "one-to-one", unmatched = "error") |>
+  dplyr::mutate(weight = frame_n / sum(frame_n))
 
-weighted_any <- sum(tn_weighted$w * tn_weighted$any)
-weighted_se <- sqrt(sum(
-  tn_weighted$w^2 * tn_weighted$any * (100 - tn_weighted$any) / tn_weighted$n
-))
-
-body <- c(
-  purrr::map_chr(state_order, \(s) {
-    row <- state_row(dplyr::filter(eligible, state == s), state_labels[[s]])
-    if (s != "TN") {
-      return(row)
-    }
-    c(row, format_table_row(
-      "\\quad Adjusted$^a$", "",
-      format_estimate(weighted_any), format_interval(
-        max(weighted_any - 1.96 * weighted_se, 0),
-        weighted_any + 1.96 * weighted_se
-      ),
-      format_estimate(sum(tn_weighted$w * tn_weighted$reply)), format_estimate(sum(tn_weighted$w * tn_weighted$info))
-    )) |>
-      paste(collapse = "\n")
-  }),
-  "\\midrule",
-  state_row(eligible, "All states"),
-  state_row(dplyr::filter(eligible, state != "TG"), "All excl. Telangana")
+weighted_rate <- sum(tier_rates$weight * tier_rates$response)
+weighted_se <- with(tier_rates, sqrt(sum(weight^2 * response * (100 - response) / n)))
+adjusted <- dplyr::tibble(
+  sample = "Tamil Nadu, adjusted for office level",
+  n = NA_integer_,
+  any = weighted_rate,
+  reply = sum(tier_rates$weight * tier_rates$reply),
+  info = sum(tier_rates$weight * tier_rates$info),
+  lower = max(weighted_rate - 1.96 * weighted_se, 0),
+  upper = min(weighted_rate + 1.96 * weighted_se, 100)
 )
+
+state_rates <- state_order |>
+  purrr::map(\(code) response_rates(dplyr::filter(eligible, state == code), state_labels[[code]])) |>
+  purrr::list_rbind()
+
+pooled_rates <- dplyr::bind_rows(
+  response_rates(eligible, "All states"),
+  response_rates(dplyr::filter(eligible, state != "TG"), "All excl. Telangana")
+)
+
+response_by_state <- dplyr::bind_rows(state_rates, adjusted, pooled_rates) |>
+  dplyr::select(-lower, -upper)
+readr::write_csv(response_by_state, file.path(paths$tables, "response_by_state.csv"))
+
+state_row <- function(sample, n, any, reply, info, lower, upper) {
+  format_table_row(
+    sample, format_count(n), format_estimate(any), format_interval(lower, upper),
+    format_estimate(reply), format_estimate(info)
+  )
+}
+
+adjusted$sample <- "\\quad Adjusted$^a$"
+state_rows <- append(
+  purrr::pmap_chr(state_rates, state_row),
+  purrr::pmap_chr(adjusted, state_row),
+  after = match("TN", state_order)
+)
+body <- c(state_rows, "\\midrule", purrr::pmap_chr(pooled_rates, state_row))
 
 save_table(
   "tab_response_state",
@@ -68,34 +83,18 @@ save_table(
   body
 )
 
-## The same rates as data, for the README
-rate_row <- function(applications, label) {
-  dplyr::tibble(
-    sample = label, n = nrow(applications), any = mean(applications$any_30), reply = mean(applications$reply_30),
-    info = mean(applications$info_30)
-  )
-}
-
-response_by_state <- dplyr::bind_rows(
-  purrr::map_dfr(state_order, \(s) rate_row(dplyr::filter(eligible, state == s), state_labels[[s]])),
-  dplyr::tibble(
-    sample = "Tamil Nadu, adjusted for office level", n = NA_integer_, any = weighted_any,
-    reply = sum(tn_weighted$w * tn_weighted$reply), info = sum(tn_weighted$w * tn_weighted$info)
-  ),
-  rate_row(eligible, "All states"),
-  rate_row(dplyr::filter(eligible, state != "TG"), "All excl. Telangana")
-)
-readr::write_csv(response_by_state, file.path(paths$tables, "response_by_state.csv"))
-
 # Table: response at day 30 by letter ----
 letter_row <- function(applications, label) {
-  p0 <- applications |> dplyr::filter(legal == 0)
-  p1 <- applications |> dplyr::filter(legal == 1)
-  fisher <- fisher.test(table(applications$legal, applications$any_30 == 100))$p.value
+  plain <- dplyr::filter(applications, legal == 0L)
+  legal_letter <- dplyr::filter(applications, legal == 1L)
+  plain_rate <- mean(plain$any_30)
+  legal_rate <- mean(legal_letter$any_30)
+  fisher_p <- fisher.test(table(applications$legal, applications$any_30 == 100))$p.value
+
   format_table_row(
-    label, format_count(nrow(p0)), format_estimate(mean(p0$any_30)), format_count(nrow(p1)),
-    format_estimate(mean(p1$any_30)),
-    format_estimate(mean(p1$any_30) - mean(p0$any_30)), format_p_value(fisher)
+    label, format_count(nrow(plain)), format_estimate(plain_rate),
+    format_count(nrow(legal_letter)), format_estimate(legal_rate),
+    format_estimate(legal_rate - plain_rate), format_p_value(fisher_p)
   )
 }
 
@@ -185,24 +184,21 @@ tier_body <- purrr::map_chr(
   \(t) cut_row(dplyr::filter(eligible, tn, tier == t), t, 30)
 )
 
-cohort_def <- filed |>
-  dplyr::filter(!is.na(filing_date), exposure >= 14) |>
+cohort_body <- filed |>
+  dplyr::filter(exposure >= 14) |>
   dplyr::mutate(
-    cohort = dplyr::if_else(filing_month == "2026-10", "filed in October", "filed by 30 September"),
-    cohort = factor(cohort, levels = c("filed by 30 September", "filed in October"))
-  )
-
-cohort_body <- cohort_def |>
-  dplyr::distinct(state, cohort) |>
-  dplyr::mutate(state = factor(state, levels = state_order)) |>
+    state = factor(state, levels = state_order),
+    cohort = pmax("2026-09", filing_month)
+  ) |>
+  tidyr::nest(.by = c(state, cohort)) |>
   dplyr::arrange(state, cohort) |>
-  dplyr::mutate(state = as.character(state)) |>
-  purrr::pmap_chr(\(state, cohort) {
-    s <- state
-    cut_row(dplyr::filter(cohort_def, state == s, cohort == !!cohort),
-      paste0(state_labels[[s]], ", ", cohort), 14,
-      min_n = 10
-    )
+  purrr::pmap_chr(\(state, cohort, data) {
+    period <- if (cohort == "2026-09") {
+      "filed by 30 September"
+    } else {
+      format(min(data$filing_date), "filed in %B")
+    }
+    cut_row(data, paste(state_labels[[as.character(state)]], period, sep = ", "), 14, min_n = 10)
   })
 
 body <- c(
@@ -233,11 +229,11 @@ save_table(
 ## phone reachability with the filer's name and postal address.
 filer_row <- function(applications, label) {
   model <- fixest::feols(any_30 ~ phone_filer | block, data = applications, vcov = "hetero", fixef.rm = "singleton")
-  a <- applications |> dplyr::filter(phone_filer == 0)
-  b <- applications |> dplyr::filter(phone_filer == 1)
+  unreachable <- dplyr::filter(applications, phone_filer == 0L)
+  reachable <- dplyr::filter(applications, phone_filer == 1L)
   format_table_row(
-    label, format_count(nrow(a)), format_estimate(mean(a$any_30)), format_count(nrow(b)),
-    format_estimate(mean(b$any_30)),
+    label, format_count(nrow(unreachable)), format_estimate(mean(unreachable$any_30)),
+    format_count(nrow(reachable)), format_estimate(mean(reachable$any_30)),
     format_estimate(coef(model)[["phone_filer"]]), format_standard_error(fixest::se(model)[["phone_filer"]])
   )
 }

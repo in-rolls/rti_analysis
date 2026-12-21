@@ -94,3 +94,17 @@ testthat::test_that("Telangana portal coverage excludes unpaid attempts and coun
     testthat::expect_true(command %in% macros)
   }
 })
+
+testthat::test_that("state response rates match events dated within 30 days of filing", {
+  rates <- read.csv(project_file("tabs", "response_by_state.csv"))
+  for (code in state_order) {
+    filings <- subset(applications, state == code & filed == 1 & filing_date <= as_of - 30)
+    row <- rates[rates$sample == state_labels[[code]], ]
+    testthat::expect_equal(row$n, nrow(filings))
+    for (event in c("any", "reply", "info")) {
+      dates <- filings[[paste0("date_", event)]]
+      observed <- !is.na(dates) & dates <= filings$filing_date + 30
+      testthat::expect_equal(row[[event]], 100 * mean(observed))
+    }
+  }
+})
