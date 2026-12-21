@@ -79,24 +79,36 @@ save_table(
 # Table: phone calls, RA2 and RA4 filings only ----
 ## The denominator is RA2 and RA4 filings, because RA1 and RA3 could not receive calls.
 phone_base <- filed |> dplyr::filter(phone_filer == 1L)
-stopifnot(nrow(phone_base) == 500)
+
+calls_per_arm <- function(applications, arm) {
+  assigned <- dplyr::filter(applications, legal == arm)
+  paste(sum(assigned$phone_call), "/", nrow(assigned))
+}
 
 call_row <- function(applications, label) {
-  p0 <- applications |> dplyr::filter(legal == 0)
-  p1 <- applications |> dplyr::filter(legal == 1)
   format_table_row(
-    label, format_count(nrow(applications)), format_count(sum(applications$phone_call)),
+    label,
+    format_count(nrow(applications)),
+    format_count(sum(applications$phone_call)),
     format_estimate(100 * mean(applications$phone_call)),
-    paste0(sum(p0$phone_call), " / ", nrow(p0)), paste0(sum(p1$phone_call), " / ", nrow(p1))
+    calls_per_arm(applications, 0L),
+    calls_per_arm(applications, 1L)
   )
 }
 
-type_row <- function(label, val) {
-  format_table_row(
-    paste0("\\quad ", label), "", format_count(sum(phone_base$call_type == val, na.rm = TRUE)), "",
-    "", ""
-  )
-}
+call_reasons <- c(
+  clarify = "Clarify what is sought",
+  why_filed = "Ask why the filer applied",
+  answer_by_phone = "Give an answer by phone",
+  confirm_receipt = "Confirm a reply arrived"
+)
+recorded_calls <- dplyr::filter(phone_base, phone_call == 1L)
+stopifnot(all(recorded_calls$call_type %in% names(call_reasons)))
+
+reason_rows <- purrr::imap_chr(call_reasons, \(label, code) {
+  count <- sum(recorded_calls$call_type == code)
+  format_table_row(paste0("\\quad ", label), "", format_count(count), "", "", "")
+})
 
 body <- c(
   format_table_panel("Panel A. By state", 6),
@@ -104,10 +116,7 @@ body <- c(
   "\\midrule",
   call_row(phone_base, "All"),
   format_table_panel("Panel B. Why the office called", 6),
-  type_row("Clarify what is sought", "clarify"),
-  type_row("Ask why the filer applied", "why_filed"),
-  type_row("Give an answer by phone", "answer_by_phone"),
-  type_row("Confirm a reply arrived", "confirm_receipt")
+  reason_rows
 )
 
 header <- paste(
@@ -119,11 +128,13 @@ header <- paste(
 save_table(
   "tab_calls",
   "Office phone calls to the filer, RA2 and RA4 filings only",
-  sprintf(paste0(
-    "Only RA2 and RA4 could receive calls, so other filings are excluded and ",
-    "calls never enter response rates. Taken from RA notes up to %s, so ",
-    "possibly undercounted. The Act requires no reason from the applicant ",
-    "(s.6(2))."
-  ), format(as_of, "%d %B")),
+  sprintf(
+    paste0(
+      "Only RA2 and RA4 could receive calls. Each filing counts once. ",
+      "The notes available on %s include %d calls without dates and may omit other calls. ",
+      "Calls do not count toward response rates."
+    ),
+    format(as_of, "%d %B"), sum(is.na(recorded_calls$call_date))
+  ),
   "lrrrrr", header, body
 )

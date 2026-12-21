@@ -121,3 +121,23 @@ testthat::test_that("the citation panel counts mixed citations and letters prece
   testthat::expect_equal(counts("Sections 2(f) or 7(9)"), c(12, 8, 20))
   testthat::expect_equal(counts("None cited"), c(46, 127, 173))
 })
+
+testthat::test_that("call totals use the call log and only filings by RA2 and RA4", {
+  calls <- read.csv(project_file("data", "hand", "phone_calls.csv"))
+  calls <- subset(calls, call_date == "" | call_date <= as.character(as_of))
+  filings <- subset(applications, filed == 1 & assigned_ra %in% c("RA2", "RA4"))
+  testthat::expect_true(all(calls$app_id %in% filings$app_id))
+
+  rows <- readLines(project_file("tabs", "tab_calls.tex"))
+  total <- rows[startsWith(rows, "All & ")]
+  values <- scan(text = gsub("[^0-9.]+", " ", total), quiet = TRUE)
+  by_letter <- function(letter) {
+    ids <- filings$app_id[filings$treatment == letter]
+    c(sum(ids %in% calls$app_id), length(ids))
+  }
+  called <- length(unique(calls$app_id))
+  testthat::expect_equal(values, c(
+    nrow(filings), called, round(100 * called / nrow(filings), 1),
+    by_letter("plain"), by_letter("legal_salience")
+  ))
+})
