@@ -518,3 +518,37 @@ parse_status_page <- function(text) {
   }
   out
 }
+
+read_status_document <- function(path) {
+  extract_text <- function(command, args) {
+    lines <- system2(command, args, stdout = TRUE, stderr = FALSE)
+    if (!is.null(attr(lines, "status"))) stop(command, " failed while reading a status document")
+    paste(lines, collapse = "\n")
+  }
+
+  # Sparse-text mode picks up isolated portal badges and timestamps.
+  read_image <- function(image_path) {
+    extract_text("tesseract", c(shQuote(image_path), "stdout", "--dpi", "300", "--psm", "11"))
+  }
+
+  if (tolower(tools::file_ext(path)) != "pdf") {
+    return(parse_status_page(read_image(path)))
+  }
+
+  # A searchable header can accompany a scanned decision. Length alone tells us little.
+  text <- extract_text("pdftotext", c("-layout", shQuote(path), "-"))
+  result <- parse_status_page(text)
+  if (result$status != "unread") return(result)
+
+  image_dir <- tempfile("status-")
+  dir.create(image_dir, mode = "0700")
+  on.exit(unlink(image_dir, recursive = TRUE), add = TRUE)
+  prefix <- file.path(image_dir, "page")
+  args <- c("-r", "200", "-png", shQuote(path), shQuote(prefix))
+  exit_code <- system2("pdftoppm", args)
+  images <- list.files(image_dir, pattern = "[.]png$", full.names = TRUE)
+  if (exit_code != 0 || !length(images)) stop("Could not render status PDF")
+
+  page_text <- purrr::map_chr(images, read_image)
+  parse_status_page(paste(page_text, collapse = "\n"))
+}
