@@ -48,3 +48,52 @@ code_function <- function(x) {
     TRUE ~ "Finance, industry and other"
   )
 }
+
+apply_decisions <- function(replies, decisions) {
+  fields <- c(
+    "response_date", "disposition", "granularity", "q3_sec25",
+    "fee_inr", "clause_cited", "medium", "supplied_by_email"
+  )
+  if (anyDuplicated(replies$app_id)) stop("Duplicate reply before adjudication")
+  if (!all(decisions$field %in% fields)) stop("Unknown field in coding decisions")
+  if (!all(decisions$app_id %in% replies$app_id)) stop("Unknown application in coding decisions")
+
+  # A review or recovered document can revise the initial disagreement ruling.
+  # Two reviews of the same field need an explicit resolution.
+  decisions <- decisions |>
+    dplyr::mutate(review = round != "disagreement")
+  if (anyNA(decisions$review) || anyDuplicated(decisions[c("app_id", "field", "review")])) {
+    stop("Duplicate or missing decision stage for an application and field")
+  }
+  decisions <- decisions |>
+    dplyr::arrange(dplyr::desc(review)) |>
+    dplyr::distinct(app_id, field, .keep_all = TRUE) |>
+    # When no printed date is legible, keep the recorded arrival date.
+    dplyr::filter(field != "response_date" | !is.na(value))
+
+  for (column in unique(decisions$field)) {
+    updates <- decisions[decisions$field == column, ]
+    rows <- match(updates$app_id, replies$app_id)
+    replies[[column]][rows] <- updates$value
+  }
+  replies
+}
+
+summarize_later_replies <- function(replies) {
+  # The first reply sets the date. The first office supplying information sets the content.
+  replies |>
+    dplyr::arrange(app_id, response_date) |>
+    dplyr::group_by(app_id) |>
+    dplyr::mutate(
+      date_later_reply = dplyr::first(response_date),
+      supplied = disposition %in% c("full", "partial")
+    ) |>
+    dplyr::slice_max(as.integer(supplied), n = 1, with_ties = FALSE) |>
+    dplyr::ungroup() |>
+    dplyr::transmute(
+      app_id, date_later_reply,
+      date_later_info = dplyr::if_else(supplied, response_date, as.Date(NA)),
+      later_disposition = disposition, later_granularity = granularity,
+      later_q3 = q3_sec25, later_clause = clause_cited
+    )
+}

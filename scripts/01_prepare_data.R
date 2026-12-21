@@ -22,14 +22,7 @@ coded <- dplyr::bind_rows(
     dplyr::filter(!app_id %in% coded$app_id) |>
     dplyr::select(app_id, response_date, disposition, granularity, q3_sec25, fee_inr, clause_cited)
 )
-## A letter with no legible date keeps the first-pass date, which came from its arrival: a reply
-## with an unclear date is still a reply
-for (i in seq_len(nrow(adjudicated))) {
-  field <- adjudicated$field[i]
-  value <- adjudicated$value[i]
-  if (field == "response_date" && is.na(value)) next
-  coded[[field]][coded$app_id == adjudicated$app_id[i]] <- value
-}
+coded <- apply_decisions(coded, adjudicated)
 
 ## A file that turned out to hold no reply from the office is not a coded reply
 not_replies <- corrections |>
@@ -130,23 +123,8 @@ coded_clean <- coded |>
 ## earliest from any office, and it supplied information if any office did. The coded reply above is
 ## the first office's; later replies from other offices are in data/hand/later_replies.csv.
 later <- read_character_csv("hand", "later_replies.csv") |>
-  dplyr::mutate(response_date = to_date(response_date)) |>
-  dplyr::arrange(app_id, response_date)
-later_by_app <- later |>
-  dplyr::group_by(app_id) |>
-  dplyr::summarise(
-    date_later_reply = min(response_date),
-    date_later_info = suppressWarnings(min(response_date[disposition %in% c("full", "partial")])),
-    ## The content of the first reply that supplied information, else of the first reply
-    pick = list(dplyr::coalesce(which(disposition %in% c("full", "partial"))[1], 1L)),
-    later_disposition = disposition[pick[[1]]],
-    later_granularity = granularity[pick[[1]]],
-    later_q3 = q3_sec25[pick[[1]]],
-    later_clause = dplyr::first(clause_cited),
-    .groups = "drop"
-  ) |>
-  dplyr::mutate(date_later_info = dplyr::if_else(is.infinite(date_later_info), as.Date(NA), date_later_info)) |>
-  dplyr::select(-pick)
+  dplyr::mutate(response_date = to_date(response_date))
+later_by_app <- summarize_later_replies(later)
 
 # Merge ----
 rti <- assignments |>
