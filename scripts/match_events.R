@@ -39,20 +39,10 @@ links$app_id <- rep("", nrow(emails))
 links$method <- rep("", nrow(emails))
 links$confidence <- rep("", nrow(emails))
 
-reg_index <- new.env(parent = emptyenv())
-set_reg <- function(reg, aid) {
-  if (nzchar(reg) && !exists(reg, envir = reg_index, inherits = FALSE)) {
-    assign(reg, aid, envir = reg_index)
-  }
+registrations <- new.env(parent = emptyenv())
+for (i in which(register$real_reg)) {
+  add_registration(registrations, register$reg_no[i], register$app_id[i])
 }
-get_reg <- function(reg) {
-  if (nzchar(reg) && exists(reg, envir = reg_index, inherits = FALSE)) {
-    get(reg, envir = reg_index)
-  } else {
-    ""
-  }
-}
-for (i in seq_len(nrow(register))) set_reg(register$reg_no[i], register$app_id[i])
 
 pio_index <- new.env(parent = emptyenv())
 add_pio <- function(email, aid) {
@@ -75,15 +65,15 @@ assign_event <- function(i, aid, how, conf) {
   links$confidence[i] <- conf
 }
 
-reg_by_app <- setNames(register$reg_no, register$app_id)
+recorded_ids <- register$app_id[register$has_reg]
 person_by_app <- setNames(register$person, register$app_id)
 people <- unique(register$person)
 
 # 1. Acknowledgments: registration number, else the authority name the portal printed ----
 for (i in which(emails$kind == "filing_ack")) {
   f <- emails$fields[[i]]
-  reg <- dplyr::coalesce(f$reg_no, "")
-  hit <- get_reg(reg)
+  reg <- dplyr::coalesce(f[["reg_no"]], "")
+  hit <- match_registration(registrations, reg)
   if (nzchar(hit)) {
     assign_event(i, hit, "reg_no", "high")
   } else {
@@ -93,11 +83,12 @@ for (i in which(emails$kind == "filing_ack")) {
     filer <- stringr::str_to_lower(dplyr::coalesce(f$filer_name, ""))
     named <- function(p) nzchar(filer) && stringr::str_detect(filer, stringr::fixed(p))
     person <- people[vapply(stringr::str_to_lower(people), named, TRUE)]
-    if (length(person) > 0) {
-      mine <- pool |> dplyr::filter(dplyr::coalesce(person_by_app[app_id], "") == person[1])
+    if (length(person) == 1L) {
+      mine <- pool |> dplyr::filter(dplyr::coalesce(person_by_app[app_id], "") == person)
       if (nrow(mine) > 0) pool <- mine
     }
-    open_rows <- pool |> dplyr::filter(!nzchar(dplyr::coalesce(reg_by_app[app_id], "")))
+    # A failure note is an entry, but cannot identify an application by number.
+    open_rows <- pool |> dplyr::filter(!app_id %in% recorded_ids)
     if (nrow(open_rows) > 0) pool <- open_rows
     target <- normalize_name(f$authority)
     scores <- vapply(normalize_name(pool$office_name), \(o) compute_name_similarity(target, o), 0)
@@ -108,7 +99,7 @@ for (i in which(emails$kind == "filing_ack")) {
     }
   }
   if (nzchar(links$app_id[i])) {
-    set_reg(reg, links$app_id[i])
+    add_registration(registrations, reg, links$app_id[i])
     add_pio(dplyr::coalesce(f$pio_email, ""), links$app_id[i])
   }
 }
@@ -116,10 +107,10 @@ for (i in which(emails$kind == "filing_ack")) {
 # 2. Transfers carry the old and new registration numbers ----
 for (i in which(emails$kind == "transferred")) {
   f <- emails$fields[[i]]
-  hit <- get_reg(dplyr::coalesce(f$reg_no, ""))
+  hit <- match_registration(registrations, f[["reg_no"]])
   if (nzchar(hit)) {
     assign_event(i, hit, "reg_no", "high")
-    for (new_reg in unlist(f$new_reg_nos)) set_reg(new_reg, hit)
+    for (new_reg in unlist(f$new_reg_nos)) add_registration(registrations, new_reg, hit)
   }
 }
 
@@ -130,9 +121,9 @@ status_kinds <- c(
 )
 for (i in which(emails$kind %in% status_kinds & !nzchar(links$app_id))) {
   f <- emails$fields[[i]]
-  hits <- vapply(c(dplyr::coalesce(f$reg_no, ""), unlist(f$reg_nos)), get_reg, "")
-  hits <- hits[nzchar(hits)]
-  if (length(hits) > 0) assign_event(i, hits[[1]], "reg_no", "high")
+  numbers <- c(f[["reg_no"]], unlist(f$reg_nos))
+  app_id <- match_registration(registrations, numbers)
+  if (nzchar(app_id)) assign_event(i, app_id, "reg_no", "high")
 }
 
 # 4. Telangana acknowledgments carry no number: match on the filing time the RA recorded ----
@@ -153,7 +144,7 @@ for (i in which(emails$kind == "filing_ack_tg")) {
 # 5. Mail from people and offices ----
 filed_info <- list()
 for (i in seq_len(nrow(register))) {
-  if (nzchar(register$reg_no[i])) {
+  if (register$real_reg[i]) {
     aid <- register$app_id[i]
     office <- assignments$office_name[match(aid, assignments$app_id)]
     filed_info[[aid]] <- list(
@@ -174,11 +165,10 @@ for (i in which(emails$kind == "filing_ack" & nzchar(links$app_id))) {
 for (i in which(emails$kind %in% c("pio_email", "sent_by_us") & !nzchar(links$app_id))) {
   f <- emails$fields[[i]]
   attachment_texts <- purrr::map_chr(emails$attachments[[i]], read_attachment)
-  regs <- c(unlist(f$reg_nos), unlist(purrr::map(attachment_texts, extract_registration_numbers)))
-  hits <- vapply(as.character(regs), get_reg, "")
-  hits <- hits[nzchar(hits)]
-  if (length(hits) > 0) {
-    assign_event(i, hits[[1]], "reg_no_in_text", "high")
+  numbers <- c(unlist(f$reg_nos), unlist(purrr::map(attachment_texts, extract_registration_numbers)))
+  app_id <- match_registration(registrations, numbers)
+  if (nzchar(app_id)) {
+    assign_event(i, app_id, "reg_no_in_text", "high")
     next
   }
   cands <- get_pio(emails$sender[i])

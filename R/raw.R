@@ -343,6 +343,25 @@ state_hints <- c(
   DL = "\\bdelhi\\b"
 )
 
+# A transfer can give one application several numbers, but each number must identify one application.
+add_registration <- function(index, number, app_id) {
+  if (is.na(number) || !nzchar(number)) return(invisible(NULL))
+  existing <- index[[number]]
+  if (!is.null(existing) && existing != app_id) {
+    stop("One registration number identifies both ", existing, " and ", app_id)
+  }
+  index[[number]] <- app_id
+}
+
+match_registration <- function(index, numbers) {
+  numbers <- unique(numbers[!is.na(numbers) & nzchar(numbers)])
+  matches <- unique(unlist(lapply(numbers, function(number) index[[number]]), use.names = FALSE))
+  if (length(matches) > 1L) {
+    stop("Message cites multiple applications: ", paste(sort(matches), collapse = ", "))
+  }
+  if (length(matches)) matches else ""
+}
+
 ## Last-resort match for a letter quoting neither a registration number nor a known PIO address:
 ## the office's distinctive words plus the filing date the letter cites. Low confidence.
 match_office_and_date <- function(blob, info, stop_words = match_stop_words, restrict = character()) {
