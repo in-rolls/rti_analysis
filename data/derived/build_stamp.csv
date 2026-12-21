@@ -2,14 +2,14 @@ item,value
 raw_freeze,raw_snapshots/2026-12-02
 as_of,2026-12-02
 data/raw_manifest.csv,70e6fdd10acdba6fa41a41fbac912a1c
-data/hand/match_fixes.csv,9b5ca3142d2d11c3867665969daf3933
+data/hand/match_fixes.csv,44d0dfbfa97a0725f96f69e34366fb82
 data/hand/event_kinds.csv,bd28d1513a49103efeb110ced0870b18
 data/hand/status_page_reads.csv,013a7a635d7d5e1c50a04d694784df40
 data/hand/misfiled_replies.csv,447589b9d5b5ee54e8e1c9b88fc7b39c
 data/upstream.csv,f43dba554f9a2b958f0a2703fad00585
-data/derived/events.csv,e9b9bbb5f53b27b091ffe75f5337fa1a
+data/derived/events.csv,b9f44d1a70158dfbf14567ea4e03588b
 data/derived/status_pages.csv,fd7a8773332ff45547761b99f80acb7d
-data/derived/status.csv,e9035ecf46428b8776671fd65a2bb3f2
+data/derived/status.csv,7a75e8cb139cedb81129debcf69dc5d4
 data/derived/email_audit.csv,14f0811a83c0f869db1ae979859f4f4f
 data/derived/ra_filings.csv,b8af5e754bce082346424d368b916816
 data/derived/tn_frame_tiers.csv,38788bc9c71d8636e8a17f12ae101808

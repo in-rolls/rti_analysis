@@ -141,6 +141,16 @@ The matcher verifies each attachment against the manifest before using cached te
 
 The previous reader stopped OCR after three pages. Reading the full documents changed how two messages were matched. DL-009 now matches by registration number. For TN-173, Codex matched the September 3 letter using the office, the August 29 filing date, and the fee for 416 pages. The evidence is in `data/hand/match_fixes.csv`. The main outcomes are unchanged. The sensitivity analysis that excludes low-confidence matches now counts TN-173 as a response.
 
+### Matching checks for the December 2 snapshot
+
+The register contains 994 registration numbers and five notes in the number column. A note marks a row as filled in but cannot identify an application. A transfer can give the same application several numbers. The matcher stops if one number identifies two applications or if an unreviewed message cites numbers from different applications. Reviewed links take precedence, with `match_fixes.csv` superseding the frozen overrides.
+
+The audit at `70b7f4d` varied one matching rule at a time while keeping reviewed links fixed.
+
+- **Telangana.** The matcher takes acknowledgments in chronological order and uses a filing at most 180 seconds away. If several qualify, the nearest must beat the next by more than 60 seconds. Reversing the order changed nine message links across five applications. All 121 matched applications retained the same filing dates. A 120-second window lost TG-222. A 240-second window retained all 121. Changing the required lead to 30 or 90 seconds did not change any links.
+- **Office names.** Increasing the required score lead from 0.25 to 0.35 dropped four links (KA-041, KA-077, TN-926, DL-042). Raising minimum word overlap from 50% to 60% moved KA-077 to TN-456. The letter names Kolar and cites the October 4 filing date, supporting KA-077. We kept the thresholds unchanged.
+- **One correction.** Social welfare in the sender information suggested DL-042, but the November 27 letter came from SARTHI in Pune and cited MH-036's September 30 filing. Codex recorded the match in `match_fixes.csv`. DL-042 has a separate October postal reply. Both applications keep their original response dates.
+
 ## A new data date
 
 1. Update `raw_freeze` and `as_of` in `scripts/00_config.R`.

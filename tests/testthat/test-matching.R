@@ -27,3 +27,10 @@ testthat::test_that("reviewed matches must uniquely link known messages to issue
   testthat::expect_error(check(transform(review, app_id = "TN-999")), "unknown application")
   testthat::expect_error(check(transform(review, message_id = "missing")), "missing from email")
 })
+
+testthat::test_that("the Pune social justice letter stays separate from Delhi's postal reply", {
+  events <- read.csv(file.path(root, "data", "derived", "events.csv"), colClasses = "character")
+  letter <- events[events$msg_id == "1a21d124abed45ed", ]
+  testthat::expect_equal(letter$app_id, "MH-036")
+  testthat::expect_equal(letter$method, "audit_fix")
+})

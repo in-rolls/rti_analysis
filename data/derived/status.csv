@@ -40,7 +40,7 @@ DL-038,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,1,1,0,FALSE,,TRUE,1,2026-1
 DL-039,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,2026-11-04,,2026-11-04,pio_email,reg_no_in_text,high,2026-11-04,,2,1,0,FALSE,,TRUE,1,2026-10-26,RA sheet,2026-11-04,2026-11-04
 DL-040,DL,RA2_RA4,number,2026-09-30,,,,,,,,,,,2026-10-09,,2026-10-09,pio_email,reg_no_in_text,high,2026-10-09,,2,1,0,FALSE,,TRUE,1,2026-09-30,RA sheet,2026-10-09,2026-10-09
 DL-041,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,1,1,0,FALSE,,TRUE,1,2026-10-26,RA sheet,,
-DL-042,DL,RA2_RA4,number,2026-10-01,,,,,,,,,,,2026-11-27,,2026-11-27,pio_email,office_and_date,low,,,2,0,0,FALSE,,TRUE,1,2026-10-01,RA sheet,2026-11-27,
+DL-042,DL,RA2_RA4,number,2026-10-01,,,,,,,,,,,,,,,,,,,2,0,0,FALSE,,TRUE,1,2026-10-01,RA sheet,,
 DL-043,DL,RA2_RA4,number,2026-10-01,,,,,,,,,2026-10-06,,,,,,,,,,0,0,1,FALSE,2026-10-06,TRUE,1,2026-10-01,RA sheet,2026-10-06,2026-10-06
 DL-044,DL,RA1_RA3,number,2026-10-26,,,,,,,,,,,,,,,,,,,0,1,1,FALSE,,TRUE,1,2026-10-26,RA sheet,,
 KA-001,KA,RA2_RA4,number,2026-09-11,,2026-09-11,reg_no,,,,,,,,,,,,,,,,0,1,1,FALSE,,TRUE,1,2026-09-11,portal acknowledgment,,
