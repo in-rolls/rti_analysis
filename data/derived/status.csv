@@ -837,7 +837,7 @@ TN-169,TN,RA1_RA3,number,2026-08-31,,2026-08-31,reg_no,,,,,,,,,,,,,,,,0,1,0,FALS
 TN-170,TN,RA1_RA3,number,2026-08-31,,2026-08-31,reg_no,,,,,,,,,,,,,,,,0,1,0,FALSE,,TRUE,1,2026-08-31,portal acknowledgment,,
 TN-171,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,FALSE,,FALSE,0,,,,
 TN-172,TN,RA2_RA4,number,2026-08-29,,2026-08-29,reg_no,,,,,,,,,,,,,,,,0,1,0,FALSE,,TRUE,1,2026-08-29,portal acknowledgment,,
-TN-173,TN,RA2_RA4,number,2026-08-29,2026-09-03,2026-08-29,reg_no,,,,,,,,2026-09-03,,2026-09-03,pio_email,office_and_date,low,,,1,1,0,FALSE,,TRUE,1,2026-08-29,portal acknowledgment,2026-09-03,2026-09-03
+TN-173,TN,RA2_RA4,number,2026-08-29,2026-09-03,2026-08-29,reg_no,,,,,,,,2026-09-03,,2026-09-03,pio_email,audit_fix,manual,2026-09-03,,1,1,0,FALSE,,TRUE,1,2026-08-29,portal acknowledgment,2026-09-03,2026-09-03
 TN-174,TN,RA1_RA3,number,2026-09-01,,,,,,,,,,,,,,,,,,,0,1,0,FALSE,,TRUE,1,2026-09-01,RA sheet,,
 TN-175,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,FALSE,,FALSE,0,,,,
 TN-176,TN,RA1_RA3,empty,,,,,,,,,,,,,,,,,,,,0,0,0,FALSE,,FALSE,0,,,,

@@ -135,6 +135,12 @@ An audit against a full download of the Drive folder on 3 December found the arc
 - **Status page names.** The page name written into `data/derived/status_pages.csv` is the file name in the portable form used for path keys, keeping its case, so both Drive clients write the same derived file. None of the 319 pages pinned on 2 December changes name.
 - **TN-926's route.** Portal pages saved on 3 December show Transport sending the application to Home on 21 October, then Home and Transport passing it back and forth four more times on 17 and 24 November, each under a new number. None shows the Collector. TNSTC Coimbatore's letter says the petition came from the District Collector's office on 23 October, so its reply stays TN-926's reply, and the note in `data/hand/later_replies.csv` says the Collector step rests on that letter. No day-30 count changes: the reply came on day 35.
 
+### Email attachments in the December 2 snapshot
+
+The matcher verifies each attachment against the manifest before using cached text. For PDFs, it reads the embedded text on each page and uses English OCR for pages with fewer than 50 nonspace characters. That cutoff is a heuristic. A page with a long searchable header can still hide a scanned body. The matcher skips the contents of the Word and ZIP attachments. A cache entry is keyed by the PDF checksum so an earlier download with the same name cannot supply its text.
+
+The previous reader stopped OCR after three pages. Reading the full documents changed how two messages were matched. DL-009 now matches by registration number. For TN-173, Codex matched the September 3 letter using the office, the August 29 filing date, and the fee for 416 pages. The evidence is in `data/hand/match_fixes.csv`. The main outcomes are unchanged. The sensitivity analysis that excludes low-confidence matches now counts TN-173 as a response.
+
 ## A new data date
 
 1. Update `raw_freeze` and `as_of` in `scripts/00_config.R`.
