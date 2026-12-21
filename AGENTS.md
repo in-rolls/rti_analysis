@@ -36,7 +36,7 @@ make check        # analysis, paper, tests, lint, privacy
 
 8. **Write the check so it can fail, and show that it fails.** For a new assertion or test, break the input on purpose once and confirm the check catches it. *Why:* the old checks passed with stale derived data; the build-stamp test now edits the freeze, the manifest and a derived file one at a time.
 
-9. **Numbers in prose are generated.** The README comes from `docs/README.md.in` and the paper's numbers from `tabs/macros.tex`, both written by `scripts/08_write_paper_values.R`. Never type a result into prose. After changing data, search the docs for every number it feeds.
+9. **Numbers in prose are generated.** The README comes from `docs/README.md.in` and the paper's numbers from `tabs/macros.tex`, both written by `scripts/09_write_paper_values.R`. Never type a result into prose. After changing data, search the docs for every number it feeds.
 
 10. **Say who coded what.** Model coding is labeled as such. A single reading is marked single-coded until the blind second pass and the adjudication are done. Agreement between two model passes is not accuracy; no person has yet checked the codes. Never describe model-coded results as validated. Every row in `data/hand/`, and every row of the tracker's `overrides.csv`, records who made it: a named person, or the agent and the session it ran in. *Why:* 44 of the 45 overrides can be traced to the agent session that wrote them. KA-150's, which makes KA-150 count as filed, cannot, so a correct entry has no author on record.
 

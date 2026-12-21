@@ -9,10 +9,10 @@ The frozen October 29, 2026 derived data reproduce the headline response counts 
 | Recorded response within 30 days | Filed applications at least 30 days old, by state | `scripts/03_summarize_responses.R`, `response_by_state.csv` | Realized sample, mixed arms; missing portal events can appear as zero |
 | Information within 30 days | Same mature sample; full or partial coded reply by horizon | Same | Documented information, not complete ascertainment |
 | Tamil Nadu standardization | Mature sample's tier rates, weighted by frame tier shares | Same | Adjusts tier composition only, not department selection or filing |
-| Legal-salience contrast | Mature observations retained by block-FE model | `scripts/05_estimate_effects.R`, `main_effects.csv` | Interim within-block contrast, conditional on eligibility and ascertainment assumptions |
-| Coding agreement | Replies coded twice, not the mature filing sample | `scripts/07_audit_data.R`, `coding_agreement.csv` | Agreement between model coding passes, not human validation |
+| Legal-salience contrast | Mature observations retained by block-FE model | `scripts/06_estimate_effects.R`, `main_effects.csv` | Interim within-block contrast, conditional on eligibility and ascertainment assumptions |
+| Coding agreement | Replies coded twice, not the mature filing sample | `scripts/08_audit_data.R`, `coding_agreement.csv` | Agreement between model coding passes, not human validation |
 
-R writes computed manuscript values to `tabs/macros.tex` in `scripts/08_write_paper_values.R`. The editable manuscript reads those macros and the generated tables directly.
+R writes computed manuscript values to `tabs/macros.tex` in `scripts/09_write_paper_values.R`. The editable manuscript reads those macros and the generated tables directly.
 
 ## Verified calculations
 
