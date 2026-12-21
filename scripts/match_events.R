@@ -11,7 +11,13 @@ overrides <- readr::read_csv(file.path(freeze_dir, "overrides.csv"),
   col_types = readr::cols(.default = "c"), show_col_types = FALSE
 ) |>
   dplyr::filter(!is.na(message_id), nzchar(message_id)) |>
-  dplyr::mutate(application_id = stringr::str_to_upper(stringr::str_trim(application_id)))
+  dplyr::transmute(message_id, app_id = stringr::str_to_upper(stringr::str_trim(application_id)))
+fixes <- readr::read_csv(here::here("data", "hand", "match_fixes.csv"),
+  col_types = readr::cols(.default = "c"), show_col_types = FALSE
+)
+check_message_matches(overrides, emails$msg_id, assignments$app_id)
+check_message_matches(fixes, emails$msg_id, assignments$app_id)
+
 private_stop <- normalize_name(paste(readLines(file.path(freeze_dir, "stop_terms.txt"), warn = FALSE),
   collapse = " "
 ))
@@ -65,6 +71,10 @@ assign_event <- function(i, aid, how, conf) {
   links$confidence[i] <- conf
 }
 
+# A reviewed acknowledgment must inform subsequent matches. Audit fixes supersede Drive overrides.
+assign_event(match(overrides$message_id, emails$msg_id), overrides$app_id, "override", "manual")
+assign_event(match(fixes$message_id, emails$msg_id), fixes$app_id, "audit_fix", "manual")
+
 recorded_ids <- register$app_id[register$has_reg]
 person_by_app <- setNames(register$person, register$app_id)
 people <- unique(register$person)
@@ -73,10 +83,11 @@ people <- unique(register$person)
 for (i in which(emails$kind == "filing_ack")) {
   f <- emails$fields[[i]]
   reg <- dplyr::coalesce(f[["reg_no"]], "")
-  hit <- match_registration(registrations, reg)
-  if (nzchar(hit)) {
-    assign_event(i, hit, "reg_no", "high")
-  } else {
+  if (!nzchar(links$app_id[i])) {
+    hit <- match_registration(registrations, reg)
+    if (nzchar(hit)) assign_event(i, hit, "reg_no", "high")
+  }
+  if (!nzchar(links$app_id[i])) {
     st <- emails$portal_state[i]
     pool_states <- if (nzchar(st) && st != "CENTRAL") st else c("DL", "MH")
     pool <- assignments |> dplyr::filter(state %in% pool_states)
@@ -93,8 +104,9 @@ for (i in which(emails$kind == "filing_ack")) {
     target <- normalize_name(f$authority)
     scores <- vapply(normalize_name(pool$office_name), \(o) compute_name_similarity(target, o), 0)
     ord <- order(-scores)
-    clear_winner <- length(ord) == 1 || scores[ord[2]] < scores[ord[1]] - 0.05
-    if (length(ord) > 0 && scores[ord[1]] >= 0.9 && clear_winner) {
+    if (!length(ord)) next
+    clear_winner <- length(ord) == 1L || scores[ord[2]] < scores[ord[1]] - 0.05
+    if (scores[ord[1]] >= 0.9 && clear_winner) {
       assign_event(i, pool$app_id[ord[1]], "authority_name", "medium")
     }
   }
@@ -107,11 +119,12 @@ for (i in which(emails$kind == "filing_ack")) {
 # 2. Transfers carry the old and new registration numbers ----
 for (i in which(emails$kind == "transferred")) {
   f <- emails$fields[[i]]
-  hit <- match_registration(registrations, f[["reg_no"]])
-  if (nzchar(hit)) {
+  if (!nzchar(links$app_id[i])) {
+    hit <- match_registration(registrations, f[["reg_no"]])
+    if (!nzchar(hit)) next
     assign_event(i, hit, "reg_no", "high")
-    for (new_reg in unlist(f$new_reg_nos)) add_registration(registrations, new_reg, hit)
   }
+  for (new_reg in unlist(f$new_reg_nos)) add_registration(registrations, new_reg, links$app_id[i])
 }
 
 # 3. Portal status mail by registration number ----
@@ -128,8 +141,11 @@ for (i in which(emails$kind %in% status_kinds & !nzchar(links$app_id))) {
 
 # 4. Telangana acknowledgments carry no number: match on the filing time the RA recorded ----
 tg_rows <- register |> dplyr::filter(stringr::str_starts(app_id, "TG"), !is.na(sheet_filing_at))
-used <- character()
-for (i in which(emails$kind == "filing_ack_tg")) {
+# The earliest acknowledgment claims the filing first. Equal timestamps use the message ID.
+tg_ack <- emails$kind == "filing_ack_tg"
+used <- links$app_id[tg_ack & nzchar(links$app_id)]
+pending <- which(tg_ack & !nzchar(links$app_id))
+for (i in pending[order(emails$at[pending], emails$msg_id[pending])]) {
   open_tg <- tg_rows |> dplyr::filter(!app_id %in% used)
   if (nrow(open_tg) == 0) next
   gaps <- abs(as.numeric(difftime(open_tg$sheet_filing_at, emails$at[i], units = "secs")))
@@ -184,23 +200,6 @@ for (i in which(emails$kind %in% c("pio_email", "sent_by_us") & !nzchar(links$ap
   if (nzchar(guess)) assign_event(i, guess, "office_and_date", "low")
 }
 
-# 6. Hand overrides have the last word ----
-hit <- match(emails$msg_id, overrides$message_id)
-for (i in which(!is.na(hit))) {
-  assign_event(
-    i, overrides$application_id[hit[i]], "override",
-    "manual"
-  )
-}
-
-# 7. Fixes from reading unmatched mail during the data audit ----
-fixes <- readr::read_csv(here::here("data", "hand", "match_fixes.csv"),
-  col_types = readr::cols(.default = "c"), show_col_types = FALSE
-)
-hit <- match(emails$msg_id, fixes$message_id)
-for (i in which(!is.na(hit))) assign_event(i, fixes$app_id[hit[i]], "audit_fix", "manual")
-stopifnot(all(fixes$message_id %in% emails$msg_id))
-
 # Save ----
 matched <- emails |> dplyr::mutate(
   app_id = links$app_id, method = links$method, confidence = links$confidence
@@ -211,7 +210,7 @@ matched <- emails |> dplyr::mutate(
 event_kinds <- readr::read_csv(here::here("data", "hand", "event_kinds.csv"),
   col_types = readr::cols(.default = "c"), show_col_types = FALSE
 )
-stopifnot(all(event_kinds$message_id %in% matched$msg_id))
+stopifnot(!anyDuplicated(event_kinds$message_id), all(event_kinds$message_id %in% matched$msg_id))
 hit <- match(matched$msg_id, event_kinds$message_id)
 matched$kind[!is.na(hit)] <- event_kinds$kind[hit[!is.na(hit)]]
 readr::write_rds(matched, here::here("data", "private", "events_matched.rds"))

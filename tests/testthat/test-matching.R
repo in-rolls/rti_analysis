@@ -16,3 +16,14 @@ testthat::test_that("failed attempts do not displace repeat filings matched by o
   by_office <- events$kind == "filing_ack" & events$method == "authority_name"
   testthat::expect_true(all(c("KA-025", "KA-062") %in% events$app_id[by_office]))
 })
+
+testthat::test_that("reviewed matches must uniquely link known messages to issued applications", {
+  review <- data.frame(message_id = "message", app_id = "TN-001")
+  check <- function(rows) check_message_matches(rows, "message", c("TN-001", "TN-002"))
+  testthat::expect_invisible(check(review))
+  conflict <- transform(review, app_id = "TN-002")
+  testthat::expect_error(check(rbind(review, conflict)), "Duplicate message")
+  testthat::expect_error(check(rbind(conflict, review)), "Duplicate message")
+  testthat::expect_error(check(transform(review, app_id = "TN-999")), "unknown application")
+  testthat::expect_error(check(transform(review, message_id = "missing")), "missing from email")
+})

@@ -343,6 +343,13 @@ state_hints <- c(
   DL = "\\bdelhi\\b"
 )
 
+check_message_matches <- function(matches, message_ids, issued_ids) {
+  if (anyDuplicated(matches$message_id)) stop("Duplicate message ID in reviewed matches")
+  if (!all(matches$message_id %in% message_ids)) stop("Reviewed message missing from email snapshot")
+  if (!all(matches$app_id %in% issued_ids)) stop("Reviewed match refers to an unknown application")
+  invisible(matches)
+}
+
 # A transfer can give one application several numbers, but each number must identify one application.
 add_registration <- function(index, number, app_id) {
   if (is.na(number) || !nzchar(number)) return(invisible(NULL))
