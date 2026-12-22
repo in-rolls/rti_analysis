@@ -1,0 +1,208 @@
+app_id,earlier,item_rule,strict,changed,why,register_form,received,disposed_30,coverage_part,return_status
+TN-027,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,enclosure_missing
+TN-029,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,silent
+TN-048,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,silent
+TN-051,full,full,full,FALSE,item rule met,C,TRUE,TRUE,FALSE,not_held
+TN-052,partial,partial,partial,FALSE,30-day figure not readable; register covers part of the period or office; return referred elsewhere,C,TRUE,FALSE,TRUE,referred_elsewhere
+TN-055,partial,partial,partial,FALSE,received not readable; 30-day figure not readable; register covers part of the period or office,none,FALSE,FALSE,TRUE,supplied
+TN-057,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,not_held
+TN-083,partial,partial,partial,FALSE,received not readable; 30-day figure not readable; register covers part of the period or office,none,FALSE,FALSE,TRUE,supplied
+TN-084,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+TN-110,full,full,full,FALSE,item rule met,C,TRUE,TRUE,FALSE,supplied
+TN-115,partial,partial,partial,FALSE,return silent,A,TRUE,TRUE,FALSE,silent
+TN-137,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,payment_offered
+TN-146,full,full,full,FALSE,item rule met,C,TRUE,TRUE,FALSE,not_held
+TN-151,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,not_held
+TN-158,partial,partial,partial,FALSE,return silent,C,TRUE,TRUE,FALSE,silent
+TN-173,partial,partial,partial,FALSE,30-day figure not readable,B,TRUE,FALSE,FALSE,supplied
+TN-178,full,full,partial,FALSE,item rule met,B,TRUE,TRUE,FALSE,supplied
+TN-223,partial,partial,partial,FALSE,return transferred away,B,TRUE,TRUE,FALSE,transferred_away
+TN-232,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,payment_offered
+TN-233,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+TN-256,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+TN-260,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,silent
+TN-276,full,full,full,FALSE,item rule met,C,TRUE,TRUE,FALSE,supplied
+TN-281,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+TN-283,fee_pending,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,payment_offered
+TN-285,partial,partial,partial,FALSE,30-day figure not readable; return silent,A,TRUE,FALSE,FALSE,silent
+TN-306,partial,partial,partial,FALSE,return silent,C,TRUE,TRUE,FALSE,silent
+TN-307,partial,partial,partial,FALSE,30-day figure not readable; return silent,C,TRUE,FALSE,FALSE,silent
+TN-308,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,referred_elsewhere
+TN-339,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,supplied
+TN-368,full,full,full,FALSE,item rule met,C,TRUE,TRUE,FALSE,supplied
+TN-393,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+TN-394,partial,partial,partial,FALSE,30-day figure not readable; register covers part of the period or office,C,TRUE,FALSE,TRUE,supplied
+TN-395,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,silent
+TN-410,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,not_held
+TN-421,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+TN-424,partial,partial,partial,FALSE,received not readable; 30-day figure not readable; register covers part of the period or office,none,FALSE,FALSE,TRUE,supplied
+TN-451,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+TN-454,partial,partial,partial,FALSE,return reported zero,C,TRUE,TRUE,FALSE,reported_zero
+TN-465,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,not_held
+TN-489,partial,partial,partial,FALSE,received not readable; 30-day figure not readable; register covers part of the period or office,none,FALSE,FALSE,TRUE,supplied
+TN-492,partial,partial,partial,FALSE,received not readable; 30-day figure not readable; register covers part of the period or office,none,FALSE,FALSE,TRUE,supplied
+TN-528,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,supplied
+TN-574,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,not_held
+TN-626,full,partial,partial,TRUE,30-day figure not readable; register covers part of the period or office; return part year,A,TRUE,FALSE,TRUE,part_year
+TN-636,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+TN-646,returned,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+TN-650,partial,partial,partial,FALSE,return silent,A,TRUE,TRUE,FALSE,silent
+TN-660,partial,partial,partial,FALSE,return silent,A,TRUE,TRUE,FALSE,silent
+TN-663,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,supplied
+TN-668,partial,partial,partial,FALSE,30-day figure not readable; return part year,C,TRUE,FALSE,FALSE,part_year
+TN-681,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+TN-686,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,payment_offered
+TN-708,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,silent
+TN-714,full,partial,partial,TRUE,30-day figure not readable,A,TRUE,FALSE,FALSE,supplied
+TN-718,partial,partial,partial,FALSE,30-day figure not readable; return silent,A,TRUE,FALSE,FALSE,silent
+TN-719,partial,partial,partial,FALSE,return silent,C,TRUE,TRUE,FALSE,silent
+TN-741,partial,partial,partial,FALSE,return silent,C,TRUE,TRUE,FALSE,silent
+TN-781,partial,partial,partial,FALSE,return silent,A,TRUE,TRUE,FALSE,silent
+TN-851,partial,partial,partial,FALSE,30-day figure not readable; return silent,C,TRUE,FALSE,FALSE,silent
+TN-873,full,partial,partial,TRUE,register covers part of the period or office,A,TRUE,TRUE,TRUE,supplied
+TN-904,partial,partial,partial,FALSE,received not readable; 30-day figure not readable; register covers part of the period or office,none,FALSE,FALSE,TRUE,supplied
+TN-923,partial,partial,partial,FALSE,return silent,B,TRUE,TRUE,FALSE,silent
+TN-926,partial,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,transferred_away
+TN-928,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+TN-944,partial,partial,partial,FALSE,received not readable; 30-day figure not readable; register covers part of the period or office; return transferred away,C,FALSE,FALSE,TRUE,transferred_away
+TN-947,returned,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+TN-948,returned,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+TN-959,partial,partial,partial,FALSE,received not readable; 30-day figure not readable; return silent,C,FALSE,FALSE,FALSE,silent
+TN-961,not coded,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,payment_offered
+TN-963,partial,partial,partial,FALSE,return silent,A,TRUE,TRUE,FALSE,silent
+TN-975,full,full,full,FALSE,item rule met,C,TRUE,TRUE,FALSE,supplied
+TN-977,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,supplied
+TN-999,partial,partial,partial,FALSE,received not readable; 30-day figure not readable; register covers part of the period or office,none,FALSE,FALSE,TRUE,supplied
+TG-162,full,full,partial,FALSE,item rule met,B,TRUE,TRUE,FALSE,supplied
+TG-232,partial,partial,partial,FALSE,30-day figure not readable; register covers part of the period or office; return part year,B,TRUE,FALSE,TRUE,part_year
+KA-002,partial,partial,partial,FALSE,register covers part of the period or office,C,TRUE,TRUE,TRUE,supplied
+KA-003,partial,partial,partial,FALSE,return silent,A,TRUE,TRUE,FALSE,silent
+KA-005,returned,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+KA-006,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,enclosure_missing
+KA-007,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,enclosure_missing
+KA-008,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,supplied
+KA-009,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,supplied
+KA-013,returned,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+KA-015,partial,partial,partial,FALSE,register covers part of the period or office,C,TRUE,TRUE,TRUE,supplied
+KA-018,partial,partial,partial,FALSE,received not readable; 30-day figure not readable; register covers part of the period or office,none,FALSE,FALSE,TRUE,supplied
+KA-019,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,supplied
+KA-020,partial,partial,partial,FALSE,30-day figure not readable; return silent,A,TRUE,FALSE,FALSE,silent
+KA-021,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+KA-022,returned,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+KA-023,partial,partial,partial,FALSE,received not readable; 30-day figure not readable; register covers part of the period or office,none,FALSE,FALSE,TRUE,supplied
+KA-024,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,supplied
+KA-026,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,supplied
+KA-029,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,not_held
+KA-030,partial,full,full,TRUE,item rule met,C,TRUE,TRUE,FALSE,not_held
+KA-031,partial,partial,partial,FALSE,return enclosure missing,A,TRUE,TRUE,FALSE,enclosure_missing
+KA-032,partial,partial,partial,FALSE,return refused,C,TRUE,TRUE,FALSE,refused
+KA-033,partial,partial,partial,FALSE,return part year,B,TRUE,TRUE,FALSE,part_year
+KA-034,partial,partial,partial,FALSE,return enclosure missing,A,TRUE,TRUE,FALSE,enclosure_missing
+KA-035,partial,full,full,TRUE,item rule met,A,TRUE,TRUE,FALSE,not_held
+KA-040,returned,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,referred_elsewhere
+KA-041,full,partial,partial,TRUE,return part year,A,TRUE,TRUE,FALSE,part_year
+KA-043,full,full,full,FALSE,item rule met,C,TRUE,TRUE,FALSE,supplied
+KA-044,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,supplied
+KA-046,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,not_held
+KA-047,partial,partial,partial,FALSE,return silent,A,TRUE,TRUE,FALSE,silent
+KA-048,full,partial,partial,TRUE,return part year,A,TRUE,TRUE,FALSE,part_year
+KA-051,partial,partial,partial,FALSE,received not readable; 30-day figure not readable; register covers part of the period or office,none,FALSE,FALSE,TRUE,supplied
+KA-053,partial,partial,partial,FALSE,received not readable; 30-day figure not readable; register covers part of the period or office; return part year,none,FALSE,FALSE,TRUE,part_year
+KA-055,returned,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,referred_elsewhere
+KA-057,partial,partial,partial,FALSE,return refused,A,TRUE,TRUE,FALSE,refused
+KA-058,partial,partial,partial,FALSE,register covers part of the period or office; return silent,C,TRUE,TRUE,TRUE,silent
+KA-059,partial,partial,partial,FALSE,return silent,B,TRUE,TRUE,FALSE,silent
+KA-060,not coded,partial,partial,TRUE,return part year,B,TRUE,TRUE,FALSE,part_year
+KA-064,returned,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+KA-067,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,supplied
+KA-069,partial,partial,partial,FALSE,register covers part of the period or office; return part year,C,TRUE,TRUE,TRUE,part_year
+KA-073,partial,partial,partial,FALSE,return silent,A,TRUE,TRUE,FALSE,silent
+KA-074,full,partial,partial,TRUE,return part year,B,TRUE,TRUE,FALSE,part_year
+KA-075,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+KA-077,partial,partial,partial,FALSE,return silent,A,TRUE,TRUE,FALSE,silent
+KA-078,partial,partial,partial,FALSE,register covers part of the period or office,C,TRUE,TRUE,TRUE,supplied
+KA-081,returned,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,referred_elsewhere
+KA-083,returned,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,referred_elsewhere
+KA-084,returned,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,referred_elsewhere
+KA-088,partial,partial,partial,FALSE,register covers part of the period or office,C,TRUE,TRUE,TRUE,supplied
+KA-090,partial,partial,partial,FALSE,return silent,A,TRUE,TRUE,FALSE,silent
+KA-093,partial,partial,partial,FALSE,return silent,A,TRUE,TRUE,FALSE,silent
+KA-095,partial,partial,partial,FALSE,register covers part of the period or office,C,TRUE,TRUE,TRUE,supplied
+KA-102,partial,partial,partial,FALSE,30-day figure not readable; return silent,B,TRUE,FALSE,FALSE,silent
+KA-104,returned,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,silent
+KA-109,partial,partial,partial,FALSE,register covers part of the period or office; return silent,A,TRUE,TRUE,TRUE,silent
+KA-114,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,inspection_offered
+KA-115,returned,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+KA-117,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,inspection_offered
+KA-128,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+KA-137,partial,partial,partial,FALSE,30-day figure not readable; return silent,A,TRUE,FALSE,FALSE,silent
+KA-138,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+KA-140,partial,partial,partial,FALSE,register covers part of the period or office; return silent,A,TRUE,TRUE,TRUE,silent
+KA-147,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+KA-153,partial,partial,partial,FALSE,30-day figure not readable; return refused,A,TRUE,FALSE,FALSE,refused
+KA-154,partial,partial,partial,FALSE,received not readable; 30-day figure not readable; register covers part of the period or office,none,FALSE,FALSE,TRUE,supplied
+KA-161,partial,partial,partial,FALSE,return silent,A,TRUE,TRUE,FALSE,silent
+KA-177,partial,partial,partial,FALSE,received not readable; 30-day figure not readable; register covers part of the period or office,none,FALSE,FALSE,TRUE,supplied
+KA-178,partial,partial,partial,FALSE,register covers part of the period or office,B,TRUE,TRUE,TRUE,supplied
+DL-002,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,silent
+DL-005,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+DL-006,partial,partial,partial,FALSE,return silent,A,TRUE,TRUE,FALSE,silent
+DL-007,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+DL-009,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,supplied
+DL-010,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,payment_offered
+DL-013,partial,partial,partial,FALSE,30-day figure not readable; return refused,C,TRUE,FALSE,FALSE,refused
+DL-014,partial,partial,partial,FALSE,30-day figure not readable; return silent,B,TRUE,FALSE,FALSE,silent
+DL-015,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,silent
+DL-016,partial,partial,partial,FALSE,30-day figure not readable; return silent,B,TRUE,FALSE,FALSE,silent
+DL-017,full,full,partial,FALSE,item rule met,C,TRUE,TRUE,FALSE,not_held
+DL-018,full,partial,partial,TRUE,30-day figure not readable,C,TRUE,FALSE,FALSE,not_held
+DL-019,full,full,partial,FALSE,item rule met,B,TRUE,TRUE,FALSE,not_held
+DL-020,denied,none_sent,none_sent,TRUE,nothing sent,narrative,FALSE,FALSE,TRUE,silent
+DL-021,denied,partial,partial,TRUE,received not readable; 30-day figure not readable; return silent,narrative,FALSE,FALSE,FALSE,silent
+DL-022,full,partial,partial,TRUE,30-day figure not readable,C,TRUE,FALSE,FALSE,not_held
+DL-024,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,inspection_offered
+DL-025,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,inspection_offered
+DL-026,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+DL-027,partial,partial,partial,FALSE,30-day figure not readable; return referred elsewhere,C,TRUE,FALSE,FALSE,referred_elsewhere
+DL-030,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,enclosure_missing
+DL-031,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,inspection_offered
+DL-032,partial,full,full,TRUE,item rule met,A,TRUE,TRUE,FALSE,not_held
+DL-033,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,not_held
+DL-034,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,inspection_offered
+DL-035,partial,partial,partial,FALSE,received not readable; 30-day figure not readable; return part year,B,FALSE,FALSE,FALSE,part_year
+DL-037,partial,partial,partial,FALSE,return referred elsewhere,C,TRUE,TRUE,FALSE,referred_elsewhere
+DL-038,partial,partial,partial,FALSE,return silent,B,TRUE,TRUE,FALSE,silent
+DL-039,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,referred_elsewhere
+DL-040,partial,partial,partial,FALSE,register covers part of the period or office; return referred elsewhere,C,TRUE,TRUE,TRUE,referred_elsewhere
+DL-041,partial,partial,partial,FALSE,return silent,A,TRUE,TRUE,FALSE,silent
+DL-042,partial,partial,partial,FALSE,register covers part of the period or office; return referred elsewhere,C,TRUE,TRUE,TRUE,referred_elsewhere
+DL-043,returned,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+MH-003,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,silent
+MH-004,returned,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+MH-005,partial,full,partial,TRUE,item rule met,C,TRUE,TRUE,FALSE,not_held
+MH-008,partial,partial,partial,FALSE,30-day figure not readable,C,TRUE,FALSE,FALSE,supplied
+MH-011,partial,partial,partial,FALSE,30-day figure not readable; register covers part of the period or office,C,TRUE,FALSE,TRUE,supplied
+MH-013,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,supplied
+MH-014,partial,partial,partial,FALSE,return silent,C,TRUE,TRUE,FALSE,silent
+MH-015,partial,partial,partial,FALSE,30-day figure not readable; register covers part of the period or office; return silent,A,TRUE,FALSE,TRUE,silent
+MH-016,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,supplied
+MH-018,partial,partial,partial,FALSE,received not readable; 30-day figure not readable; register covers part of the period or office,C,FALSE,FALSE,TRUE,supplied
+MH-019,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,inspection_offered
+MH-022,full,partial,partial,TRUE,30-day figure not readable,A,TRUE,FALSE,FALSE,supplied
+MH-023,partial,partial,partial,FALSE,return enclosure missing,A,TRUE,TRUE,FALSE,enclosure_missing
+MH-024,not coded,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,enclosure_missing
+MH-025,denied,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+MH-029,partial,partial,partial,FALSE,30-day figure not readable; return silent,C,TRUE,FALSE,FALSE,silent
+MH-031,partial,partial,partial,FALSE,30-day figure not readable; return transferred away,A,TRUE,FALSE,FALSE,transferred_away
+MH-033,partial,partial,partial,FALSE,return silent,A,TRUE,TRUE,FALSE,silent
+MH-034,returned,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+MH-036,full,full,full,FALSE,item rule met,A,TRUE,TRUE,FALSE,supplied
+MH-040,partial,partial,partial,FALSE,received not readable; 30-day figure not readable; register covers part of the period or office,none,FALSE,FALSE,TRUE,supplied
+MH-041,returned,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,refused
+MH-042,partial,partial,partial,FALSE,return silent,A,TRUE,TRUE,FALSE,silent
+MH-045,not coded,partial,partial,TRUE,return silent,A,TRUE,TRUE,FALSE,silent
+MH-047,fee_pending,none_sent,none_sent,TRUE,nothing sent,none,FALSE,FALSE,TRUE,payment_offered
+MH-049,full,partial,partial,TRUE,30-day figure not readable; register covers part of the period or office,A,TRUE,FALSE,TRUE,supplied
+MH-053,partial,partial,partial,FALSE,register covers part of the period or office,A,TRUE,TRUE,TRUE,supplied
+MH-056,partial,partial,partial,FALSE,30-day figure not readable; register covers part of the period or office,C,TRUE,FALSE,TRUE,supplied
+MH-064,full,partial,partial,TRUE,register covers part of the period or office; return part year,A,TRUE,TRUE,TRUE,part_year

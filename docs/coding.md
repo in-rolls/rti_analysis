@@ -102,7 +102,7 @@ The application-level summary is computed from these by `R/items.R`. Codes are n
 | `not_in_entries` | Entries were supplied but this field is absent from them. The letter asked only for what is recorded |
 | `not_asked` | This letter version did not ask for it |
 
-`usable` is `stated` (the number is printed), `derivable` (it can be counted from legible, dated entries) or `no`. It is filled only on the five measures and the three breakdowns, and is `no` when the element was not sent. Other rows leave it blank. `coverage` on the register row is `full`, `part` (some months, some branches, or entries cut off) or `unknown`. It is left blank when no register content was sent, and then `form` is `none`.
+`usable` is `stated` (one number for the element is printed, and goes in `value`), `derivable` (it can be counted from legible, dated entries, or added up from numbers printed by month, quarter or office) or `no`. A phrase without a number, such as "disposed: within 30 days" or "yes", is `no`: a reply cannot count as full on a phrase. It is filled only on the five measures and the three breakdowns, and is `no` when the element was not sent. Other rows leave it blank. `coverage` on the register row is `full`, `part` (some months, some branches, or entries cut off) or `unknown`. It is left blank when no register content was sent, and then `form` is `none`.
 
 Rules settled on the worked examples:
 - **Counts by quarter** or by month are Format B. A single figure for the period is Format C.
@@ -111,6 +111,8 @@ Rules settled on the worked examples:
 - **"Not maintained in the form sought"** is `refused`, not `not_held`, because the letter accepted the register in whatever form the office keeps it. It matches `refusal_reasons.csv`, which counts it as a refusal (`not_held_in_form`). Elements covered by an accepted form the office did send are `fallback_used`. `not_held` is kept for an office that says the record itself does not exist.
 - **A portal remark that only reports or repeats a letter we have** (for example "information sent by post") is not a separate reply. The status page is linked to that letter's reply as `status_page`. A remark that adds something, such as a fee demand or information of its own, stays its own portal reply.
 - **A figure given only for a wider unit** (a whole department, when we wrote to one office in it) is `supplied` with `usable = no` for that measure.
+- **A refusal that offers inspection instead** (copies refused, the record open to inspection) is `inspection_offered`, not `refused`. The provision cited stays in `provision`, and `refusal_reasons.csv` keeps the ground. `refused` is kept for replies that offer nothing.
+- **A silent row cites the reply it is silent in:** the letter (or, without one, the email, status page or enclosure), its first page in `page`, and the pages read in the note. `not_asked` rows need no source.
 - **A transferee's reply** covers the transferee's own register. It is `coverage = full` when it covers that office and the whole period, and the summary records the office in `offices_covered`.
 
 ### Full and partial, derived from the items

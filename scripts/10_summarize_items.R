@@ -67,3 +67,55 @@ save_table(
   ),
   body
 )
+
+# Crosswalk: the earlier code against the item rule (Gaurav, 22 Dec) ----
+## One row per coded application, with what moved it; and a count table, earlier code by item rule.
+why_not_full <- function(r) {
+  reasons <- c(
+    if (!isTRUE(r$received)) "received not readable",
+    if (!isTRUE(r$disposed_30)) "30-day figure not readable",
+    if (isTRUE(r$coverage_part)) "register covers part of the period or office",
+    if (!isTRUE(r$return_ok)) paste0("return ", gsub("_", " ", r$return_status))
+  )
+  if (length(reasons) == 0) "" else paste(reasons, collapse = "; ")
+}
+crosswalk <- joined |>
+  dplyr::filter(!is.na(n_replies)) |>
+  dplyr::mutate(earlier = dplyr::coalesce(disposition, "not coded")) |>
+  dplyr::arrange(match(state, state_order), app_id)
+crosswalk$why <- purrr::map_chr(seq_len(nrow(crosswalk)), function(k) {
+  r <- as.list(crosswalk[k, ])
+  switch(r$disposition_items,
+    full = "item rule met",
+    none_sent = "nothing sent",
+    why_not_full(r)
+  )
+})
+readr::write_csv(
+  dplyr::select(
+    crosswalk, app_id, earlier,
+    item_rule = disposition_items, strict = disposition_strict,
+    why, register_form, received, disposed_30, coverage_part, return_status
+  ) |>
+    dplyr::mutate(changed = earlier != item_rule, .after = strict),
+  file.path(paths$tables, "items_crosswalk.csv")
+)
+earlier_levels <- c("full", "partial", "denied", "returned", "fee_pending", "not coded")
+new_levels <- c("full", "partial", "none_sent")
+cw <- table(factor(crosswalk$earlier, earlier_levels), factor(crosswalk$disposition_items, new_levels))
+cw_label <- c(old_label, "not coded" = "Not coded")
+save_table(
+  "tab_items_crosswalk", "Earlier codes against the item rule, applications with item rows",
+  paste(
+    "Rows: the earlier code, from the first reply. Columns: the item rule (full needs received and the 30-day",
+    "figure readable for the whole period and the return supplied or not held). Every application that changes,",
+    "and why, is in tabs/items\\_crosswalk.csv. Model-coded, not yet checked by a person."
+  ),
+  "lrrrr",
+  "Earlier code & Full & Partial & None sent & All \\\\",
+  c(
+    purrr::map_chr(earlier_levels, \(l) format_table_row(cw_label[[l]], format_count(c(cw[l, ], sum(cw[l, ]))))),
+    "\\addlinespace",
+    format_table_row("All", format_count(c(colSums(cw), sum(cw))))
+  )
+)
