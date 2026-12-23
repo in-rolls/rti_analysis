@@ -32,3 +32,23 @@ test_that("office caseload rows are valid, traceable and consistent with their e
   in_period <- table(ent$reply_id[ent$in_period == "yes"])
   expect_equal(as.integer(complete$received), as.integer(in_period[complete$reply_id]))
 })
+
+test_that("the adjudication's two values are the two passes' values", {
+  chr <- readr::cols(.default = "c")
+  dir <- here::here("data", "hand", "caseload_passes")
+  adj <- readr::read_csv(here::here("data", "hand", "caseload_adjudication.csv"), col_types = chr)
+  pass_a <- readr::read_csv(file.path(dir, "caseload_pass_a.csv"), col_types = chr)
+  pass_b <- readr::read_csv(file.path(dir, "caseload_pass_b.csv"), col_types = chr)
+  cl <- readr::read_csv(here::here("data", "hand", "office_caseload.csv"), col_types = chr)
+  value_of <- function(pass, id, field) {
+    v <- pass[[field]][match(id, pass$reply_id)]
+    if (length(v) == 0 || is.na(v)) "" else v
+  }
+  expect_setequal(pass_a$reply_id, cl$reply_id)
+  expect_true(all(pass_b$reply_id %in% pass_a$reply_id))
+  expect_setequal(pass_b$reply_id, cl$reply_id[cl$second_pass == "yes"])
+  for (i in seq_len(nrow(adj))) {
+    expect_identical(value_of(pass_a, adj$reply_id[i], adj$field[i]), dplyr::coalesce(adj$value_a[i], ""))
+    expect_identical(value_of(pass_b, adj$reply_id[i], adj$field[i]), dplyr::coalesce(adj$value_b[i], ""))
+  }
+})
