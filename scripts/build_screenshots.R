@@ -52,7 +52,7 @@ render_shot <- function(row) {
   width_pt <- pdftools::pdf_pagesize(path)$width[page]
   dpi <- min(100, max_px * 72 / width_pt)
   bmp <- pdftools::pdf_render_page(path, page = page, dpi = dpi, numeric = TRUE)
-  img <- (bmp[, , 1] + bmp[, , 2] + bmp[, , 3]) / 3 # grey, height x width, 0 to 1
+  img <- (bmp[, , 1] + bmp[, , 2] + bmp[, , 3]) / 3 # gray, height x width, 0 to 1
   h <- dim(img)[1]
   w <- dim(img)[2]
   for (b in boxes(row$redact)) {

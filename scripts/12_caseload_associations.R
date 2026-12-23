@@ -166,17 +166,17 @@ fig_kind <- main |>
   ) |>
   ggplot2::ggplot(ggplot2::aes(received + 1, kind)) +
   ggplot2::geom_point(
-    ggplot2::aes(colour = state, shape = level),
+    ggplot2::aes(color = state, shape = level),
     position = ggplot2::position_jitter(width = 0, height = 0.18, seed = seed), size = 1.8, alpha = 0.8
   ) +
   ggplot2::stat_summary(fun = stats::median, geom = "point", shape = 124, size = 6) +
   ggplot2::scale_x_log10(labels = scales::label_comma()) +
   ggplot2::labs(
     x = "Applications received, Aug 2025 to Jul 2026 (log scale)",
-    y = NULL, colour = NULL, shape = NULL
+    y = NULL, color = NULL, shape = NULL
   ) +
   theme_rti() +
-  ggplot2::guides(colour = ggplot2::guide_legend(nrow = 1), shape = ggplot2::guide_legend(nrow = 1)) +
+  ggplot2::guides(color = ggplot2::guide_legend(nrow = 1), shape = ggplot2::guide_legend(nrow = 1)) +
   ggplot2::theme(legend.position = "bottom", legend.box = "vertical", legend.text = ggplot2::element_text(size = 8))
 save_figure(fig_kind, "fig_asc_volume", height = 3.8)
 save_figure_note(

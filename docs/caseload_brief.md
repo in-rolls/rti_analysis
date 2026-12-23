@@ -51,7 +51,7 @@ Header:
 ### 3. `notes.md`
 Per reply, two or three lines: what the figures are, anything that does not add up, any page you could not read.
 
-## Judgement
+## Judgment
 - Record what the page shows, not what the letter claims. A total printed in the letter but contradicted by the enclosed register: record the register count as `counted`, and the letter's figure in `note`.
 - Do not guess dates or numbers. Unreadable means blank plus a note.
 - If a reply in your packet turns out to have no figures at all (e.g. only a narrative), write its caseload row with every measure `not_given` and say why in `note`.
