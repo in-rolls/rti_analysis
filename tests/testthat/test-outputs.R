@@ -64,3 +64,11 @@ testthat::test_that("macro names are valid and collisions stop generation", {
   ))
   testthat::expect_error(write_macros(c(a_b = "1", ab = "2"), path))
 })
+
+testthat::test_that("the return panel accounts for every coded reply once", {
+  overview <- readLines(project_file("tabs", "tab_rcv_overview.tex"))
+  rows <- grep("^\\\\quad ", overview, value = TRUE)
+  counts <- vapply(strsplit(rows, " & ", fixed = TRUE), function(x) as.integer(sub(" .*", "", x[7])), integer(1))
+  replies <- read.csv(project_file("data", "hand", "replies.csv"))
+  testthat::expect_equal(sum(counts), 2 * nrow(replies))
+})

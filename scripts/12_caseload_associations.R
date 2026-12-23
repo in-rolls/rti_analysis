@@ -6,7 +6,7 @@ caseload <- readr::read_csv(here::here("data", "hand", "office_caseload.csv"), c
 replies <- readr::read_csv(here::here("data", "hand", "replies.csv"), col_types = chr)
 levels_hand <- readr::read_csv(here::here("data", "hand", "office_level.csv"), col_types = chr)
 filed <- dplyr::filter(rti, filed == 1L) |>
-  dplyr::mutate(kind = kind_of(function_name), replied = !is.na(date_reply))
+  dplyr::mutate(kind = kind_of(function_name), replied = !is.na(date_reply) | app_id %in% replies$app_id)
 
 cic <- readr::read_csv(here::here("data", "derived", "cic_quarterly_returns.csv"), col_types = chr)
 main <- assoc_sample(caseload, replies, rti, levels_hand, cic = cic)
@@ -14,7 +14,9 @@ outside_tn <- dplyr::filter(main, state != "TN")
 uncoded <- outside_tn$app_id[is.na(outside_tn$level)]
 if (length(uncoded) > 0) stop("Office level not coded: ", paste(uncoded, collapse = ", "))
 filed$included <- filed$app_id %in% main$app_id
-model_data <- dplyr::filter(main, state != "TG") # one office: absorbed by its state effect
+model_data <- main
+## One office alone in a state gives no within-state comparison. Subsets can differ.
+within_state <- function(d) dplyr::filter(d, dplyr::n() > 1, .by = state)
 ref_kind <- kind_levels[1]
 kind_terms <- paste0("kind", kind_levels[-1])
 term_labels <- c(setNames(kind_levels[-1], kind_terms), state_level = "State-level office")
@@ -25,6 +27,7 @@ repliers <- dplyr::filter(filed, replied) |>
 stage_b <- stats::glm(included ~ state + kind + state_level, family = stats::binomial(), data = repliers)
 repliers$p_incl <- stats::fitted(stage_b)
 model_data$ipw <- 1 / repliers$p_incl[match(model_data$app_id, repliers$app_id)]
+stopifnot(all(is.finite(model_data$ipw)))
 
 # Table 1: who is in the sample ----
 funnel_row <- function(d, label) {
@@ -50,9 +53,9 @@ save_table(
     ),
     "Branch and transferee figures are excluded.",
     sprintf(
-      "Offices in the sample replied faster: %.0f\\%% within 30 days, against %.0f\\%% of other filed offices.",
-      100 * mean(filed$reply_30[filed$included], na.rm = TRUE),
-      100 * mean(filed$reply_30[!filed$included], na.rm = TRUE)
+      "Documented replies in the sample: %.0f\\%% within 30 days, against %.0f\\%% of other filed offices.",
+      mean(filed$reply_30[filed$included], na.rm = TRUE),
+      mean(filed$reply_30[!filed$included], na.rm = TRUE)
     )
   ),
   "lrrrrr",
@@ -91,7 +94,7 @@ fits <- list(
   "No top 5" = ppml(f_main, model_data[-top5, ]),
   "Stated" = ppml(f_main, dplyr::filter(model_data, measure == "stated or summed")),
   "Measure" = ppml(received ~ kind + state_level + state + measure, model_data),
-  "Exact window" = ppml(f_main, dplyr::filter(model_data, !offset, days_covered >= 274)),
+  "Exact window" = ppml(f_main, within_state(dplyr::filter(model_data, !offset, days_covered >= 274))),
   "Weighted" = ppml(f_main, model_data, weights = model_data$ipw),
   "Tamil Nadu" = ppml(f_nostate, dplyr::filter(model_data, state == "TN")),
   "Other states" = ppml(f_main, dplyr::filter(model_data, state != "TN"))
@@ -124,7 +127,7 @@ save_table(
     "Log OLS: exp of coefficients on log(1+received). Drops in turn: 5 largest offices;",
     "figures counted from entries; offset and under-9-month windows.",
     "Weighted: inverse of inclusion among offices that replied.",
-    "Telangana's one office is left out."
+    "State comparisons omit states with only one eligible office."
   ),
   paste0(">{\\raggedright\\arraybackslash}p{3.3cm}", strrep("c", length(fits))),
   paste0("& ", paste(names(fits), collapse = " & "), " \\\\"),
@@ -134,7 +137,9 @@ save_table(
 
 # Table 4: how much each contrast rests on single offices ----
 main_fit <- fits[["Main"]]
-loo <- purrr::map(seq_len(nrow(model_data)), \(i) exp(ppml(f_main, model_data[-i, ])$b[names(term_labels)]))
+loo <- purrr::map(seq_len(nrow(model_data)), \(i) {
+  exp(ppml(f_main, within_state(model_data[-i, ]))$b[names(term_labels)])
+})
 loo <- do.call(rbind, loo)
 p_kind <- 2 * stats::pnorm(-abs(main_fit$b[kind_terms] / main_fit$se[kind_terms]))
 p_holm <- stats::p.adjust(p_kind, "holm")
@@ -190,7 +195,7 @@ save_figure_note(
 # Table 5: how offices handle their caseload ----
 frac <- stats::glm(share_30 ~ kind + state,
   family = stats::quasibinomial(),
-  data = dplyr::filter(model_data, !is.na(share_30)), weights = received
+  data = within_state(dplyr::filter(model_data, !is.na(share_30))), weights = received
 )
 frac_v <- sandwich::vcovHC(frac, type = "HC1")
 handle_row <- function(d, label, term = NULL) {
@@ -223,7 +228,7 @@ save_table(
   paste(
     "30 days: offices with the figure; pooled is total disposed in 30 days over total received (capped at received);",
     "mean is the average office share. Odds ratio: fractional logit weighted by received, state effects, HC1.",
-    "Rejected and transferred: pooled \\%, offices in brackets. Offices that reported replied faster than others."
+    "Rejected and transferred: pooled \\%, offices in brackets. Odds ratios omit states with one eligible office."
   ),
   "lrrrrcrr",
   paste(

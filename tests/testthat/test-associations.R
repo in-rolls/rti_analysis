@@ -61,3 +61,27 @@ test_that("kinds, windows and the Poisson helper behave", {
   expect_equal(unname(exp(fit$b[["gb"]])), 3, tolerance = 0.05)
   expect_true(all(is.finite(fit$se)))
 })
+
+test_that("the funnel and volume models count the offices in the sample", {
+  d <- read_analysis()
+  d <- d[d$filed == 1L, ]
+  replies <- hand("replies.csv")
+  sample <- assoc_sample(
+    hand("office_caseload.csv"), replies, d, hand("office_level.csv"),
+    cic = readr::read_csv(
+      here::here("data", "derived", "cic_quarterly_returns.csv"), col_types = readr::cols(.default = "c")
+    )
+  )
+  included <- d$app_id %in% sample$app_id
+  replied <- !is.na(d$date_reply) | d$app_id %in% replies$app_id
+  timely <- !is.na(d$days_reply) & d$days_reply <= 30
+  funnel <- readLines(here::here("tabs", "tab_asc_funnel.tex"))
+  expect_true(any(startsWith(funnel, sprintf("All & %d & %d & %d &", nrow(d), sum(replied), sum(included)))))
+  for (group in list(included, !included)) {
+    rate <- sprintf("%.0f\\%%", 100 * mean(timely[group]))
+    expect_true(any(grepl(paste0(" ", rate), funnel, fixed = TRUE)))
+  }
+  volume <- readLines(here::here("tabs", "tab_asc_volume.tex"))
+  counts <- strsplit(grep("^Offices &", volume, value = TRUE), " & ", fixed = TRUE)[[1]]
+  expect_equal(as.integer(counts[c(2, 8)]), rep(sum(included), 2))
+})

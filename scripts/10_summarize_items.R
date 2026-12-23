@@ -1,6 +1,4 @@
-# Table: item-level coding of the worked examples ----
-## Issue #8. The item tables cover only the worked examples and four recovered replies so far,
-## so this table is not in the paper.
+# Table: item-level coding of office replies ----
 tabs_items <- read_item_tables()
 manifest <- readr::read_csv(here::here("data", "raw_manifest.csv"), col_types = "cccc")
 problems <- validate_items(tabs_items, rti, manifest)
@@ -57,7 +55,7 @@ save_table(
     "One row per application, combining all its office replies. Form is the most detailed register ",
     "form any reply gave (A entries, B counts, C totals). Received and 30 days: the number can be read or ",
     "counted. Full needs both and the Section 25 return supplied or stated not held; ",
-    "strict needs every element the letter asked for. Coded twice by model and adjudicated; checked counts ",
+    "strict needs every element the letter asked for. Model-coded; checked counts ",
     "rows a person has read against the document."
   ),
   "llrlcclllll",
@@ -108,8 +106,8 @@ save_table(
   "tab_items_crosswalk", "Earlier codes against the item rule, applications with item rows",
   paste(
     "Rows: the earlier code, from the first reply. Columns: the item rule (full needs received and the 30-day",
-    "figure readable for the whole period and the return supplied or not held). Every application that changes,",
-    "and why, is in tabs/items\\_crosswalk.csv. Model-coded, not yet checked by a person."
+    "figure, coverage other than known partial, and a full-year return or a statement it is not held). Changes,",
+    "with reasons, appear in tabs/items\\_crosswalk.csv. Model-coded, not yet checked by a person."
   ),
   "lrrrr",
   "Earlier code & Full & Partial & None sent & All \\\\",

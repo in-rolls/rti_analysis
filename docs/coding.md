@@ -46,7 +46,7 @@ The one-row-per-application coding files keep the branch detail only in notes. T
 
 ## What each reply supplied, item by item
 
-Issue #8 asks, for each office reply, what came back for each thing the letter asked for, with the page that shows it. Four tables in `data/hand/` hold this. So far they cover 10 worked examples, coded to settle the rules before the rest are coded, and 4 replies recovered from the frozen originals (KA-060, TN-961, MH-024, MH-045) that had no coded document.
+Issue #8 asks, for each office reply, what came back for each thing the letter asked for, with the page that shows it. Four tables in `data/hand/` hold this. The reply-by-element rows are new to this analysis. They use the upstream application ID and assigned letter version. The register codes A, B, C, narrative and none correspond to the five levels of data granularity in the upstream study plan.
 
 ### What the letter asked for
 
@@ -118,17 +118,17 @@ Rules settled on the worked examples:
 ### Full and partial, derived from the items
 
 - **Something supplied:** any element of any reply is `supplied` or `reported_zero`.
-- **Register core:** across the application's replies, `received` and `disposed_30` are both `stated` or `derivable`, and the register row's coverage is not `part`.
+- **Register core:** across the application's replies, `received` and `disposed_30` are both `stated` or `derivable`, and at least one supplied register has coverage `full` or `unknown`. Unknown coverage does not establish that the whole period was covered.
 - **Full:** the register core holds, and the return is `supplied` for a full year or `not_held`.
 - **Partial:** something was supplied, but not full.
-- **Strict full,** for sensitivity: full, and every element the letter version asked for, or implied, is `supplied`, `reported_zero` or `fallback_used`.
+- **Strict full,** for sensitivity: full, and every applicable element, including fallbacks, is covered by at least one reply. Accepted statuses are `supplied`, `reported_zero`, `fallback_used`, `not_in_entries` for fields requested as recorded, and `not_held` for the Section 25 return.
 
 A field missing from Format A entries does not make a reply partial, because the letter asked for fields "as recorded". This replaces the rule in `design.md` for the applications coded so far. Under the older rule, any Format A, B or C counts as register information. Under this one, totals without the 30-day count do not. `scripts/10_summarize_items.R` reports every application whose disposition changes.
 
 ### Coding the items
 
 1. **Code the documents, not the claim.** A cover letter's "enclosed" counts for nothing if the enclosure is not in a file. The element is then `enclosure_missing`, and the letter's page is cited.
-2. **Cite a page for every row** except `silent` and `not_asked`. Pages are counted in the PDF as stored, from 1.
+2. **Cite a page for every row** except `not_asked`. Pages are counted in the PDF as stored, from 1.
 3. **Read every page.** The measures can sit in an enclosure, in a table header or in a handwritten note.
 4. **Several replies:** code each reply on its own. The summary combines them.
 5. **Duplicates:** the same file under two names gets one `letter` or `enclosure` row and a `duplicate` row for each extra copy, so that every pinned file is accounted for.

@@ -35,13 +35,18 @@ form_rows <- list(
   "No register content" = reg$reply_id[reg$form == "none"]
 )
 return_rows <- list(
-  "Supplied" = ret$reply_id[ret$status == "supplied"],
+  "Full year supplied" = ret$reply_id[ret$status == "supplied" & !is.na(ret$return_year)],
+  "Supplied without a documented full year" = ret$reply_id[ret$status == "supplied" & is.na(ret$return_year)],
+  "Nil report stated" = ret$reply_id[ret$status == "reported_zero"],
   "Stated not held" = ret$reply_id[ret$status == "not_held"],
   "Offered on payment or inspection" = ret$reply_id[ret$status %in% c("payment_offered", "inspection_offered")],
   "Referred elsewhere (website, CIC)" = ret$reply_id[ret$status == "referred_elsewhere"],
   "Refused" = ret$reply_id[ret$status == "refused"],
-  "Not addressed" = ret$reply_id[ret$status %in% c("silent", "transferred_away", "enclosure_missing")]
+  "Silent" = ret$reply_id[ret$status == "silent"],
+  "Transferred" = ret$reply_id[ret$status == "transferred_away"],
+  "Missing enclosure" = ret$reply_id[ret$status == "enclosure_missing"]
 )
+stopifnot(identical(sort(unlist(return_rows, use.names = FALSE)), sort(replies$reply_id)))
 body1 <- c(
   row_tex("Applications with a coded reply", count_by_state(unique(replies$app_id))),
   row_tex("Office replies coded", count_by_state(replies$app_id)),
@@ -59,7 +64,7 @@ save_table(
   paste(
     "Every office reply coded item by item; an application can have several replies (transferees, branches).",
     "Register form as in our letter: A entries, B counts by month or category, C totals for the period.",
-    "Linked: DL-027, DL-039 and DL-040 gave a web link to the data; the first two are read in Table 6."
+    "Linked: DL-027, DL-039 and DL-040 gave a web link to the data; see the linked records below."
   ),
   paste0("l", strrep("r", length(cols))),
   format_table_row("", col_head), body1
@@ -76,14 +81,15 @@ element_label <- c(
   sec25 = "Section 25 annual return"
 )
 status_group <- c(
-  supplied = "Supplied", reported_zero = "Supplied", fallback_used = "Supplied",
-  not_held = "Not held", not_in_entries = "Not held",
+  supplied = "Supplied", reported_zero = "Supplied", fallback_used = "Fallback",
+  not_held = "Not held", not_in_entries = "Absent",
   refused = "Refused",
   inspection_offered = "Inspect or pay", payment_offered = "Inspect or pay",
   referred_elsewhere = "Elsewhere", transferred_away = "Elsewhere",
   silent = "Silent", enclosure_missing = "Missing"
 )
-status_cols <- c("Supplied", "Not held", "Refused", "Inspect or pay", "Elsewhere", "Silent", "Missing")
+status_cols <- unique(unname(status_group))
+stopifnot(all(items$status %in% c(names(status_group), "not_asked")))
 item_shares <- items |>
   dplyr::filter(status != "not_asked") |>
   dplyr::mutate(group = factor(status_group[status], levels = status_cols)) |>
@@ -102,7 +108,7 @@ save_table(
   "tab_rcv_items", "What each office reply did with each item we asked for (\\% of replies)",
   paste(
     "One row per office reply and item; N excludes items the letter version did not ask for.",
-    "Supplied includes a printed zero and counts given in place of entries (Format B or C).",
+    "Supplied includes zero. Fallback means an accepted alternative. Absent means missing from the entries.",
     "Not held: the office says it keeps no such record. Elsewhere: referred to a website, the CIC or another office.",
     "Missing: an enclosure the letter names is not in the file."
   ),
@@ -316,7 +322,7 @@ appendix <- caseload |>
     )
   )
 writeLines(c(
-  "{\\footnotesize", "\\begin{longtable}{llllllllll}",
+  "{\\footnotesize\\setlength{\\tabcolsep}{2pt}", "\\begin{longtable}{llllllllll}",
   "\\caption{The register, office by office}\\label{tab:tab_rcv_appendix} \\\\", "\\toprule",
   format_table_row(
     "Reply", "Form", "Period", "Received", "Disposed", "In 30 days", "Rejected", "Transferred", "Pending", "Pages"
@@ -346,14 +352,14 @@ body7 <- purrr::pmap_chr(link_rows, function(app_id, office, asked, link) {
   reg <- register_counts[register_counts$app_id == app_id, ]
   took <- if (nrow(reg) > 0) {
     sprintf(
-      "Entries by quarter, %s Q%s to Q%s: %s (counted by hand; checks the letter's own figure)",
+      "Entries by quarter, %s Q%s to Q%s: %s (model count for a different period)",
       reg$fy[1], reg$quarter[1], reg$quarter[nrow(reg)], paste(reg$entries, collapse = ", ")
     )
   } else if (nrow(forms) == 0) {
     "Nothing yet"
   } else {
     sprintf(
-      "Block I of %d quarterly forms, %s Q%d to %s Q%d (Table 6)", nrow(forms),
+      "Block I of %d quarterly forms, %s Q%d to %s Q%d (Table~\\ref{tab:tab_rcv_history})", nrow(forms),
       forms$fy[1], forms$quarter[1], forms$fy[nrow(forms)], forms$quarter[nrow(forms)]
     )
   }
@@ -362,7 +368,7 @@ body7 <- purrr::pmap_chr(link_rows, function(app_id, office, asked, link) {
     if (nrow(got) == 0) {
       "Not downloaded: site does not answer from outside India"
     } else if (nrow(forms) > 0) {
-      sprintf("%d file%s, %d pages read", nrow(got), if (nrow(got) > 1) "s" else "", nrow(forms))
+      sprintf("%d file%s, %d unique forms", nrow(got), if (nrow(got) > 1) "s" else "", nrow(forms))
     } else {
       sprintf("%d file%s: a register (downloaded by an RA in India)", nrow(got), if (nrow(got) > 1) "s" else "")
     },
