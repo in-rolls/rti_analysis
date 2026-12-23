@@ -126,8 +126,9 @@ testthat::test_that("a second reply can supply what the first left out", {
 
 testthat::test_that("joining the item summary keeps one row per application", {
   s <- summarize_items(toy_items())
-  testthat::expect_identical(nrow(join_items(toy_apps, s)), 1L)
-  testthat::expect_error(join_items(toy_apps, dplyr::bind_rows(s, s)), "twice")
+  stage <- run_stage("10_summarize_items.R", rti = read_analysis())
+  testthat::expect_identical(nrow(stage$join_items(toy_apps, s)), 1L)
+  testthat::expect_error(stage$join_items(toy_apps, dplyr::bind_rows(s, s)), "twice")
 })
 
 testthat::test_that("archive members match the pinned archives when the originals are here", {

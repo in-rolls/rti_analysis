@@ -21,7 +21,11 @@ outcome_levels <- c(
 options(scipen = 999)
 fixest::setFixest_notes(FALSE)
 
-paths <- list(tables = here::here("tabs"), figures = here::here("figs"))
+paths <- list(
+  derived = here::here("data", "derived"),
+  tables = here::here("tabs"),
+  figures = here::here("figs")
+)
 for (path in paths) dir.create(path, recursive = TRUE, showWarnings = FALSE)
 
 samples <- list(
@@ -30,6 +34,6 @@ samples <- list(
   "Excl. Telangana" = \(applications) dplyr::filter(applications, !state %in% c("TN", "TG"))
 )
 
-for (module in c("coding", "analysis", "sources", "paper", "raw", "items", "associations")) {
+for (module in c("analysis", "sources", "paper", "raw", "items", "associations")) {
   source(here::here("R", paste0(module, ".R")))
 }

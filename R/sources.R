@@ -1,3 +1,9 @@
+read_hand <- function(name, root = here::here()) {
+  readr::read_csv(file.path(root, "data", "hand", name),
+    col_types = readr::cols(.default = "c"), na = "", show_col_types = FALSE
+  )
+}
+
 fetch_pinned <- function(pin, dest_dir) {
   dest <- file.path(dest_dir, paste0(pin$ref, "_", basename(pin$path)))
   if (!file.exists(dest)) {

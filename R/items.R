@@ -25,12 +25,6 @@ no_page_status <- "not_asked"
 ## Statuses that mean the office sent the content
 sent_status <- c("supplied", "reported_zero")
 
-read_hand <- function(name, root = here::here()) {
-  readr::read_csv(file.path(root, "data", "hand", name),
-    col_types = readr::cols(.default = "c"), na = "", show_col_types = FALSE
-  )
-}
-
 read_item_tables <- function(root = here::here()) {
   list(
     requests = read_hand("requests.csv", root),
@@ -39,27 +33,6 @@ read_item_tables <- function(root = here::here()) {
     items = read_hand("reply_items.csv", root),
     members = read_hand("archive_members.csv", root)
   )
-}
-
-## Letter template text, read from the pinned copies in data/letters.csv
-read_letter <- function(version, arm, root = here::here()) {
-  name <- paste0("letter_", version, "_", arm)
-  path <- find_upstream_file(name, root, pins_file = "letters.csv")
-  paste(readLines(path, warn = FALSE), collapse = "\n")
-}
-
-squish <- function(x) stringr::str_squish(x)
-
-## Rows of requests.csv whose wording is not in both arms' pinned templates
-check_request_wording <- function(requests, root = here::here()) {
-  quoted <- dplyr::filter(requests, !is.na(wording))
-  texts <- purrr::map(unique(quoted$letter_version), \(v) {
-    squish(c(read_letter(v, "plain", root), read_letter(v, "legal_salience", root)))
-  }) |> rlang::set_names(unique(quoted$letter_version))
-  found <- purrr::map2_lgl(quoted$letter_version, quoted$wording, \(v, w) {
-    all(stringr::str_detect(texts[[v]], stringr::fixed(squish(w))))
-  })
-  quoted[!found, ]
 }
 
 ## Every problem found in the item tables, one line each. An empty result means they are consistent.
@@ -206,12 +179,4 @@ summarize_items <- function(tabs) {
         strict_met & register_core & return_ok ~ "full", any_sent ~ "partial", TRUE ~ "none_sent"
       )
     )
-}
-
-## Join the summary to the application file, refusing a join that changes the row count
-join_items <- function(applications, summary) {
-  if (anyDuplicated(summary$app_id)) stop("Item summary has an application twice")
-  out <- dplyr::left_join(applications, summary, by = "app_id")
-  if (nrow(out) != nrow(applications)) stop("Joining the item summary changed the application count")
-  out
 }

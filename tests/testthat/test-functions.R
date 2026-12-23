@@ -35,7 +35,8 @@ testthat::test_that("function coding avoids the false matches found by hand", {
     "COMMISSIONER OF POLICE" = "Police, justice and excise",
     "TAHSILDAR OFFICE" = "Revenue, land and registration"
   )
-  testthat::expect_equal(code_function(names(expected)), unname(expected))
+  stage <- run_stage("01_prepare_data.R")
+  testthat::expect_equal(stage$code_function(names(expected)), unname(expected))
 })
 
 toy <- data.frame(

@@ -80,7 +80,7 @@ The README is generated from `docs/README.md.in`. Edit the template, not this fi
 
 ## Reading the code
 
-Start with `scripts/99_run_all.R`: it prepares the application data, then runs the numbered analysis stages in order. `scripts/00_config.R` defines the data date, samples, and simulation settings. Stage scripts assemble results; shared calculations belong in `R/analysis.R`, outcome and department coding in `R/coding.R`, input verification in `R/sources.R`, and exhibit formatting in `R/paper.R`.
+Start with `scripts/99_run_all.R`: it prepares the application data, then runs the numbered analysis stages in order. `scripts/00_config.R` defines the data date, samples, and simulation settings. `scripts/01_prepare_data.R` codes departments and outcomes. `scripts/10_summarize_items.R` joins the item summary to applications. The analysis and review packet share the item rules in `R/items.R`. Other shared functions handle estimation in `R/analysis.R`, input reading and verification in `R/sources.R`, and exhibit formatting in `R/paper.R`.
 
 `scripts/rebuild_raw.R` is a separate entry point for private-source reconstruction. Its parsing and matching helpers live in `R/raw.R`. That reconstruction remains here until the complete originals can be verified; the fieldwork intake database does not replace the frozen study record. Changes to an estimator or coding rule should update its shared function and behavioral tests, rather than repeat the calculation in another table or in manuscript prose.
 

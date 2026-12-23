@@ -4,6 +4,14 @@ manifest <- readr::read_csv(here::here("data", "raw_manifest.csv"), col_types = 
 problems <- validate_items(tabs_items, rti, manifest)
 if (length(problems) > 0) stop("Item tables fail their checks:\n  ", paste(problems, collapse = "\n  "))
 
+## Join the summary to the application file, refusing a join that changes the row count
+join_items <- function(applications, summary) {
+  if (anyDuplicated(summary$app_id)) stop("Item summary has an application twice")
+  out <- dplyr::left_join(applications, summary, by = "app_id")
+  if (nrow(out) != nrow(applications)) stop("Joining the item summary changed the application count")
+  out
+}
+
 summary_items <- summarize_items(tabs_items)
 joined <- join_items(rti, summary_items)
 examples <- joined |>

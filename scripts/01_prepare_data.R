@@ -1,20 +1,19 @@
 ## Stop if the derived files were not built from the snapshot that 00_config.R declares
 check_build_stamp(here::here(), raw_freeze, as_of)
 
-read_character_csv <- function(...) {
-  readr::read_csv(here::here("data", ...), col_types = readr::cols(.default = "c"), show_col_types = FALSE, na = "")
-}
-
-status <- read_character_csv("derived", "status.csv")
-coded <- read_character_csv("hand", "responses_coded.csv")
-corrections <- read_character_csv("hand", "manual_corrections.csv")
-calls <- read_character_csv("hand", "phone_calls.csv")
+status <- readr::read_csv(
+  here::here("data", "derived", "status.csv"),
+  col_types = readr::cols(.default = "c"), na = ""
+)
+coded <- read_hand("responses_coded.csv")
+corrections <- read_hand("manual_corrections.csv")
+calls <- read_hand("phone_calls.csv")
 
 # Reply coding: first pass, second coding, adjudication ----
 ## Two coders read each reply independently. Where they disagreed, an adjudicator who could not tell
 ## them apart settled the field from the documents. See docs/design.md for the rules.
-second <- read_character_csv("hand", "second_coding.csv")
-adjudicated <- read_character_csv("hand", "coding_adjudicated.csv")
+second <- read_hand("second_coding.csv")
+adjudicated <- read_hand("coding_adjudicated.csv")
 
 coded <- dplyr::bind_rows(
   coded,
@@ -66,6 +65,54 @@ assignments <- read_assignments() |>
 stopifnot(!any(duplicated(assignments$app_id)), nrow(assignments) == 1665)
 
 # Government function, coded from department and office names ----
+code_function <- function(x) {
+  x <- stringr::str_to_lower(x)
+  dplyr::case_when(
+    stringr::str_detect(x, "industrial safety|scheduled caste|scheduled tribe") ~ "Welfare, labour and food",
+    stringr::str_detect(x, "transco|genco|kptcl|escom|electricity") ~ "Infrastructure and utilities",
+    stringr::str_detect(x, paste0(
+      "school|education|college|university|mahavidyalaya|institute of technology|",
+      "polytechnic|\\bdiet\\b|public instruction|training institute|\\bbeo\\b|",
+      "\\bdeo\\b|\\bddpi\\b|intermediate"
+    )) ~ "Education",
+    stringr::str_detect(x, paste0(
+      "health|hospital|medical|ayush|ayurved|ismh|chikitsalaya|vaidya|aids ",
+      "control|drugs control"
+    )) ~ "Health",
+    stringr::str_detect(x, paste0(
+      "police|\\bhome\\b|prison|jail|\\bfire\\b|court|judge|\\blaw\\b|legal|",
+      "lokayukta|excise|prohibition|vigilance"
+    )) ~ "Police, justice and excise",
+    stringr::str_detect(x, paste0(
+      "panchayat|rural|zilla|\\brdpr|municipal|\\bdudc\\b|urban|housing|slum|",
+      "town|city corporation|praja parishad|mandal parishad|development ",
+      "authority|planning authority|\\bzp\\b"
+    )) ~ "Local government and housing",
+    stringr::str_detect(x, paste0(
+      "revenue|tahsil|tehsil|collector|registration|stamps|\\bland|survey|",
+      "\\bddlr\\b|\\bdr\\b|\\bsslr\\b|commercial tax|deputy commissioner|",
+      "divisional commissioner|disaster"
+    )) ~ "Revenue, land and registration",
+    stringr::str_detect(x, paste0(
+      "agri|animal|husba|veterinary|fisher|dairy|horticulture|sericulture|",
+      "cooperat|co-operat|forest|environment|climate|pollution|mines|geology|",
+      "natural resources|marketing|deputy registrar"
+    )) ~ paste0(
+      "Agriculture, cooperatives and environment"
+    ),
+    stringr::str_detect(x, paste0(
+      "\\bpwd\\b|public works|roads|highway|irrigation|water|energy|\\bpower\\b|",
+      "transport|\\brtc\\b|tgsrtc|ksrtc|\\brto\\b|minor ports|\\bcad\\b|sewerage"
+    )) ~ "Infrastructure and utilities",
+    stringr::str_detect(x, paste0(
+      "welfare|tribal|women|child|\\bicds\\b|backward|minorit|disab|labour|",
+      "\\blabor\\b|employment|skill|social|\\bsc\\b|\\bsc\\.|\\bobc\\b|\\bfcs\\b|",
+      "food|civil supplies|consumer"
+    )) ~ "Welfare, labour and food",
+    TRUE ~ "Finance, industry and other"
+  )
+}
+
 ## First match wins. Tamil Nadu uses its department tree. Other states use the department group,
 ## and the office name only when the group alone is uninformative.
 assignments <- assignments |>
@@ -77,6 +124,8 @@ assignments <- assignments |>
   dplyr::select(-function_dept, -function_office)
 
 # Status from the original inputs ----
+to_date <- function(x) as.Date(dplyr::na_if(x, ""))
+
 applications <- status |>
   dplyr::transmute(app_id,
     filed = as.integer(filed),
@@ -125,7 +174,7 @@ coded_clean <- coded |>
 ## through several branches. The application is the unit (docs/coding.md): its first reply is the
 ## earliest from any office, and it supplied information if any office did. The coded reply above is
 ## the first office's; later replies from other offices are in data/hand/later_replies.csv.
-later <- read_character_csv("hand", "later_replies.csv") |>
+later <- read_hand("later_replies.csv") |>
   dplyr::mutate(response_date = to_date(response_date)) |>
   dplyr::arrange(app_id, response_date)
 later_by_app <- later |>
@@ -287,15 +336,14 @@ stopifnot(
 )
 
 # Save ----
-dir.create(here::here("data", "derived"), showWarnings = FALSE, recursive = TRUE)
-readr::write_rds(rti, here::here("data", "derived", "analysis.rds"))
-readr::write_csv(rti, here::here("data", "derived", "analysis.csv"), na = "")
+readr::write_rds(rti, file.path(paths$derived, "analysis.rds"))
+readr::write_csv(rti, file.path(paths$derived, "analysis.csv"), na = "")
 
 ## Crosswalk so the function coding can be reviewed by hand
 rti |>
   dplyr::count(function_name, state, dept, name = "n_drawn") |>
   dplyr::arrange(function_name, state, dplyr::desc(n_drawn)) |>
-  readr::write_csv(here::here("data", "derived", "function_crosswalk.csv"))
+  readr::write_csv(file.path(paths$derived, "function_crosswalk.csv"))
 
 cat(
   "Analysis file:", nrow(rti), "applications,", sum(rti$filed), "filed,", sum(rti$past30),
