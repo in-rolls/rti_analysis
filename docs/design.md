@@ -29,6 +29,8 @@ A second round on 2 December 2026 coded the replies uploaded since, the same way
 
 Two rules were made explicit in this round. A portal status page counts as a reply when it records the office acting toward the applicant: a transfer, a return, a rejection, or a disposal with a remark. It is dated by the action date the page shows. A page showing only receipt or forwarding is not a reply. A page showing disposal without the document is recorded as a portal reply with that date, not yet coded. Second, a section counts as cited only when the office relies on it, not when the letter mentions it to say it does not apply.
 
+For the applications coded item by item (`data/hand/reply_items.csv`), full and partial are instead derived from the items. The rule is in `docs/coding.md`.
+
 | Disposition | Rule |
 | --- | --- |
 | Full | Register information supplied (Format A, B or C), and the Section 25 return supplied or stated not held |

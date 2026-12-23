@@ -11,6 +11,7 @@ stages <- c(
   "03_summarize_responses.R",
   "04_summarize_content.R",
   "09_summarize_refusals.R",
+  "10_summarize_items.R",
   "05_estimate_effects.R",
   "06_estimate_correlates.R",
   "07_audit_data.R",
