@@ -321,13 +321,18 @@ appendix <- caseload |>
       escape_tex(stringr::str_trunc(gsub("[0-9a-f]{8,} ?", "", dplyr::coalesce(pages, "")), 12))
     )
   )
-writeLines(c(
-  "{\\footnotesize\\setlength{\\tabcolsep}{2pt}", "\\begin{longtable}{llllllllll}",
-  "\\caption{The register, office by office}\\label{tab:tab_rcv_appendix} \\\\", "\\toprule",
+register_header <- c(
+  "\\toprule",
   format_table_row(
     "Reply", "Form", "Period", "Received", "Disposed", "In 30 days", "Rejected", "Transferred", "Pending", "Pages"
   ),
-  "\\midrule \\endhead", appendix$row, "\\bottomrule", "\\end{longtable}",
+  "\\midrule"
+)
+writeLines(c(
+  "{\\footnotesize\\setlength{\\tabcolsep}{2pt}", "\\begin{longtable}{llllllllll}",
+  "\\caption{The register, office by office}\\label{tab:tab_rcv_appendix} \\\\",
+  register_header, "\\endfirsthead", register_header, "\\endhead",
+  appendix$row, "\\bottomrule", "\\end{longtable}",
   paste(
     "\\textit{Notes:} One row per office reply with register content. Superscripts: s stated by the office,",
     "+ summed from months or categories, c counted from entries, 0 a printed nil. *Figures for another period.",
@@ -378,7 +383,7 @@ body7 <- purrr::pmap_chr(link_rows, function(app_id, office, asked, link) {
 save_table(
   "tab_rcv_links", "Replies that gave a web link in place of the record",
   paste(
-    "Asked: the items of our letter the reply answered with a link. Files are fetched by scripts/fetch\\_linked.R",
+    "Asked: the items of our letter the reply answered with a link. Files are fetched by make fetch-linked",
     "from the addresses in data/hand/linked\\_documents.csv and pinned by checksum.",
     "Linked content is shown apart from what the replies themselves supplied (Tables 1 and 2)."
   ),
@@ -387,7 +392,7 @@ save_table(
   size = "\\footnotesize"
 )
 
-# Screenshots of original pages, redacted (figs/shot_*.pdf, built by scripts/build_screenshots.R) ----
+# Screenshots of original pages, redacted (figs/shot_*.pdf, built by make screenshots) ----
 shown <- c("A_KA019", "B_DL014", "C_TN052", "R_DL005", "S_KA019", "Q_DL039")
 shots <- readr::read_csv(here::here("data", "hand", "screenshots.csv"), col_types = readr::cols(.default = "c")) |>
   dplyr::filter(shot %in% shown) |>
@@ -408,7 +413,7 @@ writeLines(c(
     "\\noindent{\\footnotesize Six pages, to show the range of what came back.",
     "Black boxes cover names, addresses, registration and file",
     "numbers and officials' names and signatures; they are set in the image pixels, so nothing lies under them.",
-    "Crops and boxes are in data/hand/screenshots.csv; scripts/build\\_screenshots.R rebuilds the images from the",
+    "Crops and boxes are in data/hand/screenshots.csv; make screenshots rebuilds the images from the",
     "pinned originals.}"
   ),
   shot_tex

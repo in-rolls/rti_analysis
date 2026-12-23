@@ -1,20 +1,16 @@
-.PHONY: restore rebuild fetch-linked screenshots verify-raw analysis manuscript paper format lint test privacy hooks check ci-docker clean
+.PHONY: restore freeze manifest item-review rebuild fetch-linked screenshots verify-raw analysis manuscript paper format lint test privacy hooks check ci-docker clean
 
 restore:
 	Rscript --vanilla -e 'if (!requireNamespace("renv", quietly = TRUE)) install.packages("renv", repos = "https://cloud.r-project.org"); renv::load(project = getwd()); renv::restore(prompt = FALSE)'
 
-rebuild:
-	Rscript scripts/rebuild_raw.R
+freeze manifest verify-raw fetch-linked screenshots:
+	Rscript scripts/00_prepare_inputs.R $@
 
-fetch-linked:
-	Rscript scripts/fetch_linked.R
-	Rscript scripts/read_cic_returns.R
+rebuild: verify-raw
+	Rscript scripts/01_build_data.R
 
-screenshots:
-	Rscript scripts/build_screenshots.R
-
-verify-raw:
-	Rscript scripts/verify_raw.R
+item-review:
+	Rscript scripts/99_run_all.R --item-review
 
 analysis:
 	Rscript scripts/99_run_all.R
@@ -35,7 +31,7 @@ test: analysis
 	Rscript -e 'testthat::test_dir("tests/testthat", stop_on_failure = TRUE)'
 
 privacy:
-	Rscript --vanilla scripts/check_privacy.R
+	Rscript --vanilla -e 'source("R/privacy.R"); check_privacy()'
 
 hooks:
 	git config extensions.worktreeConfig true
@@ -51,4 +47,4 @@ ci-docker:
 
 clean:
 	cd ms && latexmk -C main.tex exhibits.tex received.tex
-	rm -f Rplots.pdf data/derived/analysis.rds
+	rm -f Rplots.pdf

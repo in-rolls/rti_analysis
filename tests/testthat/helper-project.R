@@ -1,6 +1,6 @@
 root <- normalizePath(file.path("..", ".."))
-source(file.path(root, "scripts", "00_config.R"))
-read_analysis <- function() readRDS(file.path(root, "data", "derived", "analysis.rds"))
+source(file.path(root, "R", "config.R"))
+read_analysis <- function() readr::read_csv(file.path(root, "data", "derived", "analysis.csv"), show_col_types = FALSE)
 
 ## Run the real stage with disposable outputs. The table writers capture paths where they are defined.
 run_stage <- function(script, ...) {

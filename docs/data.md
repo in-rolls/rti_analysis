@@ -3,12 +3,12 @@
 ## The chain
 
 ```
-raw emails, attachments ─┐
-RA sheets (frozen)       ├─ scripts/rebuild_raw.R ──> data/derived/ ─┐
-overrides, hand fixes    │                                  │
-frames, assignment lists ┘                                  ├─ scripts/99_run_all.R ──> tables, figures
-                                                            │
-reply PDFs ── read by two coders and an adjudicator ──> data/hand/ ─┘
+Private originals + filing records + matching fixes
+    → make rebuild → data/derived/
+Derived records + coded replies and corrections in data/hand/
+    → make item-review → private comparison with original pages
+    → make analysis → analysis.csv, tables, figures, README and manuscript values
+    → make manuscript → paper, exhibits and report on received records
 ```
 
 Everything reruns from the originals except what is made by judgment: the reply coding and the small files listed below. Those were made by model agents unless a row or file says otherwise (see `AGENTS.md`); no row has yet been checked by a person. They can be audited against the originals or redone, but not recomputed.
@@ -24,7 +24,7 @@ The originals carry filer names and addresses, phone numbers, inbox addresses, o
 | RA filing sheets as of the data date | `raw_snapshots/2026-12-02/ra_sheets/` | 18 tabs | Registration numbers, filing dates, RA notes |
 | Tab rules, overrides, matching stop words | `raw_snapshots/2026-12-02/` | 3 | Which tabs count; earlier manual matches |
 | Reply documents | `rti responses/` | 340 | Reply coding |
-| Portal status pages saved by the RAs | `RTI Status/` | 319 | Read by `scripts/read_status_pages.R` into `data/derived/status_pages.csv` |
+| Portal status pages saved by the RAs | `RTI Status/` | 319 | Read by `scripts/01_build_data.R` into `data/derived/status_pages.csv` |
 | Filing receipts | `Filed_RTI/` | 994 | Filing audit |
 
 Only the RA sheets and overrides get overwritten, so only they are copied to the dated folder. The live RA sheets are Google Sheets; these copies are their hourly CSV mirror on the data date. Emails, attachments, PDFs and receipts only get added to, so the manifest pins them where they are. Messages dated after the data date are ignored.
@@ -100,7 +100,7 @@ The counts in this section are for the 29 October freeze.
 
 ## Privacy
 
-Registration numbers, PIO contacts, filer names and addresses stay out of git. Parsed emails and sheets go to `data/private/`, which is gitignored. `scripts/check_privacy.R` fails if git would publish an email, a phone number, a registration number or a filled personal column. It also checks any terms in a local, gitignored `.private_terms` file, so filer names can be checked without being published. It runs in `make check`, in CI and, after `make hooks`, before every push.
+Registration numbers, PIO contacts, filer names and addresses stay out of git. Parsed emails and filing sheets stay in memory. Cached attachment text and coding packets stay in the ignored `data/private/` directory. `make privacy` fails if git would publish an email, a phone number, a registration number or a filled personal column. It also checks any terms in a local, gitignored `.private_terms` file, so filer names can be checked without being published. It runs in `make check`, in CI and, after `make hooks`, before every push.
 
 The research compendium is intended for public release. Private originals remain outside Git, and interim results are identified as such. Office names appear because they are public.
 
@@ -127,14 +127,14 @@ An audit against a full download of the Drive folder on 3 December found the arc
 
 - **Re-pinned.** All 2,106 pinned files were present with identical content, but `make verify-raw` failed for 112 reply documents on a web download of the Drive. They had not moved. Their Drive titles contain `/`, spaces or brackets (for example `Response_DL-006_14/10/2026`), which Google Drive for desktop writes as `Response_DL-006_14 10 2026.pdf` and a web download as `Response_DL-006_14_10_2026.pdf`, so a path pinned on one machine was missing on the other. `write_manifest.R` was rerun on the download: the manifest now pins 2,148 files. The 42 additions are 35 Karnataka status pages and 5 Karnataka replies saved on 1 and 2 December, and 2 email batches of 3 December one-time-password mails, which fall after the data date. Every file pinned before is still pinned with the same checksum. A rebuild from the old pins, reached by content, reproduced every derived file byte for byte before the re-pin.
 - **Portable keys (3 December).** `hash_path` now hashes a normalized path: lower case, any run of characters other than letters, digits, `.` and `-` becomes `_` within each folder or file name, with no `_` beside a dot or at either end. Both clients' names give the same key. The manifest was re-keyed for the same 2,148 files with unchanged checksums, mapped one to one to the files on Drive (2,036 by path, 107 by the earlier key of the client's name, 5 by content). `make verify-raw` passes by path on Google Drive for desktop. The web download omits the PDF suffix on one reply. Its PDF header identifies the format so that both names resolve to the existing pin. A collision between normalized paths stops verification.
-- **Status pages are read.** A new rebuild stage, `scripts/read_status_pages.R`, reads every page in `RTI Status/` by its text layer or by OCR into `data/derived/status_pages.csv`: the portal status, the action date and the office's remark, with contact details redacted. Pages the reader cannot classify are read by eye and recorded in `data/hand/status_page_reads.csv` (5 pages); the stage stops if any page is left unread. Telangana's portal stamps its automatic deemed refusal at 23:00 on day 31; on 138 pages where both the badge and the stamps are legible the stamp always agrees, so 16 pages with an illegible badge are read by the stamp. `build_status.R` treats a disposal, return, rejection, transfer or fee demand on a page like the matching portal email.
+- **Status pages are read.** A new rebuild stage, `scripts/01_build_data.R`, reads every page in `RTI Status/` by its text layer or by OCR into `data/derived/status_pages.csv`: the portal status, the action date and the office's remark, with contact details redacted. Pages the reader cannot classify are read by eye and recorded in `data/hand/status_page_reads.csv` (5 pages); the stage stops if any page is left unread. Telangana's portal stamps its automatic deemed refusal at 23:00 on day 31; on 138 pages where both the badge and the stamps are legible the stamp always agrees, so 16 pages with an illegible badge are read by the stamp. `scripts/02_match_events.R` treats a disposal, return, rejection, transfer or fee demand on a page like the matching portal email.
 - **Unpaid fees.** Seven Telangana pages show the application fee was never paid, so the portal never sent the application to an officer. These applications are not counted as filed: 990 filed applications, not 997.
 - **What an email is.** `data/hand/event_kinds.csv` records emails whose content contradicts their template: KA-061's portal "returned" notice was the closure of a s.6(3) transfer, MH-005's office email of 24 October delivered the transfer letter, and the letter emailed on 26 October forwarded the same MH-005 application again under a new reference (confirmed by the RA).
 - **Replies from other offices.** `data/hand/later_replies.csv` holds replies from the office an application was transferred to (MH-005, TN-926). The application's reply and information dates are the earliest from any office.
 
 ## After the audit (17 December 2026)
 
-- **DL-035's fee demand.** The RA saved the portal's Action History on 3 December, after the freeze. It shows the fee was demanded on 17 November, day 22, before the data date. That one page was added to `data/raw_manifest.csv` by hand, not by `scripts/write_manifest.R`, so files that arrived after the freeze stay unpinned. The template reader cannot read this layout, so the date is recorded by eye in `data/hand/status_page_reads.csv`. Delhi applications with any response by day 30 go from 29 to 30 of 44, and outside Telangana from 25.4% to 25.5%. DL-035 got the legal letter, so the letter's estimated effect on any response outside Telangana moves from 4.3 to 5.6 points (SE 6.8).
+- **DL-035's fee demand.** The RA saved the portal's Action History on 3 December, after the freeze. It shows the fee was demanded on 17 November, day 22, before the data date. That one page was added to `data/raw_manifest.csv` by hand, not by `write_manifest.R`, so files that arrived after the freeze stay unpinned. The template reader cannot read this layout, so the date is recorded by eye in `data/hand/status_page_reads.csv`. Delhi applications with any response by day 30 go from 29 to 30 of 44, and outside Telangana from 25.4% to 25.5%. DL-035 got the legal letter, so the letter's estimated effect on any response outside Telangana moves from 4.3 to 5.6 points (SE 6.8).
 - **Status page names.** The page name written into `data/derived/status_pages.csv` is the file name in the portable form used for path keys, keeping its case, so both Drive clients write the same derived file. None of the 319 pages pinned on 2 December changes name.
 - **TN-926's route.** Portal pages saved on 3 December show Transport sending the application to Home on 21 October, then Home and Transport passing it back and forth four more times on 17 and 24 November, each under a new number. None shows the Collector. TNSTC Coimbatore's letter says the petition came from the District Collector's office on 23 October, so its reply stays TN-926's reply, and the note in `data/hand/later_replies.csv` says the Collector step rests on that letter. No day-30 count changes: the reply came on day 35.
 
@@ -151,8 +151,8 @@ The data date moved from 2 December to 19 December 2026. The matching rules did 
 
 ## A new data date
 
-1. Update `raw_freeze` and `as_of` in `scripts/00_config.R`.
-2. Copy the RA sheets for that date, and set `RTI_SHEETS_COPY` to the copy. Run `scripts/freeze_inputs.R`, which writes the dated Drive folder. It refuses to overwrite a freeze.
-3. Run `scripts/write_manifest.R` to pin the originals.
+1. Update `raw_freeze` and `as_of` in `R/config.R`.
+2. Copy the RA sheets for that date, and set `RTI_SHEETS_COPY` to the copy. Run `make freeze`, which writes the dated Drive folder. It refuses to overwrite a freeze.
+3. Run `make manifest` to pin the originals.
 4. If a new batch was drawn, add its assignment list to `data/upstream.csv`.
-5. `make rebuild`, code any new replies by hand, then revisit the counts checked in `scripts/01_prepare_data.R` and `tests/`. `make rebuild` ends by writing `data/derived/build_stamp.csv`: the freeze and data date it read, and the MD5 of the manifest, the other rebuild inputs in git, and every derived file it wrote. The analysis stops if any of these differs from what `scripts/00_config.R` and the files now hold, so a freeze or manifest updated without a rebuild, or a derived file edited by hand, cannot reach the paper. Code is not stamped: after changing a stage script, rerun `make rebuild` and check that the derived files are unchanged or deliberately changed.
+5. `make rebuild`, code any new replies by hand, then revisit the counts checked in `scripts/03_prepare_data.R` and `tests/`. `make rebuild` ends by writing `data/derived/build_stamp.csv`: the freeze and data date it read, and the MD5 of the manifest, the other rebuild inputs in git, and every derived file it wrote. The analysis stops if any of these differs from what `R/config.R` and the files now hold, so a freeze or manifest updated without a rebuild, or a derived file edited by hand, cannot reach the paper. Code is not stamped: after changing a stage script, rerun `make rebuild` and check that the derived files are unchanged or deliberately changed.

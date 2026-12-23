@@ -183,7 +183,7 @@ testthat::test_that("the build stamp refuses another snapshot or an edited file"
 })
 
 testthat::test_that("the committed derived files match the committed stamp", {
-  source(file.path(root, "scripts", "00_config.R"), local = TRUE)
+  source(file.path(root, "R", "config.R"), local = TRUE)
   testthat::expect_true(check_build_stamp(root, raw_freeze, as_of))
 })
 

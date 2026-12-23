@@ -505,3 +505,9 @@ parse_status_page <- function(text) {
   }
   out
 }
+
+raw_directory <- function() {
+  path <- path.expand(Sys.getenv("RTI_RAW"))
+  if (!nzchar(path) || !dir.exists(path)) stop("Set RTI_RAW to the shared Drive rti/ folder.")
+  path
+}

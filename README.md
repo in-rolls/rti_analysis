@@ -49,16 +49,15 @@ The analysis and input preparation use R throughout. There is no Python dependen
 
 **From the original inputs:** the originals hold personal data, so they stay in the shared Drive folder rather than in git. You also need `poppler` and `tesseract`.
 
-The originals are complete. On 2 December 2026 `make verify-raw` found every one of the 1,473 files pinned for the 29 October freeze, with matching checksums, so none of the 131 receipt or response paths an earlier listing could not locate is missing. The 2 December freeze pins 2,148 files, including the assistants' portal status pages, and verifies the same way. It was re-pinned on 3 December, to account for differences in how Drive clients name 112 reply documents. Their locations and contents were unchanged. `make verify-raw` must pass before `make rebuild`. See the [audit record](docs/paper_audit.md).
+Use the snapshot named in `R/config.R`. A successful check of an earlier snapshot does not establish that the current files are available. See the [audit record](docs/paper_audit.md).
 
 ```sh
 export RTI_RAW="/path/to/shared/drive/rti"
-make verify-raw
 make rebuild
 make check
 ```
 
-`make verify-raw` checks every original against `data/raw_manifest.csv`. `make rebuild` then parses the emails and RA sheets, matches messages to applications, and builds status. Unchanged code and originals should reproduce the saved data and result tables. Compiled PDFs may differ in timestamps and other binary metadata.
+`make rebuild` first runs `make verify-raw` to check every original against `data/raw_manifest.csv`. `make rebuild` then parses the emails and RA sheets, matches messages to applications, and builds status. Unchanged code and originals should reproduce the saved data and result tables. Compiled PDFs may differ in timestamps and other binary metadata.
 
 ## Repository
 
@@ -80,9 +79,13 @@ The README is generated from `docs/README.md.in`. Edit the template, not this fi
 
 ## Reading the code
 
-Start with `scripts/99_run_all.R`: it prepares the application data, then runs the numbered analysis stages in order. `scripts/00_config.R` defines the data date, samples, and simulation settings. `scripts/01_prepare_data.R` codes departments and outcomes. `scripts/10_summarize_items.R` joins the item summary to applications. The analysis and review packet share the item rules in `R/items.R`. Other shared functions handle estimation in `R/analysis.R`, input reading and verification in `R/sources.R`, and exhibit formatting in `R/paper.R`.
+Run `make check` to reproduce the results from the saved study records. The order is explicit in `scripts/99_run_all.R`. Shared settings live in `R/config.R`.
 
-`scripts/rebuild_raw.R` is a separate entry point for private-source reconstruction. Its parsing and matching helpers live in `R/raw.R`. That reconstruction remains here until the complete originals can be verified; the fieldwork intake database does not replace the frozen study record. Changes to an estimator or coding rule should update its shared function and behavioral tests, rather than repeat the calculation in another table or in manuscript prose.
+1. **Prepare and check the data.** With the private originals, `make rebuild` verifies the files in 00 and reconstructs applications and events in 01–02. Stage 03 applies recorded corrections and reconciles replies. Stage 04 checks item coding against the requests. To inspect the codes beside the original pages, run `make item-review` with `RTI_RAW` set. It stops before analysis. Record corrections in `data/hand/` and rerun. Automated checks cannot establish whether the coding is accurate.
+2. **Analyze.** Stages 05–09 cover filings, responses, content, effects and refusals. Stages 10–11 produce the exhibits and caseload analysis for the separate report on what offices sent.
+3. **Report.** Stage 12 writes audit tables, paper values and this README. `make manuscript` compiles the PDFs. To regenerate the redacted images from private originals, run `make screenshots` before compiling.
+
+The analysis passes data between stages in memory. `data/derived/analysis.csv` is the application-level result. The CSVs in `tabs/` let readers check reported estimates.
 
 ## Paper development
 

@@ -20,7 +20,7 @@ Model agreement is not accuracy. Two passes of one model can share the same erro
   - **The office acted:** a page that records an action toward the applicant (a transfer, a return, a rejection, or a disposal with a reply or remark) is a reply. It is dated by the action date the page shows, and the remark is coded like a letter.
   - **No action:** a page showing only receipt, forwarding to the PIO, or "under process" is not a reply.
   - **Disposal without the document:** if the page shows a disposal but neither the reply text nor the document, it is recorded as a portal reply not yet coded (`add_portal_reply` in `data/hand/manual_corrections.csv`).
-  - **Reading them.** The pages in `RTI Status/` are read by `scripts/read_status_pages.R`; a page it cannot classify is read by eye and recorded in `data/hand/status_page_reads.csv` with what it shows. A page saying the application fee was never paid means the application is not counted as filed.
+  - **Reading them.** The pages in `RTI Status/` are read by `scripts/01_build_data.R`; a page it cannot classify is read by eye and recorded in `data/hand/status_page_reads.csv` with what it shows. A page saying the application fee was never paid means the application is not counted as filed.
 - **Emails that are not what their template says** are recorded in `data/hand/event_kinds.csv`, with the reading that settles it: a transfer letter sent as an office email is a transfer, and a letter about another filing is not an event for the application.
 - **Replies from another office** after the coded reply, such as the office an application was transferred to, go in `data/hand/later_replies.csv`, one row per reply, with the same fields.
 - **Clauses** count as cited only when the office relies on them, not when a letter mentions one to say it does not apply.
@@ -123,7 +123,7 @@ Rules settled on the worked examples:
 - **Partial:** something was supplied, but not full.
 - **Strict full,** for sensitivity: full, and every applicable element, including fallbacks, is covered by at least one reply. Accepted statuses are `supplied`, `reported_zero`, `fallback_used`, `not_in_entries` for fields requested as recorded, and `not_held` for the Section 25 return.
 
-A field missing from Format A entries does not make a reply partial, because the letter asked for fields "as recorded". This replaces the rule in `design.md` for the applications coded so far. Under the older rule, any Format A, B or C counts as register information. Under this one, totals without the 30-day count do not. `scripts/10_summarize_items.R` reports every application whose disposition changes.
+A field missing from Format A entries does not make a reply partial, because the letter asked for fields "as recorded". This replaces the rule in `design.md` for the applications coded so far. Under the older rule, any Format A, B or C counts as register information. Under this one, totals without the 30-day count do not. `scripts/07_content.R` reports every application whose disposition changes.
 
 ### Coding the items
 
@@ -173,7 +173,7 @@ A field missing from Format A entries does not make a reply partial, because the
 
 - Only the reason passage is quoted.
 - Personal names, addresses, phone numbers, email addresses and registration numbers are replaced with `[redacted]`.
-- Every passage goes through `scripts/check_privacy.R` and a separate reading for names in Indian scripts, which the automated check cannot catch.
+- Every passage goes through `make privacy` and a separate reading for names in Indian scripts, which the automated check cannot catch.
 
 ### Statutory text
 

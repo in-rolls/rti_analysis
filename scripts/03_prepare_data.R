@@ -1,4 +1,4 @@
-## Stop if the derived files were not built from the snapshot that 00_config.R declares
+## Stop if the derived files were not built from the snapshot that R/config.R declares
 check_build_stamp(here::here(), raw_freeze, as_of)
 
 status <- readr::read_csv(
@@ -336,7 +336,6 @@ stopifnot(
 )
 
 # Save ----
-readr::write_rds(rti, file.path(paths$derived, "analysis.rds"))
 readr::write_csv(rti, file.path(paths$derived, "analysis.csv"), na = "")
 
 ## Crosswalk so the function coding can be reviewed by hand
