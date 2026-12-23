@@ -103,3 +103,14 @@ write_macros <- function(values, path) {
   stopifnot(!anyDuplicated(names), all(grepl("^[A-Za-z]+$", names)))
   writeLines(sprintf("\\newcommand{\\%s}{%s}", names, values), path)
 }
+
+## Escape text for LaTeX tables
+escape_tex <- function(x) {
+  x <- gsub("\\", "\\textbackslash{}", x, fixed = TRUE)
+  x <- gsub("([&%$#_{}])", "\\\\\\1", x)
+  x <- gsub("~", "\\textasciitilde{}", x, fixed = TRUE)
+  x <- gsub("^", "\\textasciicircum{}", x, fixed = TRUE)
+  x <- gsub("[“”]", "\"", x)
+  x <- gsub("[‘’]", "'", x)
+  gsub("—", "---", x)
+}

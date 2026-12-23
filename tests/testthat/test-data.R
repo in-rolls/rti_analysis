@@ -6,8 +6,8 @@ testthat::test_that("the manifest pins every original, and matches them when the
   testthat::expect_false(any(duplicated(manifest$path_md5)))
   folders <- c("email_tracker/raw", "email_tracker/attachments", "rti responses", "Filed_RTI", "RTI Status")
   testthat::expect_true(all(folders %in% manifest$folder))
-  ## 2,148 at the 2 December freeze, plus DL-035's Action History page (docs/data.md)
-  testthat::expect_equal(nrow(manifest), 2149L)
+  ## 2,481 at the 19 December freeze (docs/data.md)
+  testthat::expect_equal(nrow(manifest), 2481L)
   raw_root <- path.expand(Sys.getenv("RTI_RAW"))
   testthat::skip_if(!nzchar(raw_root) || !dir.exists(raw_root), "originals are not on this machine")
   source(file.path(root, "R", "raw.R"), local = TRUE)
@@ -117,9 +117,9 @@ testthat::test_that("hand corrections and adjudicated coding are applied", {
   testthat::expect_equal(applications$coded_response_date[applications$app_id == "KA-137"], as.Date("2026-10-13"))
   ## No dated letter, but still a reply with a date
   testthat::expect_equal(applications$coded_response_date[applications$app_id == "MH-022"], as.Date("2026-10-23"))
-  testthat::expect_equal(sum(applications$coded), 215L)
+  testthat::expect_equal(sum(applications$coded), 237L)
   ## Full requires the Section 25 return to be answered as well
-  testthat::expect_equal(sum(applications$disposition == "full", na.rm = TRUE), 38L)
+  testthat::expect_equal(sum(applications$disposition == "full", na.rm = TRUE), 42L)
 })
 
 testthat::test_that("every coded reply obeys the written coding rules", {
@@ -191,7 +191,7 @@ testthat::test_that("refusal reasons are complete and tied to the Act", {
 
 testthat::test_that("the Mandya letter counts only for its application and the second MH-005 transfer is retained", {
   ids <- c("KA-026", "MH-064", "KA-044")
-  testthat::expect_equal(applications$n_reply_pdfs[match(ids, applications$app_id)], c(1, 7, 4))
+  testthat::expect_equal(applications$n_reply_pdfs[match(ids, applications$app_id)], c(1, 10, 4))
   events <- read.csv(file.path(root, "data", "derived", "events.csv"), colClasses = "character")
   second <- events[events$msg_id == "1a176f5e3e0b3a18", ]
   testthat::expect_equal(second$app_id, "MH-005")
@@ -204,15 +204,15 @@ testthat::test_that("every refusal ground records whether a section was cited", 
     colClasses = "character", na.strings = ""
   )
   blank <- reasons$app_id[reasons$kind == "refusal" & is.na(reasons$sections_cited)]
-  ## Known gaps as of the 2 December 2026 coding: fill these, then empty this list
-  testthat::expect_setequal(blank, c("DL-002", "KA-021", "TN-636"))
+  ## Known gaps as of the 19 December 2026 coding: fill these, then empty this list
+  testthat::expect_setequal(blank, c("DL-002", "KA-021", "TN-636", "TN-646", "TN-947"))
 })
 
 testthat::test_that("every application coded as denied has an extracted ground", {
   reasons <- read.csv(file.path(root, "data", "hand", "refusal_reasons.csv"), colClasses = "character")
   denied <- applications$app_id[applications$coded == 1 & applications$disposition %in% "denied"]
   grounds <- reasons$app_id[reasons$kind == "refusal"]
-  ## Known gaps as of the 2 December 2026 coding: DL-021 has no row, and DL-020 and KA-006 have only
+  ## Known gaps as of the 19 December 2026 coding: DL-021 has no row, and DL-020 and KA-006 have only
   ## a not_a_refusal row. Extract or reconcile these, then empty this list
   testthat::expect_setequal(setdiff(denied, grounds), c("KA-006", "DL-020", "DL-021"))
 })

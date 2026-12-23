@@ -1,10 +1,17 @@
-.PHONY: restore rebuild verify-raw analysis manuscript paper format lint test privacy hooks check ci-docker clean
+.PHONY: restore rebuild fetch-linked screenshots verify-raw analysis manuscript paper format lint test privacy hooks check ci-docker clean
 
 restore:
 	Rscript --vanilla -e 'if (!requireNamespace("renv", quietly = TRUE)) install.packages("renv", repos = "https://cloud.r-project.org"); renv::load(project = getwd()); renv::restore(prompt = FALSE)'
 
 rebuild:
 	Rscript scripts/rebuild_raw.R
+
+fetch-linked:
+	Rscript scripts/fetch_linked.R
+	Rscript scripts/read_cic_returns.R
+
+screenshots:
+	Rscript scripts/build_screenshots.R
 
 verify-raw:
 	Rscript scripts/verify_raw.R
@@ -13,7 +20,7 @@ analysis:
 	Rscript scripts/99_run_all.R
 
 manuscript:
-	cd ms && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex exhibits.tex
+	cd ms && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex exhibits.tex received.tex
 
 paper: analysis
 	$(MAKE) manuscript
@@ -43,5 +50,5 @@ ci-docker:
 		rocker/verse:4.6.0 bash -c "tlmgr install latexmk fontspec booktabs threeparttable placeins caption natbib xurl setspace adjustbox && make restore check"
 
 clean:
-	cd ms && latexmk -C main.tex exhibits.tex
+	cd ms && latexmk -C main.tex exhibits.tex received.tex
 	rm -f Rplots.pdf data/derived/analysis.rds

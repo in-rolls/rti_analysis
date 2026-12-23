@@ -1,0 +1,7 @@
+app_id,file,page,fy,quarter,opening,received_transfer,received,transferred,rejected,replied,read_by,note
+DL-027,DL-027/rti_status.pdf,1,2025-26,1,2,6,3,2,0,8,claude-opus-5-5 2026-12-20,scanned form read by eye
+DL-027,DL-027/rti_status.pdf,3,2025-26,2,1,7,4,4,0,6,claude-opus-5-5 2026-12-20,scanned form read by eye
+DL-027,DL-027/rti_status.pdf,5,2025-26,3,2,2,3,2,0,5,claude-opus-5-5 2026-12-20,scanned form read by eye
+DL-027,DL-027/rti_status.pdf,7,2025-26,4,0,2,4,3,0,1,claude-opus-5-5 2026-12-20,scanned form read by eye
+DL-039,DL-039/quarterly_returns/QuarterlyReturnsAprilJune26.pdf,1,2026-27,1,1,0,3,0,0,3,claude-opus-5-5 2026-12-20,scanned form read by eye
+DL-039,DL-039/quarterly_returns/QuarterlyReturnsJulSep26.pdf,1,2026-27,2,1,8,1,0,0,4,claude-opus-5-5 2026-12-20,scanned form read by eye; transfer-in count checked at 200 dpi

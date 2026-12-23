@@ -7,6 +7,7 @@ toy_items <- function() {
     app_id = "XX-001", reply_id = "XX-001-R1", element = item_elements, status = "supplied",
     form = dplyr::if_else(item_elements == "register", "C", NA_character_), coverage = NA_character_,
     usable = dplyr::if_else(item_elements %in% usable_elements, "stated", NA_character_),
+    value = dplyr::if_else(item_elements %in% usable_elements, "1", NA_character_),
     return_year = dplyr::if_else(item_elements == "sec25", "2025-26", NA_character_),
     source_md5 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", page = "1", coded_by = "test",
     checked_by = NA_character_
@@ -40,6 +41,17 @@ testthat::test_that("each item check fails when its input is broken", {
   t <- toy_items()
   t$items$page[4] <- NA
   expect_problem(t, "cites no source and page")
+  ## Silent rows cite the reply they are silent in (Gaurav, 22 Dec)
+  t <- toy_items()
+  t$items$status[4] <- "silent"
+  t$items$source_md5[4] <- NA
+  expect_problem(t, "cites no source and page")
+  ## Stated means a printed number: a phrase alone is not stated (Gaurav, 22 Dec)
+  t <- toy_items()
+  t$items$value[t$items$element == "disposed_30"] <- NA
+  expect_problem(t, "stated measure with no number")
+  t$items$usable[t$items$element == "disposed_30"] <- "no"
+  testthat::expect_false(any(grepl("stated measure", validate_items(t, toy_apps, toy_manifest))))
   t <- toy_items()
   t$items$page[4] <- "1; touch x"
   expect_problem(t, "not a single page number")

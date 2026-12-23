@@ -1,0 +1,148 @@
+reply_id,field,value_a,value_b,final,winner,basis
+DL-019-R1,disposed_total,87,,87,A,p2 disposal column 'within 30 days' every month; disposed_30 already = received 87; disposed_total cannot be lower.
+DL-009-R12,received,62,75,62,A,p1 indirect 19+37+6+NIL+NIL for Jul 2025-Jul 2026; Y included Apr-Jun 2025 quarter (13).
+DL-009-R12,disposed_total,63,75,63,A,p1 quarters Jul-Sep 2025 to Jul 2026: 17+40+6+NIL+NIL; Y's 75 adds Apr-Jun 2025 outside our period.
+DL-009-R12,period_start,2025-07-01,2025-04-01,2025-07-01,A,p1 Jul-Sep 2025 quarter is the first overlapping our period; Apr-Jun 2025 lies wholly outside.
+DL-009-R5,received,117,88,88,B,pp2-5 direct+indirect four quarters Jul 2025-Jun 2026 = 88; both agree on quarter figures; X added p6 quarter.
+DL-009-R5,transferred,11,8,8,B,pp2-5 transfers 2+1+NIL+5 = 8 for Jul 2025-Jun 2026; X added Jul-Sep 2026 quarter.
+DL-009-R5,period_end,2026-09-30,2026-06-30,2026-06-30,B,pp2-5 quarters Jul 2025-Jun 2026 overlap our period 11 months; adding Jul-Sep 2026 (p6) stretches to 15 months.
+DL-009-R7,disposed_30,62,63,62,A,Counts differ under 5%; X's note accounts for all 94 rows (struck-through and out-of-period exclusions) more clearly.
+DL-009-R7,rejected,0,,0,A,pp1-23 remarks column records outcomes (reply sent / transferred); no entry shows rejection so 0 counted.
+DL-009-R9,received,35,25,25,B,p2 online+offline Jul 2025-Jun 2026 quarters = 25; X's 35 adds Jul-Sep 2026.
+DL-009-R9,period_end,2026-09-30,2026-06-30,2026-06-30,B,p2 four quarters Jul 2025-Jun 2026 best fit our period; Jul-Sep 2026 quarter mostly outside.
+DL-035-R1,received,166,176,176,B,CIC return counts received as transfer separately (p4 layout); 131 during quarter + 45 received as transfer.
+DL-035-R1,disposed_total,,97,97,B,CIC returns 'decisions accepted' 27+26+28+16 for Jul 2025-Jun 2026; printed figure exists so not_given wrong.
+DL-035-R1,rejected,63,51,51,B,Rejected 21+9+8+13 for Jul 2025-Jun 2026; X summed five quarters to Sep 2026.
+DL-035-R1,transferred,33,23,23,B,Transferred u/s 6(3) 8+7+5+3 Jul 2025-Jun 2026; X summed five quarters.
+DL-035-R1,pending,,9,9,B,p4 Jul-Sep 2026 return shows opening balance 9 = pending at 30 Jun 2026.
+DL-035-R1,period_end,2026-09-30,2026-06-30,2026-06-30,B,Four quarters Jul 2025-Jun 2026 best fit our period; p4 quarter Jul-Sep 2026 mostly outside.
+KA-019-R1,disposed_total,13,14,14,B,pp3-6 totals agree at 16 in period; Y's note names the out-of-period transfers (13 15 17) clearly; p4 entry 02 transfer.
+KA-019-R1,rejected,0,,0,A,pp3-6 remarks column records outcomes (information given / 6(3) transfer); no rejection appears.
+KA-019-R1,transferred,3,2,2,B,pp3-6 in-period 6(3) entries in transfer column; left-margin '6/3' marks are mode of receipt not transfer out.
+KA-019-R1,period_start,2025-07-26,2025-07-24,2025-07-24,B,p3 first entry date not legible at render; Y's note itemises the pre-August entries; doubtful.
+KA-067-R1,disposed_total,8,4,8,A,pp1-3 office lists 3 rejected separately from 4 returned to applicant; returned not a rejection; 4 supplied + 4 returned.
+KA-067-R1,rejected,3,7,3,A,pp1-3 only 3 entries marked rejected by the office; Y added the 4 returned-to-applicant entries.
+KA-069-R2,rejected,,0,0,B,pp4-6 10-11 15 Form I sheets print denials Nil on every sheet; value 0 but how is zero_stated.
+KA-073-R1,rejected,0,,,B,pp2-5 register has only reply date and 6(3) columns; no outcome column could record a rejection.
+DL-014-R1,received,433,322,322,B,p1 158+61+52+51 = 322 for Jul 2025-Jun 2026.
+DL-014-R1,disposed_30,433,,322,neither,p1 each quarter says disposed 'within 30 days'; brief rule gives received; four-quarter received is 322 not 433.
+DL-014-R1,transferred,313,237,237,B,p1 124+49+35+29 = 237; X's own four-quarter figure 244 is an addition slip.
+DL-014-R1,period_end,2026-09-30,2026-06-30,2026-06-30,B,p1 four quarters Jul 2025-Jun 2026 fit our period; Jul-Sep 2026 quarter mostly outside.
+DL-041-R1,disposed_total,10,8,8,B,p1 entries 1 and 3 sit in 'Rejected by clause' column (partially rejected 8(1)(h)); 10 minus 2.
+DL-041-R1,rejected,0,2,2,B,p1 office records entries 1 and 3 in its rejection column under s.8(1)(h); record what page shows.
+KA-009-R1,disposed_total,9,14,9,A,027a3bba pp1-4 reply column shows several 6(3) forwards (entries 1 2 5 6) supporting X's split; Y undercounts transfers.
+KA-009-R1,disposed_30,14,21,14,A,"027a3bba pp1-4 and 87258334: Y's 21 exceeds its own disposed+transferred (17), incoherent; recount not feasible, doubt."
+KA-009-R1,transferred,7,3,7,A,027a3bba pp1-4 at least four in-period 6(3) forwards in 2026-27 register alone; Y's 3 too low.
+KA-009-R1,pending,0,,,B,X's own totals leave about 8 in-period entries without outcome; a counted 0 pending is not supported.
+KA-009-R1,period_end,2026-10-03,2026-10-08,2026-10-03,A,027a3bba p4 last entry (13) received 3/10/26; 9/10/26 is its reply date.
+KA-015-R1,received,389,,389,A,p3 Form I received 389 for FY 2025-26; record for period covered with in_period_only no.
+KA-015-R1,disposed_total,389,,389,A,p3 Form I prints disposed 389 (includes 9 denials); other-period figures are recorded not dropped.
+KA-015-R1,disposed_30,312,,312,A,p3 Form I FY 2025-26: 312 disposed within time; brief says record other-period figures with in_period_only no.
+KA-015-R1,rejected,9,,9,A,p3 Form I denied in full or part 9 (s.8(1)(j)).
+KA-015-R1,pending,0,,0,A,p3 Form I pending at end of year printed Nil.
+KA-020-R1,period_end,2026-12-18,2026-07-29,2026-07-29,B,p1 entry 18 dated 18.12.2026 postdates the reply so is a misprint; last credible entry 2026-07-29.
+KA-029-R1,received,73,70,70,B,Counts differ under 5%; Y itemises 15 undated plus 1 dated 23/6/2025 excluded.
+KA-029-R1,disposed_30,54,51,51,B,Counts differ about 6%; 72-dpi faint scan made recount infeasible; Y's note itemises undated and misdated entries; doubt.
+KA-029-R1,transferred,42,40,40,B,Counts differ under 5%; taken with Y's clearer itemised method.
+KA-029-R1,pending,0,2,2,B,pp2-31 register's own summary figure; a stated figure outranks X's derived 0.
+KA-031-R1,disposed_total,0,,0,A,p3 Format A nil row (dashes) and p4 Format B zeros every month: no applications so none disposed.
+KA-044-R1,period_end,2026-03-17,2026-05-29,2026-05-29,B,p1 entry 2 received 29/05/2026 is the latest receipt in the table; entries 3-5 are earlier (Feb-Mar 2026).
+MH-011-R1,received,7262,,7262,A,pp3-14 Statement 2 received 7262 in calendar 2025; Y wrongly left other-period figures blank.
+MH-011-R1,disposed_total,7140,,7140,A,pp3-14 Statement 2 disposed 7140 (incl. 71 refused) for calendar 2025; department-wide.
+MH-011-R1,disposed_30,6966,,6966,A,pp3-14 Section 25 statement Jan-Dec 2025 printed; brief says record other-period figures with in_period_only no.
+MH-011-R1,rejected,71,,71,A,pp3-14 Statement 2 refused 71 in calendar 2025.
+MH-011-R1,pending,296,,296,A,pp3-14 Statement 2 pending at year end 296 (31 Dec 2025).
+MH-016-R1,received,210,209,209,B,Counts differ under 5%; Y transcribed all 215 entries with itemised exclusions; X counted 52-215 by page only.
+MH-016-R1,disposed_30,184,186,186,B,Counts differ under 5%; Y transcribed every entry; X did not transcribe entries 52-215.
+MH-016-R1,transferred,5,8,5,A,pp3-7 five action cells say transferred (हस्तांतर); three 'relating to MSEDCL' cells (pp7-8) do not say transferred.
+MH-016-R1,period_end,2026-07-29,2026-08-04,2026-08-04,B,pp2-11 last entries listed (213-214) received 04-08-2026; Form A period runs to last entry listed.
+TN-306-R1,in_period_only,no,yes,yes,B,p1 nil for 01.07.2025-31.07.2026 contains our whole period so nil applies exactly to it.
+KA-109-R1,disposed_total,35,28,28,B,pp14-33 printed register has no status column and mixes in first appeals (Y's note); 72-dpi recount infeasible; doubt.
+KA-109-R1,rejected,0,,,B,pp14-33 printed register (Nov 2025-Jul 2026) has no status column so rejections cannot be counted.
+KA-109-R1,transferred,5,1,1,B,pp2-13 status-column strips show forward text in one or two places only; X's 5 not visible; doubt.
+KA-153-R2,received,0,,,B,pp3-43 list has no receipt dates; a counted 0 would misstate receipts; nothing derivable.
+KA-153-R2,disposed_30,0,,,B,pp3-43 e-Office closed-file list gives closure dates only; no receipt dates so 30-day test impossible.
+KA-153-R2,pending,,0,,A,pp2-43 'no action pending' remarks attach to closed files only; no pending count of applications for the office; doubt.
+KA-153-R2,in_period_only,no,yes,yes,B,pp3-43 closed-file list is for 01/08/2025-31/07/2026 exactly.
+MH-056-R1,received,533,2968,533,A,p4 Statement 2A received 533 in 2025; closest unit to the office asked; Y used department-wide 2968.
+MH-056-R1,disposed_total,529,2924,529,A,p4 Statement 2A (department itself) disposed 529; narrower unit than Y's department-wide Statement 2.
+MH-056-R1,disposed_30,,2801,,A,p4 Statement 2A (department's own office) has no 30-day figure; dept-wide Statement 6 has a different base.
+MH-056-R1,rejected,53,103,53,A,p4 Statement 2A refused 53.
+MH-056-R1,pending,4,407,4,A,p4 Statement 2A pending at year end 4 (31 Dec 2025).
+TG-232-R1,received,41,12,12,B,pp2-5 circle office row received 3 each quarter; X's 41 includes EE Khammam and EE Sathupally divisions.
+TG-232-R1,disposed_total,36,12,12,B,pp2-5 circle office's own row disposed 3 each quarter; X added the two EE divisions.
+TG-232-R1,pending,6,0,0,B,pp2-5 circle office row closing pending 0; X's 6 is the circle-plus-divisions total.
+TN-285-R1,received,0,4,4,B,pp2-5 four entries (2025 serials 10-12; 2026 serial 1); letter places all in period so X's 0 misstates.
+TN-285-R1,disposed_total,4,,4,A,pp2-5 each of the 4 entries has a remarks-column date or 'reply sent'; all four replied.
+TN-285-R1,period_start,,2025-08-01,2025-08-01,B,p1 letter states the pages cover petitions from 01-08-2025; entries carry no receipt dates.
+TN-285-R1,period_end,,2026-07-31,2026-07-31,B,p1 letter says register pages cover petitions received 01-08-2025 to 31-07-2026; no receipt-date column to use instead.
+TN-410-R1,period_end,2026-02-02,2026-07-31,2026-07-31,B,p3 Annexure B month table runs Aug 2025-Jul 2026 and C gives pending on 31-07-2026; stated figures cover full year.
+TN-528-R1,disposed_30,14,15,15,B,pp1-4 short register; Y's note lists the four over-30-day cases (31 31 34 31) among 19 in period.
+TN-528-R1,period_start,2025-08-30,2025-08-01,2025-08-30,A,pp1-4 Form A period = first entry listed (2025 serial 23); not the requested start.
+TN-528-R1,period_end,2026-08-03,2026-07-31,2026-08-03,A,pp1-4 Form A period = last entry listed; 2026 serial 16 received 03-08-2026.
+TN-626-R1,period_start,2025-11-27,2025-08-01,2025-11-27,A,p1-2 first receipt date listed 27-11-2025.
+TN-626-R1,period_end,2026-06-20,2026-07-31,2026-06-20,A,p1-2 last receipt date listed 20-06-2026; period from entries not the request.
+TN-650-R1,period_start,2025-12-09,2025-08-01,2025-12-09,A,p1 first entry listed received 09-12-2025.
+TN-650-R1,period_end,2026-08-27,2026-07-31,2026-08-27,A,p1 last entry listed (serial 05) dated 27.08.2026; Form A period runs to last entry listed.
+DL-006-R1,rejected,,0,0,B,p1 status given for all 8 entries; none rejected.
+DL-006-R1,transferred,,0,0,B,p1 status given for all 8 entries; none transferred out (one was received by transfer).
+DL-042-R2,pending,0,,0,A,p1 letter states all applications were disposed of within the prescribed time; none left pending.
+KA-093-R1,disposed_total,81,84,81,A,pp1-15 X admits outcome text read with limited confidence; Y found 3 transfers; recount not feasible on rotated handwriting; doubt.
+KA-093-R1,disposed_30,76,75,76,A,Counts differ under 5%; Y's note sets out its outcome coding more clearly.
+KA-093-R1,transferred,3,0,3,A,pp1-15 Y identifies 3 transfers; X defaulted unreadable actions to disposed; recount not feasible; doubt.
+KA-093-R1,period_end,2026-08-24,2026-08-18,2026-08-24,A,p15 last entries' dates not legible at render; taken with Y's clearer method; doubt.
+KA-095-R1,received,190,57,57,B,p2 DDPI Karwar row received 57 for FY 2025-26; Y's 190 is the totals row.
+KA-095-R1,disposed_total,190,57,57,B,p2 DDPI Karwar row disposed 57; office's own row preferred to all-offices total.
+KA-095-R1,disposed_30,187,55,55,B,p2 DDPI Karwar's own row (office asked) 55 within time; Y used district totals row.
+KA-095-R1,pending,4,3,3,B,p2 DDPI Karwar row prints pending 3 (does not add up; note it).
+KA-140-R1,received,38,40,38,A,pp2-12 40 vs 38 hinges on legibility of two dates; recount not done; Y conservative and flags ~70 true; doubt.
+KA-140-R1,disposed_total,26,27,26,A,pp2-12 same basis as received; Y's conservative legibility reading; doubt.
+KA-140-R1,disposed_30,24,25,24,A,pp2-12 counts hinge on which receipt dates are legible; differences small; taken with Y's conservative reading; doubt.
+KA-140-R1,rejected,0,1,0,A,pp2-12 follows Y's dated-entry set; X's one rejection may sit on an entry Y read as undated; doubt.
+KA-140-R1,transferred,9,10,9,A,pp2-12 follows Y's dated-entry set; difference of one; doubt.
+KA-178-R1,received,252,60,60,B,p2-4 DD Tumkur row received 60 for FY 2025-26; Y's 252 is all offices.
+KA-178-R1,disposed_total,252,60,60,B,p2-4 DD Tumkur row disposed 60; office's own row preferred to district total.
+KA-178-R1,disposed_30,252,60,60,B,p2-4 DD Tumkur's own row: 60 all within time; Y used the district total row (252).
+DL-032-R4,disposed_30,28,30,28,A,pp2-9 X's note accounts exactly: 33 in period less 2 without full receipt date and 3 without disposal date.
+KA-026-R2,received,30,28,29,neither,pp3-16 register's own monthly totals Aug 2025-Jul 2026 sum to 29; counts 30 and 28 bracket it.
+KA-026-R2,disposed_total,22,20,22,A,pp3-16 follows X's fuller date reading; consistent with register's monthly totals; doubt.
+KA-026-R2,disposed_30,18,8,18,A,pp3-16 X read the Kannada-numeral dates Y could not; X's reading fits the register's monthly totals; doubt.
+KA-026-R2,period_end,2026-07-30,2026-04-13,2026-07-30,A,pp3-16 register's monthly totals show receipts in Jun-Jul 2026 (4 and 3); Y's 2026-04-13 cannot be last.
+KA-077-R1,disposed_30,19,18,18,B,pp4-9 entry 41 receipt day overwritten (23 or 28) so not legible; counts differ by one; doubt.
+KA-077-R1,period_start,2025-06-12,2025-08-11,2025-06-12,A,pp4-9 Form A period starts at first entry listed (serial 17).
+KA-077-R1,period_end,2026-08-19,2026-07-31,2026-08-19,A,pp4-9 Form A period runs to last entry listed (serial 49).
+KA-077-R1,in_period_only,no,yes,yes,B,pp4-9 counted figures use only entries received Aug 2025-Jul 2026 so they are cut to our period.
+KA-088-R1,period_start,2025-08-01,2026-04-01,2026-04-01,B,p2 Form I is for 2026-27 up to 31 Jul 2026; the letter's 01.08.2025 is the request not the figures.
+KA-102-R1,disposed_total,33,39,33,A,p2 Jan 2026 rejected column 'partial information given-06' with s.8(1)(d)(j) s.11; 42-3-6.
+KA-102-R1,disposed_30,33,39,39,B,p2 'disposed within 30 days' YES every month; covers the 6 partial rejections; 42 less 3 transfers.
+KA-102-R1,rejected,6,0,6,A,p2 rejected-applications column shows 06 in Jan 2026 with clauses 8(1)(d) 8(1)(j) 11; Y read it as nil.
+MH-013-R1,disposed_30,16,11,11,B,pp1-34 counts differ widely; 34-page register not recounted; Y's stricter both-dates reading taken; doubt.
+MH-013-R1,pending,,6,,A,pp1-34 the six have a fee intimation (outcome fee_demanded) not a pending status; register prints no pending.
+MH-013-R1,period_start,2025-07-30,2025-08-11,2025-07-30,A,pp1-34 Form A period starts at first entry listed.
+MH-013-R1,period_end,2026-09-07,2026-07-17,2026-09-07,A,pp1-34 Form A period runs to last entry listed.
+MH-013-R1,in_period_only,no,yes,yes,B,pp1-34 counted figures use only the 30 entries received in our period.
+MH-018-R2,period_start,2025-01-01,,2025-01-01,A,p1 enclosed return covers calendar 2025; other-period figures are recorded with in_period_only no.
+MH-018-R2,period_end,2025-12-31,,2025-12-31,A,p1 only figures enclosed are the Section 25 return for 1 Jan-31 Dec 2025 (pp2-14).
+MH-045-R1,disposed_total,,7,7,B,pp1-4 Y counted outcomes of the 14 in-period entries (7 disposed 7 transferred); X gave none.
+MH-045-R1,disposed_30,,4,4,B,pp1-4 register entries 65-78 have dates; X left measures blank without transcribing; Y counted.
+MH-045-R1,rejected,,0,0,B,pp1-4 no in-period entry shows rejection.
+MH-045-R1,transferred,,7,7,B,pp1-4 Y counted 7 in-period transfers; X gave no count.
+MH-045-R1,period_start,2025-05-01,2025-11-01,2025-05-01,A,pp1-4 Form A period starts at first entry listed in the extract.
+MH-045-R1,in_period_only,no,yes,yes,B,pp1-4 counts use entries 65-78 only; monthly abstracts confirm 14 in period.
+MH-053-R3,period_start,2025-04-04,2025-09-03,2025-04-04,A,pp2-3 Form A period starts at first entry listed (serial 25).
+MH-053-R3,period_end,2026-09-29,2026-05-21,2026-09-29,A,pp2-3 Form A period runs to last entry listed (serial 37).
+MH-053-R3,in_period_only,no,yes,yes,B,pp2-3 counted 8 (serials 28-35) are in-period entries and match the letter's 8.
+MH-053-R5,disposed_total,,21,21,B,pp1-12 all 21 entries marked information given.
+MH-053-R5,disposed_30,,7,7,B,pp1-12 Y counted entries with both dates legible within 30 days; X gave nothing.
+MH-053-R5,rejected,,0,0,B,pp1-12 no rejection recorded on any entry.
+MH-053-R5,transferred,,0,0,B,pp1-12 no transfer recorded on any entry.
+MH-053-R5,pending,,0,0,B,pp1-12 every entry shows information given; none pending.
+MH-053-R5,period_start,,2025-08-11,2025-08-11,B,pp1-12 first entry (2025 serial 7); X left blank.
+MH-053-R5,period_end,,2026-07-19,2026-07-19,B,pp1-12 last legible receipt date 19/7/2026; X left blank.
+MH-053-R7,received,4,3,4,A,pp4-5 entries 21/04 to 23/06/2026 are in period; Y treated April 2026 as before period.
+MH-053-R7,disposed_total,4,3,4,A,pp4-5 four entries 21/04-23/06/2026 all answered; April 2026 is inside our period (Y wrongly excluded it).
+MH-053-R7,period_start,2026-04-21,2026-05-13,2026-04-21,A,pp4-5 first entry listed 21/04/2026.
+MH-053-R7,period_end,2026-09-09,2026-06-23,2026-09-09,A,pp4-5 Form A period runs to last entry listed.
+TN-051-R1,pending,0,,0,A,p1 abstract says replies sent within 30 days for all 9 and provided in full; none pending.
+TN-051-R1,period_start,2025-08-01,2025-09-17,2025-09-17,B,p1 first receipt date listed 17.09.2025.
+TN-051-R1,period_end,2026-07-31,2025-11-24,2025-11-24,B,p1 handwritten receipt dates beside the abstract run to Nov 2025; period from dates listed.

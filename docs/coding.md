@@ -4,7 +4,7 @@ This file holds the rules for coding reply documents and refusal reasons, and th
 
 ## Who coded and how
 
-Both coding rounds, on 29 October and 2 December 2026, used the same model for every role, each in a separate context:
+All three coding rounds, on 29 October, 2 December and 20 December 2026, used the same model for every role, each in a separate context:
 - a first pass;
 - a blind second pass;
 - an adjudicator who saw the two codes only as A and B;
@@ -46,7 +46,7 @@ The one-row-per-application coding files keep the branch detail only in notes. T
 
 ## What each reply supplied, item by item
 
-Issue #8 asks, for each office reply, what came back for each thing the letter asked for, with the page that shows it. Four tables in `data/hand/` hold this. So far they cover 10 worked examples, coded to settle the rules before the rest are coded, and 4 replies recovered from the frozen originals (KA-060, TN-961, MH-024, MH-045) that had no coded document.
+Issue #8 asks, for each office reply, what came back for each thing the letter asked for, with the page that shows it. Four tables in `data/hand/` hold this. The reply-by-element rows are new to this analysis. They use the upstream application ID and assigned letter version. The register codes A, B, C, narrative and none correspond to the five levels of data granularity in the upstream study plan.
 
 ### What the letter asked for
 
@@ -102,7 +102,7 @@ The application-level summary is computed from these by `R/items.R`. Codes are n
 | `not_in_entries` | Entries were supplied but this field is absent from them. The letter asked only for what is recorded |
 | `not_asked` | This letter version did not ask for it |
 
-`usable` is `stated` (the number is printed), `derivable` (it can be counted from legible, dated entries) or `no`. It is filled only on the five measures and the three breakdowns, and is `no` when the element was not sent. Other rows leave it blank. `coverage` on the register row is `full`, `part` (some months, some branches, or entries cut off) or `unknown`. It is left blank when no register content was sent, and then `form` is `none`.
+`usable` is `stated` (one number for the element is printed, and goes in `value`), `derivable` (it can be counted from legible, dated entries, or added up from numbers printed by month, quarter or office) or `no`. A phrase without a number, such as "disposed: within 30 days" or "yes", is `no`: a reply cannot count as full on a phrase. It is filled only on the five measures and the three breakdowns, and is `no` when the element was not sent. Other rows leave it blank. `coverage` on the register row is `full`, `part` (some months, some branches, or entries cut off) or `unknown`. It is left blank when no register content was sent, and then `form` is `none`.
 
 Rules settled on the worked examples:
 - **Counts by quarter** or by month are Format B. A single figure for the period is Format C.
@@ -111,22 +111,24 @@ Rules settled on the worked examples:
 - **"Not maintained in the form sought"** is `refused`, not `not_held`, because the letter accepted the register in whatever form the office keeps it. It matches `refusal_reasons.csv`, which counts it as a refusal (`not_held_in_form`). Elements covered by an accepted form the office did send are `fallback_used`. `not_held` is kept for an office that says the record itself does not exist.
 - **A portal remark that only reports or repeats a letter we have** (for example "information sent by post") is not a separate reply. The status page is linked to that letter's reply as `status_page`. A remark that adds something, such as a fee demand or information of its own, stays its own portal reply.
 - **A figure given only for a wider unit** (a whole department, when we wrote to one office in it) is `supplied` with `usable = no` for that measure.
+- **A refusal that offers inspection instead** (copies refused, the record open to inspection) is `inspection_offered`, not `refused`. The provision cited stays in `provision`, and `refusal_reasons.csv` keeps the ground. `refused` is kept for replies that offer nothing.
+- **A silent row cites the reply it is silent in:** the letter (or, without one, the email, status page or enclosure), its first page in `page`, and the pages read in the note. `not_asked` rows need no source.
 - **A transferee's reply** covers the transferee's own register. It is `coverage = full` when it covers that office and the whole period, and the summary records the office in `offices_covered`.
 
 ### Full and partial, derived from the items
 
 - **Something supplied:** any element of any reply is `supplied` or `reported_zero`.
-- **Register core:** across the application's replies, `received` and `disposed_30` are both `stated` or `derivable`, and the register row's coverage is not `part`.
+- **Register core:** across the application's replies, `received` and `disposed_30` are both `stated` or `derivable`, and at least one supplied register has coverage `full` or `unknown`. Unknown coverage does not establish that the whole period was covered.
 - **Full:** the register core holds, and the return is `supplied` for a full year or `not_held`.
 - **Partial:** something was supplied, but not full.
-- **Strict full,** for sensitivity: full, and every element the letter version asked for, or implied, is `supplied`, `reported_zero` or `fallback_used`.
+- **Strict full,** for sensitivity: full, and every applicable element, including fallbacks, is covered by at least one reply. Accepted statuses are `supplied`, `reported_zero`, `fallback_used`, `not_in_entries` for fields requested as recorded, and `not_held` for the Section 25 return.
 
 A field missing from Format A entries does not make a reply partial, because the letter asked for fields "as recorded". This replaces the rule in `design.md` for the applications coded so far. Under the older rule, any Format A, B or C counts as register information. Under this one, totals without the 30-day count do not. `scripts/10_summarize_items.R` reports every application whose disposition changes.
 
 ### Coding the items
 
 1. **Code the documents, not the claim.** A cover letter's "enclosed" counts for nothing if the enclosure is not in a file. The element is then `enclosure_missing`, and the letter's page is cited.
-2. **Cite a page for every row** except `silent` and `not_asked`. Pages are counted in the PDF as stored, from 1.
+2. **Cite a page for every row** except `not_asked`. Pages are counted in the PDF as stored, from 1.
 3. **Read every page.** The measures can sit in an enclosure, in a table header or in a handwritten note.
 4. **Several replies:** code each reply on its own. The summary combines them.
 5. **Duplicates:** the same file under two names gets one `letter` or `enclosure` row and a `duplicate` row for each extra copy, so that every pinned file is accounted for.
@@ -176,6 +178,18 @@ A field missing from Format A entries does not make a reply partial, because the
 ### Statutory text
 
 `data/reference/rti_act_sections.csv` gives the text of each cited sub-clause from the official source, with the source address, retrieval date and checksum. Section 8(1)(j) has two versions: the original and the text as amended by s.44(3) of the Digital Personal Data Protection Act 2023. Each is marked with the date it took effect, and a letter is read against the version in force on its date. The paper describes what offices cited. It makes no finding that any refusal was lawful or unlawful.
+
+## Office caseload figures
+
+`data/hand/office_caseload.csv` has one row for every reply that sent register content (Format A, B or C): the numbers the office gave about its own RTI caseload. `data/hand/register_entries.csv` holds the entries transcribed from Format A registers, with dates and outcomes only. `data/hand/caseload_adjudication.csv` records each settled disagreement. The full extraction brief is in `docs/caseload_brief.md`.
+
+- **Measures:** received, disposed, disposed within 30 days, rejected, transferred, and pending. For each, `_how` records how the figure was got: `stated` (printed by the office), `summed` (monthly or category figures added up), `counted` (Format A entries counted), `zero_stated` (a printed 0 or nil), or `not_given`.
+- **Period:** our window is 1 August 2025 to 31 July 2026. If the figures cannot be cut to it, they are kept for the period they cover, with `in_period_only = no`. With quarterly figures, the quarters that best match the window are used. A Format A period runs from the first entry listed to the last.
+- **Office:** the office's own row is preferred to district or department totals. A Section 25 return is used only when the reply gives no other figures. Returns linked instead of attached are in `data/derived/cic_quarterly_returns.csv`.
+- **Office totals beat counts.** Where the office prints a total, that total is used, and the count of legible entries goes in the note. A count from a register with undated or illegible rows is a lower bound.
+- **Opening balances:** offices often count applications carried in from before the window within disposed, so disposed (even disposed within 30 days) can exceed received. `adds_up` is recomputed as received = disposed + rejected + transferred + pending, so a carried-in balance shows as `no`.
+- **Rejections:** a partial rejection that the office lists in its rejection column counts as rejected. Some offices also count rejections within disposed; each row's note says which.
+- **Coding:** a first model pass covers every reply. A blind second pass covers 91 of the 144, and the two passes' disagreements on figures and periods (147 fields) were settled at the page by an adjudicator. For the rest of the Format A registers, the first pass counted entries page by page instead of transcribing them (`entries` = `none` or `partial`). `confidence = low` marks registers too faint to recount. The RAs check these rows next.
 
 ## Checks against misreading
 

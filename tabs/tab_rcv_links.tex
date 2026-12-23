@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\centering
+\caption{Replies that gave a web link in place of the record}
+\label{tab:tab_rcv_links}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\begin{tabular}{p{3.2cm}p{2cm}p{3cm}p{3cm}p{3.6cm}}
+\toprule
+Reply & Asked & Link to & What we got & What we took from it \\
+\midrule
+DL-027 (Directorate of Economics and Statistics) & Section 25 return & Directorate's site: one PDF & 1 file, 4 unique forms & Block I of 4 quarterly forms, 2025-26 Q1 to 2025-26 Q4 (Table~\ref{tab:tab_rcv_history}) \\
+DL-039 (Shaheed Rajguru College) & All three items & College's RTI-Report page: quarterly returns & 18 files, 17 unique forms & Block I of 17 quarterly forms, 2022-23 Q2 to 2026-27 Q2 (Table~\ref{tab:tab_rcv_history}) \\
+DL-040 (Shaheed Sukhdev College of Business Studies) & Register and return & College's site: one register PDF & 1 file: a register (downloaded by an RA in India) & Entries by quarter, 2025-26 Q1 to Q4: 58, 12, 3, 2 (model count for a different period) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Asked: the items of our letter the reply answered with a link. Files are fetched by scripts/fetch\_linked.R from the addresses in data/hand/linked\_documents.csv and pinned by checksum. Linked content is shown apart from what the replies themselves supplied (Tables 1 and 2).
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec,booktabs,threeparttable,graphicx,placeins,adjustbox,longtable,array}
+\usepackage[font=small,labelfont=bf]{caption}
+\graphicspath{{../figs/}}
+\input{../tabs/macros.tex}
+\title{What the Offices Sent: Tables and Figures}
+\author{Priyadarshi Amar \and Gaurav Sood}
+\date{Data through \rtiasof{}. Not part of the paper.}
+\begin{document}
+\maketitle
+\input{../tabs/tab_rcv_overview}
+\input{../tabs/tab_rcv_items}
+\input{../tabs/tab_rcv_examples}
+\FloatBarrier
+\input{../tabs/tab_rcv_coverage}
+\input{../tabs/tab_rcv_caseload}
+\input{../figs/fig_rcv_offices}
+\FloatBarrier
+\input{../tabs/tab_rcv_links}
+\input{../tabs/tab_rcv_history}
+\FloatBarrier
+\clearpage
+\section*{Associations among the offices that reported (provisional)}
+\noindent{\footnotesize Exploratory: the figures were seen before these were run, and they are model-coded, not yet checked by an RA.
+Only offices that replied and sent their own figures are here, and they answered us faster than the rest.}
+\input{../tabs/tab_asc_funnel}
+\input{../tabs/tab_asc_cells}
+\FloatBarrier
+\input{../figs/fig_asc_volume}
+\FloatBarrier
+\input{../tabs/tab_asc_volume}
+\FloatBarrier
+\input{../tabs/tab_asc_influence}
+\input{../tabs/tab_asc_handling}
+\FloatBarrier
+\input{../tabs/tab_asc_speed}
+\input{../tabs/tab_asc_letter}
+\FloatBarrier
+\clearpage
+\appendix
+\input{../tabs/tab_rcv_appendix}
+\clearpage
+\input{../tabs/rcv_shots}
+\end{document}

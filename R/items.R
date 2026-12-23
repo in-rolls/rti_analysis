@@ -20,8 +20,8 @@ item_coverage <- c("full", "part", "unknown")
 source_roles <- c("letter", "enclosure", "status_page", "email_body", "duplicate")
 reply_roles <- c("original", "branch", "transferee")
 request_asked <- c("asked", "implied", "fallback", "not_asked")
-## Statuses that need no page: nothing in the document to point to
-no_page_status <- c("silent", "not_asked")
+## Statuses that need no page: the letter did not ask. A silent row cites the reply it is silent in.
+no_page_status <- "not_asked"
 ## Statuses that mean the office sent the content
 sent_status <- c("supplied", "reported_zero")
 
@@ -90,6 +90,9 @@ validate_items <- function(tabs, applications, manifest) {
   )
   add(it$element %in% usable_elements & is.na(it$usable), "items: a measure row has no usable value")
   add(!it$element %in% usable_elements & !is.na(it$usable), "items: usable given on a row that is not a measure")
+  ## Stated means the number is printed: a phrase such as "within 30 days" is not a figure
+  measures <- setdiff(usable_elements, c("by_month", "by_category", "by_subject"))
+  add(it$element %in% measures & it$usable %in% "stated" & is.na(it$value), "items: stated measure with no number")
   add(
     it$element == "sec25" & !is.na(it$return_year) & it$status != "supplied",
     "items: return year on a return not supplied"

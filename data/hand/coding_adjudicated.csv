@@ -130,3 +130,12 @@ TN-276,disposition,full,Posted letter gives period totals for Aug 2025 to Jul 20
 TN-276,granularity,format_c,Period totals table,whatsapp_docs
 TN-276,q3_sec25,supplied,Annual report 2025 enclosed,whatsapp_docs
 TN-276,medium,post,The letter came by post; the portal page only said it had been posted,whatsapp_docs
+TN-158,response_date,2026-10-31,"Round 3 adjudication of TN-158-R1: final '2026-10-31', pass A '2026-10-21'.",round3
+TN-256,clause_cited,"2(f), 2(j)","Round 3 adjudication of TN-256-R1: final '2(f), 2(j)', pass A '2(j), 2(f)'.",round3
+TN-663,clause_cited,none,"Round 3 adjudication of TN-663-R1: final 'none', pass A '6(3)'.",round3
+TN-686,medium,post,"Round 3 adjudication of TN-686-R1: final 'post', pass A 'unknown'.",round3
+TN-959,medium,post,"Round 3 adjudication of TN-959-R1: final 'post', pass A 'unknown'.",round3
+DL-035,clause_cited,8(1)(j),"Round 3 adjudication of DL-035-R1: final '8(1)(j)', pass A '8(1)(j), DDC RTI Rules 7(vii), 9(viii)'.",round3
+KA-031,granularity,format_a,"Round 3 adjudication of KA-031-R1: final 'format_a', pass A 'format_b'.",round3
+KA-153,response_date,2026-10-25,"Round 3: a branch letter dated 25 Oct 2026 (reply KA-153-R2, saved after 2 Dec) is earlier than the coded 28 Oct letter; first response is the earliest reply from any office.",round3_update
+KA-153,granularity,format_a,"Round 3: the 25 Oct branch letter (KA-153-R2) sends register entries, the most detailed form across the replies.",round3_update

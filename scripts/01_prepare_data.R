@@ -278,7 +278,7 @@ stopifnot(
   all(rti$phone_filer[rti$phone_call == 1L] == 1L),
   all(rti$filed[rti$phone_call == 1L] == 1L),
   sum(rti$phone_call) == 10,
-  sum(rti$coded) == 215,
+  sum(rti$coded) == 237,
   is.na(rti$disposition[rti$app_id == "TG-150"]),
   rti$disposition[rti$app_id == "TG-162"] == "full",
   is.na(rti$days_reply[rti$app_id == "KA-061"]),
