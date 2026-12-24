@@ -8,4 +8,4 @@ The two blind model passes behind `data/hand/office_caseload.csv`, kept as the c
 
 `caseload_adjudication.csv` lists every field where the passes disagreed; its `value_a` and `value_b` are the values in these files, and a test checks that. The brief both passes followed is `docs/caseload_brief.md`.
 
-Known issue: for some fully transcribed registers, the settled `disposed_30` differs from a count of `register_entries.csv`, because one pass left out transfers or entries with partly legible dates (MH-013-R1: pass A 16, pass B 11).
+Corrected on 24 Dec 2026: for three fully transcribed registers the adjudicator had settled `disposed_30` on pass B, which did not match a count of `register_entries.csv` (MH-013-R1: 11, now 16; KA-077-R1: 18, now 19; TN-528-R1: 15, now 14). All three now equal the count, which is also pass A's figure, and a test keeps every fully transcribed register equal to its entries.

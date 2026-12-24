@@ -31,6 +31,14 @@ test_that("office caseload rows are valid, traceable and consistent with their e
   complete <- cl[cl$entries == "complete", ]
   in_period <- table(ent$reply_id[ent$in_period == "yes"])
   expect_equal(as.integer(complete$received), as.integer(in_period[complete$reply_id]))
+
+  ## Counted 30-day figures follow one rule: both dates recorded, 0 to 30 days apart, any outcome
+  days <- as.integer(as.Date(ent$disposed_on) - as.Date(ent$received_on))
+  within_30 <- ent$in_period == "yes" & !is.na(days) & days >= 0 & days <= 30
+  counted <- complete[complete$disposed_30_how == "counted", ]
+  recount <- vapply(counted$reply_id, \(id) sum(within_30[ent$reply_id == id]), integer(1))
+  expect_gt(nrow(counted), 30)
+  expect_identical(counted$reply_id[as.integer(counted$disposed_30) != recount], character())
 })
 
 test_that("the adjudication's two values are the two passes' values", {
