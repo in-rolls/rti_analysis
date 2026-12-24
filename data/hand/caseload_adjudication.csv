@@ -77,7 +77,7 @@ TN-285-R1,disposed_total,4,,4,A,pp2-5 each of the 4 entries has a remarks-column
 TN-285-R1,period_start,,2025-08-01,2025-08-01,B,p1 letter states the pages cover petitions from 01-08-2025; entries carry no receipt dates.
 TN-285-R1,period_end,,2026-07-31,2026-07-31,B,p1 letter says register pages cover petitions received 01-08-2025 to 31-07-2026; no receipt-date column to use instead.
 TN-410-R1,period_end,2026-02-02,2026-07-31,2026-07-31,B,p3 Annexure B month table runs Aug 2025-Jul 2026 and C gives pending on 31-07-2026; stated figures cover full year.
-TN-528-R1,disposed_30,14,15,15,B,pp1-4 short register; Y's note lists the four over-30-day cases (31 31 34 31) among 19 in period.
+TN-528-R1,disposed_30,14,15,14,A,"Recounted by script from register_entries.csv, 24 Dec 2026: 14. Five in-period entries took over 30 days (31, 31, 34, 31 and 33)."
 TN-528-R1,period_start,2025-08-30,2025-08-01,2025-08-30,A,pp1-4 Form A period = first entry listed (2025 serial 23); not the requested start.
 TN-528-R1,period_end,2026-08-03,2026-07-31,2026-08-03,A,pp1-4 Form A period = last entry listed; 2026 serial 16 received 03-08-2026.
 TN-626-R1,period_start,2025-11-27,2025-08-01,2025-11-27,A,p1-2 first receipt date listed 27-11-2025.
@@ -108,7 +108,7 @@ KA-026-R2,received,30,28,29,neither,pp3-16 register's own monthly totals Aug 202
 KA-026-R2,disposed_total,22,20,22,A,pp3-16 follows X's fuller date reading; consistent with register's monthly totals; doubt.
 KA-026-R2,disposed_30,18,8,18,A,pp3-16 X read the Kannada-numeral dates Y could not; X's reading fits the register's monthly totals; doubt.
 KA-026-R2,period_end,2026-07-30,2026-04-13,2026-07-30,A,pp3-16 register's monthly totals show receipts in Jun-Jul 2026 (4 and 3); Y's 2026-04-13 cannot be last.
-KA-077-R1,disposed_30,19,18,18,B,pp4-9 entry 41 receipt day overwritten (23 or 28) so not legible; counts differ by one; doubt.
+KA-077-R1,disposed_30,19,18,19,A,"Recounted by script from register_entries.csv, 24 Dec 2026: 19. Entry 41 has its receipt day overwritten (23 or 28) but is within 30 days on either reading."
 KA-077-R1,period_start,2025-06-12,2025-08-11,2025-06-12,A,pp4-9 Form A period starts at first entry listed (serial 17).
 KA-077-R1,period_end,2026-08-19,2026-07-31,2026-08-19,A,pp4-9 Form A period runs to last entry listed (serial 49).
 KA-077-R1,in_period_only,no,yes,yes,B,pp4-9 counted figures use only entries received Aug 2025-Jul 2026 so they are cut to our period.
@@ -116,7 +116,7 @@ KA-088-R1,period_start,2025-08-01,2026-04-01,2026-04-01,B,p2 Form I is for 2026-
 KA-102-R1,disposed_total,33,39,33,A,p2 Jan 2026 rejected column 'partial information given-06' with s.8(1)(d)(j) s.11; 42-3-6.
 KA-102-R1,disposed_30,33,39,39,B,p2 'disposed within 30 days' YES every month; covers the 6 partial rejections; 42 less 3 transfers.
 KA-102-R1,rejected,6,0,6,A,p2 rejected-applications column shows 06 in Jan 2026 with clauses 8(1)(d) 8(1)(j) 11; Y read it as nil.
-MH-013-R1,disposed_30,16,11,11,B,pp1-34 counts differ widely; 34-page register not recounted; Y's stricter both-dates reading taken; doubt.
+MH-013-R1,disposed_30,16,11,16,A,"Recounted by script from register_entries.csv, 24 Dec 2026: 16 in-period entries disposed within 30 days, 3 of them transfers. Pass B left out the transfers and two entries with a partly legible or unread date."
 MH-013-R1,pending,,6,,A,pp1-34 the six have a fee intimation (outcome fee_demanded) not a pending status; register prints no pending.
 MH-013-R1,period_start,2025-07-30,2025-08-11,2025-07-30,A,pp1-34 Form A period starts at first entry listed.
 MH-013-R1,period_end,2026-09-07,2026-07-17,2026-09-07,A,pp1-34 Form A period runs to last entry listed.
