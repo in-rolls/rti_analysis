@@ -87,7 +87,7 @@ Letter refuses Formats A-C and encloses 5 CIC quarterly return screenshots (rota
 Format C split online/physical: received 21, within 30 days 12, rejected 4, transferred NIL, pending 2. 3 applications unaccounted for (likely disposed after 30 days); no total disposed. Text layer matches the image.
 
 ## DL-038-R1 (Rao Tula Ram Memorial Hospital)
-Monthly counts Aug 2025-Jul 2026 (labelled Format C but monthly, coded B): 40 received, all disposed within 30 days, none rejected, none pending. Transfers not mentioned.
+Monthly counts Aug 2025-Jul 2026 (labeled Format C but monthly, coded B): 40 received, all disposed within 30 days, none rejected, none pending. Transfers not mentioned.
 
 ## KA-019-R1 (NWKRTC Mechanical Department)
 Register extract pp3-6 (rotated, Kannada headings: received date, reply date, 6(3) transfer, letter no., remarks). 19 entries from 24/07/2025 to 07/07/2026, 16 in period: 14 replied (12 within 30 days), 2 transferred out. Several dates partly legible (flagged). The left margin "6/3" seems to mark applications received by transfer; for serial 02 the direction of transfer is unclear (coded disposed). Pp7-17: FY 2025-26 yearly report forms, mostly blank; not used.

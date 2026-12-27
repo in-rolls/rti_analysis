@@ -48,15 +48,27 @@ test_that("the adjudication's two values are the two passes' values", {
   pass_a <- readr::read_csv(file.path(dir, "caseload_pass_a.csv"), col_types = chr)
   pass_b <- readr::read_csv(file.path(dir, "caseload_pass_b.csv"), col_types = chr)
   cl <- readr::read_csv(here::here("data", "hand", "office_caseload.csv"), col_types = chr)
-  value_of <- function(pass, id, field) {
-    v <- pass[[field]][match(id, pass$reply_id)]
-    if (length(v) == 0 || is.na(v)) "" else v
-  }
+  expect_false(anyDuplicated(pass_a$reply_id) > 0)
+  expect_false(anyDuplicated(pass_b$reply_id) > 0)
+  expect_false(anyDuplicated(adj[c("reply_id", "field")]) > 0)
   expect_setequal(pass_a$reply_id, cl$reply_id)
-  expect_true(all(pass_b$reply_id %in% pass_a$reply_id))
   expect_setequal(pass_b$reply_id, cl$reply_id[cl$second_pass == "yes"])
-  for (i in seq_len(nrow(adj))) {
-    expect_identical(value_of(pass_a, adj$reply_id[i], adj$field[i]), dplyr::coalesce(adj$value_a[i], ""))
-    expect_identical(value_of(pass_b, adj$reply_id[i], adj$field[i]), dplyr::coalesce(adj$value_b[i], ""))
+
+  fields <- c(
+    "received", "disposed_total", "disposed_30", "rejected", "transferred", "pending",
+    "period_start", "period_end", "in_period_only"
+  )
+  expect_true(all(adj$field %in% fields))
+  ids <- pass_b$reply_id
+  for (field in fields) {
+    a <- pass_a[[field]][match(ids, pass_a$reply_id)]
+    b <- pass_b[[field]]
+    different <- dplyr::coalesce(a, "") != dplyr::coalesce(b, "")
+    rows <- adj[adj$field == field, ]
+    expect_setequal(rows$reply_id, ids[different])
+    i <- match(rows$reply_id, ids)
+    expect_identical(rows$value_a, a[i])
+    expect_identical(rows$value_b, b[i])
+    expect_identical(rows$final, cl[[field]][match(rows$reply_id, cl$reply_id)])
   }
 })

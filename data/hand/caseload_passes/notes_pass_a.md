@@ -191,7 +191,7 @@ Large reply: ~38 pages of handwritten section-wise registers plus a typed portal
 
 **KA-078-R1** (Form C). Letter (Kannada) p.1 says it encloses 16 pages of the 2024-25 and 2025-26 annual RTI reports. Recorded the FY 2025-26 Form-I figures for the Information Secretariat row (pp.8-9): 31 received, 31 disposed within time, 6 denied (likely inside the 31), 0 pending. The other row (DIPR, 784) is a separate authority; 2024-25 figures (40 received) in note. Period cannot be cut to ours. Pages faint but legible.
 
-**KA-090-R1** (Form A). One register entry (p.3): received 20-05-2026, disposed 05-08-2026 (77 days, after our period end). Format B (p.4) lists it in May 2026 as disposed "within days"; Format C (p.5) is labelled "appeals" and all zeros. Counted: 1 received, 0 within 30 days. Kannada covering letter pp.1-2, email body without figures.
+**KA-090-R1** (Form A). One register entry (p.3): received 20-05-2026, disposed 05-08-2026 (77 days, after our period end). Format B (p.4) lists it in May 2026 as disposed "within days"; Format C (p.5) is labeled "appeals" and all zeros. Counted: 1 received, 0 within 30 days. Kannada covering letter pp.1-2, email body without figures.
 
 **KA-109-R1** (Form A). Kannada covering note p.1; pp.2-33 are two handwritten registers scanned at 72 dpi, hard to read. Old register (pp.2-13, serials 46-90, Aug-Nov 2025) has a status column; most entries are marked closed, many on 15-10-2025. Printed register (pp.14-33, serials 1-103 to 31-07-2026) has receipt dates only, so outcomes are mostly unknown. 143 entries, 136 dated in period; p.11 is too faint for dates or serials; serials 84-88 are missing from the file. disposed (35) and disposed_30 (9) are lower bounds.
 
