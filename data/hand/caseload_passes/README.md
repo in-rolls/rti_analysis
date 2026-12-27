@@ -10,6 +10,8 @@ The second-pass flag tracks paired summaries. Batch c1 in `entries_pass_b.csv` c
 
 `caseload_adjudication.csv` lists disagreements on the six counts, the two period dates and `in_period_only`. Its `value_a` and `value_b` are the values in these files, and a test checks that. The brief both passes followed is `docs/caseload_brief.md`.
 
-On December 24, 2026, a recount corrected three fully transcribed registers. The adjudicator had settled `disposed_30` on pass B, which did not match a count of `register_entries.csv` (MH-013-R1: 11, now 16; KA-077-R1: 18, now 19; TN-528-R1: 15, now 14). All three now equal the count, which is also pass A's figure, and a test checks fully transcribed registers with a counted 30-day figure.
+A recount from `register_entries.csv` raised the 30-day count from 11 to 16 for MH-013-R1 and from 18 to 19 for KA-077-R1. A test checks every fully transcribed register with a counted 30-day figure.
 
-For MH-013-R1, page 25, entry 15, the recorded dates are May 17 and June 13, 2026 (27 days). The note gives June 19 as another possible reading (33 days). That reading alone would lower the count to 15.
+For TN-528-R1, Annexure A, page 4, entry 15, pass A read July 10 and pass B read July 20. Gaurav Sood and Codex favored July 20 on review. The August 12 dispatch took 23 days on that reading and 33 on the other. Correcting the transcription keeps the office count at 15.
+
+For MH-013-R1, pages 25–26, entry 15, the recorded dates are May 17 and June 13, 2026 (27 days). The note gives June 19 as another possible reading (33 days). That reading alone would lower the count to 15.
