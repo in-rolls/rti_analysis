@@ -1735,7 +1735,7 @@ TN-528-R1,117746ff8790f1ea38329bfd0ed94b87,3,11,2026-06-15,2026-07-01,disposed,y
 TN-528-R1,117746ff8790f1ea38329bfd0ed94b87,4,12,2026-06-18,2026-07-16,disposed,yes,yes,2026 register; dispatch date taken as disposal
 TN-528-R1,117746ff8790f1ea38329bfd0ed94b87,4,13,2026-06-29,2026-07-27,disposed,yes,yes,2026 register; opened 24-06-2026 (sic); dispatch date taken as disposal
 TN-528-R1,117746ff8790f1ea38329bfd0ed94b87,4,14,2026-07-18,2026-08-18,disposed,yes,yes,2026 register; online application; dispatch date taken as disposal
-TN-528-R1,117746ff8790f1ea38329bfd0ed94b87,4,15,2026-07-10,2026-08-12,disposed,yes,yes,2026 register; dispatch date taken as disposal; receipt day read as 10
+TN-528-R1,117746ff8790f1ea38329bfd0ed94b87,4,15,2026-07-20,2026-08-12,disposed,yes,partly,2026 register. Gaurav Sood and Codex (PR 13) read the receipt day as 20 (pass B) rather than 10 (pass A). Dispatch on August 12 was 23 days later.
 TN-528-R1,117746ff8790f1ea38329bfd0ed94b87,4,16,2026-08-03,2026-08-31,disposed,no,yes,2026 register; received after the period
 TN-626-R1,846e23ddee9fc8985751fe93c3526003,1,1,2025-11-27,2025-12-10,supplied,yes,yes,"receipt date listed in letter; register extract (p.4) shows final reply 10-12-2025, provided in full, by post"
 TN-626-R1,846e23ddee9fc8985751fe93c3526003,1,2,2026-05-19,,unknown,yes,yes,"receipt date only, listed in letter; no register page sent"
