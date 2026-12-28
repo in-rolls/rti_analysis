@@ -91,7 +91,7 @@ The counts in this section are for the 29 October freeze.
 
 ## What is still missing
 
-- **Telangana outcomes.** Its portal sends no status emails, and no status checks are recorded. Replies left only on the portal are not observed.
+- **Telangana outcomes.** Its portal sends no status emails. We use saved status pages where available. Some filings have no saved page or return no record, so we may miss replies left only on the portal.
 - **Delhi and Maharashtra portal replies.** No status notices reach the inboxes, so only replies that offices email, or that RAs download, are seen.
 - **Replies not downloaded.** See "Notice, no PDF" in the note. The portal says these were answered, but no document is on file.
 - **Postal replies.** They appear only once an RA uploads them, and arrival is not logged.

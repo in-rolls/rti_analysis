@@ -62,7 +62,7 @@ Standard errors are robust. Each office appears once in the sample, so this is t
 
 - **Filing order is not random.** Tamil Nadu's applications past day 30 are RA1 and RA2's first batch, from 11 of 40 departments, and all 7 department-tier filings among them got the legal letter. Raw comparisons by letter are confounded with tier, which the block fixed effects remove.
 - **Filers are bundled.** RA2 and RA4 are one person, and RA1 and RA3 another. Phone reachability cannot be separated from the filer's name and postal address.
-- **Telangana's rate is read from status pages.** Its portal sends filing acknowledgments only. The RAs' saved status pages show the portal's automatic deemed refusal for almost every application, so the low rate is silence, not missing records. Applications whose fee was never paid are not counted as filed.
+- **Telangana's rate is read from status pages.** Its portal sends filing acknowledgments only. Most saved pages show only an automatic deemed refusal. We count filings with no saved page or no portal record separately and ask how the rate would change if each had a timely response. Even a deemed refusal cannot rule out a postal reply. Applications whose fee was never paid are not counted as filed.
 - **Reply coding was done by Claude:** the first pass, the second coding and the adjudication, each in a separate context. It has not yet been checked by a person.
 - **Maharashtra's letter is shorter**, because its portal caps requests at 150 words. The robustness table excludes it.
 

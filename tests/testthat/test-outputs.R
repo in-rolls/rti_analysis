@@ -72,3 +72,19 @@ testthat::test_that("the return panel accounts for every coded reply once", {
   replies <- read.csv(project_file("data", "hand", "replies.csv"))
   testthat::expect_equal(sum(counts), 2 * nrow(replies))
 })
+
+testthat::test_that("Telangana coverage and the missing-record scenario use the day-30 sample", {
+  pages <- read.csv(project_file("data", "derived", "status_pages.csv"))
+  tg <- subset(applications, state == "TG" & past30 == 1)
+  covered <- tg$app_id %in% pages$app_id
+  usable <- tg$app_id %in% pages$app_id[pages$status != "no_record"]
+  scenario <- tg$any_30 == 100 | !usable
+  macros <- readLines(project_file("tabs", "macros.tex"))
+  expected <- c(
+    tgpages = sum(covered), tgmissing = sum(!covered), tgnorecord = sum(covered & !usable),
+    tgscenario = sprintf("%.1f", 100 * mean(scenario))
+  )
+  for (key in names(expected)) {
+    testthat::expect_true(sprintf("\\newcommand{\\rti%s}{%s}", key, expected[[key]]) %in% macros, info = key)
+  }
+})
