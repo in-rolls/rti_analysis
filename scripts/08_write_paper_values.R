@@ -34,10 +34,23 @@ tg_pages <- readr::read_csv(here::here("data", "derived", "status_pages.csv"), s
   dplyr::group_by(app_id) |>
   dplyr::summarise(status = paste(sort(unique(status)), collapse = "+"), .groups = "drop")
 
+tg <- eligible |>
+  dplyr::filter(state == "TG") |>
+  dplyr::left_join(tg_pages, by = "app_id")
+tg_gap <- is.na(tg$status) | tg$status == "no_record"
+tg_extra <- sum(tg_gap & tg$any_30 == 0)
+tg_actions <- sum(tg$any_30 == 100)
+
 fill <- c(
   n_coded = format_count(n_coded), n_full = format_count(n_full), n_informed = format_count(n_informed),
   agree_info = agree_rate("information"), agree_disp = agree_rate("disposition"),
-  tg_pages = format_count(nrow(tg_pages)), tg_deemed = format_count(sum(tg_pages$status == "deemed_refusal")),
+  tg_total = format_count(nrow(tg)), tg_actions = format_count(tg_actions),
+  tg_pages = format_count(sum(!is.na(tg$status))),
+  tg_deemed = format_count(sum(tg$status == "deemed_refusal", na.rm = TRUE)),
+  tg_missing = format_count(sum(is.na(tg$status))),
+  tg_no_record = format_count(sum(tg$status == "no_record", na.rm = TRUE)),
+  tg_extra = format_count(tg_extra),
+  tg_scenario = sprintf("%.1f", 100 * (tg_actions + tg_extra) / nrow(tg)),
   tg_unpaid = format_count(sum(tg_pages$status == "fee_unpaid")),
   as_of = format(as_of, "%d %B %Y"), n_drawn = format_count(nrow(rti)), n_filed = format_count(sum(rti$filed)),
   n_past30 = format_count(sum(rti$past30)), results_table = paste(results_table, collapse = "\n"),
